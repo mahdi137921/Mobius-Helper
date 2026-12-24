@@ -1,11 +1,27 @@
 Mobius Helper/
+├── controller_probe/
+│   ├── build/
+│   │   └── arduino.avr.leonardo/
+│   │       ├── controller_probe.ino.eep
+│   │       ├── controller_probe.ino.elf
+│   │       ├── controller_probe.ino.hex
+│   │       ├── controller_probe.ino.with_bootloader.bin
+│   │       └── controller_probe.ino.with_bootloader.hex
+│   └── controller_probe.ino
+├── patches/
+│   └── phase1.md
+├── programmer/
+│   └── programmer.ino
 ├── .apply.py
 ├── .apply.py.ReadMe.md
 ├── .gitignore
+├── controller_probe.md
 ├── eeprom.hex
 ├── flash.hex
+├── flash.ps1
 ├── led_receiver.ino
 ├── looper-controller-midi.html
 ├── PROJECT.md
 ├── SimFeedback.msl
+├── Z.ProjectTree.log
 └── Z.ProjectTree.py

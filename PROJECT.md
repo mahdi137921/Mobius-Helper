@@ -52,7 +52,8 @@ Within a ring the order is lower left, top left, top right, lower right.
 ### Electronics
 - **Pro Micro #1 (inputs):** micro USB port is ripped off. Original firmware dumped
   (`flash.hex`, `eeprom.hex` is blank). For now it is flashed over ISP and talks
-  through a USB-to-serial adapter.
+  through a USB-to-serial adapter. USB is abandoned on this board: a custom serial
+  bootloader on UART1 handles uploads (see `controller_probe.md`).
 - **Pro Micro #2 (LEDs):** FastLED, data on pin 6, strip powered from its own 5 V
   jack. The Arduino gives data and ground only.
 - Both connect to an internal USB hub, wired to the PC with a non-standard cable.
@@ -90,7 +91,8 @@ web page --USB serial-----------> LED Pro Micro
 |---|---|---|
 | `led_receiver.ino` | LED board serial receiver | Flashed, working |
 | `looper-controller-midi.html` | Main app: controls, mapping, MIDI, LEDs | New version, untested |
-| `programmer/programmer.ino`, `flash.ps1` | Flash input board through LED board | Untested |
+| `programmer/programmer.ino`, `flash_isp.ps1` | ISP flashing: install bootloader, restore | Untested |
+| `bootloader/`, `flash_serial.ps1` | Upload input board through the adapter | Compiled, untested |
 | `controller_probe/controller_probe.ino`, `controller_probe.md` | Raw input streaming | Untested |
 | `SimFeedback.msl` | Mobius state feedback | LEDs follow Mobius |
 | `system.xml` | Mobius config with 48 bindings | Full test not reported |
@@ -137,6 +139,11 @@ The sketch uses WS2812B, GRB order, `MAX_MA 1000` (set to suit the supply).
 ### MobiusToSim: CC, MIDI channel 16
 - CC 1-8: track mode. 0 Reset, 1 Record, 2 Overdub, 3 Mute, 4 anything else (play).
 - CC 11-18: loop position 0-127.
+
+### Serial bootloader (input board)
+57600 baud. `S` sync, `P` + address (2 bytes) + 128 data + checksum, `X` run.
+Each reply is `K` or `E`. A running sketch reboots into it when it receives `BOOT!`,
+so every sketch must keep `checkBoot()`.
 
 ## 8. Setup
 
@@ -261,7 +268,8 @@ current script cannot select effects inside Patcher and would need changes.
 2. Test tempo sync.
 3. Test one Patcher bank, then adapt the FL script.
 4. Add effect state feedback to the LEDs.
-5. Flash the probe, map controls, finish FL/Patcher, then write standalone firmware.
+5. Install the bootloader, upload the probe, map controls, finish FL/Patcher, then
+   write standalone firmware (it will need a serial-to-MIDI route, since USB is unused).
 
 ## 13. References
 - Mobius docs: https://mobius-looper.github.io/doc-main/
