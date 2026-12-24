@@ -1,4 +1,7 @@
-Mobius Helper/
+Mobius-Helper/
+├── bootloader/
+│   ├── bootloader.c
+│   └── bootloader.hex
 ├── controller_probe/
 │   ├── build/
 │   │   └── arduino.avr.leonardo/
@@ -9,7 +12,8 @@ Mobius Helper/
 │   │       └── controller_probe.ino.with_bootloader.hex
 │   └── controller_probe.ino
 ├── patches/
-│   └── phase1.md
+│   ├── phase1.md
+│   └── phase2.md
 ├── programmer/
 │   └── programmer.ino
 ├── .apply.py
@@ -18,7 +22,8 @@ Mobius Helper/
 ├── controller_probe.md
 ├── eeprom.hex
 ├── flash.hex
-├── flash.ps1
+├── flash_isp.ps1
+├── flash_serial.ps1
 ├── led_receiver.ino
 ├── looper-controller-midi.html
 ├── PROJECT.md
