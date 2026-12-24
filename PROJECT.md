@@ -50,15 +50,15 @@ A home-built hardware controller for live looping, similar to a BOSS RC-505:
 Within a ring the order is lower left, top left, top right, lower right.
 
 ### Electronics
-- **Pro Micro #1 (inputs):** reads multiplexers, sends MIDI. Its micro USB port is
-  ripped off. Firmware not dumped, pin mapping unknown. Original behaviour from
-  memory: knobs and sliders sent CC, sticks sent notes from C5 up, plus serial debug.
+- **Pro Micro #1 (inputs):** micro USB port is ripped off. Original firmware dumped
+  (`flash.hex`, `eeprom.hex` is blank). For now it is flashed over ISP and talks
+  through a USB-to-serial adapter.
 - **Pro Micro #2 (LEDs):** FastLED, data on pin 6, strip powered from its own 5 V
   jack. The Arduino gives data and ground only.
 - Both connect to an internal USB hub, wired to the PC with a non-standard cable.
   Do not let the hub get 5 V from a second source without checking for back-feed.
 
-### Dumping Pro Micro #1 (not done yet)
+### Dumping Pro Micro #1 (done with a custom ISP sketch; avrdude below failed)
 ISP pins: MOSI 16, MISO 14, SCK 15, plus RST, VCC, GND. Match the board voltage.
 Read only, before any write:
 ```
@@ -66,6 +66,13 @@ avrdude -c usbasp -p m32u4 -U flash:r:flash.hex:i -U eeprom:r:eeprom.hex:i -U lf
 ```
 Change `-c` for a different programmer. The dump is machine code, so look for the
 original `.ino` on the PC first.
+
+### Input board pins (from disassembling the original firmware)
+- Mux select S0-S3: pins 2, 3, 4, 5 (shared).
+- A0 mux ch 0-15: track stick axes. A2 mux ch 0-3: big stick axes.
+- Pin 6 mux ch 0-9: stick pushes (original code treats 0 as pressed).
+- A1 mux: initialised but never read; probably the 16 knobs and sliders.
+- Which channel is which control is mapped in the web app (stored in the browser).
 
 ## 5. Software architecture
 
@@ -82,7 +89,9 @@ web page --USB serial-----------> LED Pro Micro
 | File | Purpose | Status |
 |---|---|---|
 | `led_receiver.ino` | LED board serial receiver | Flashed, working |
-| `looper-controller-midi.html` | Main app: simulator, MIDI, LED output | In use |
+| `looper-controller-midi.html` | Main app: controls, mapping, MIDI, LEDs | New version, untested |
+| `programmer/programmer.ino`, `flash.ps1` | Flash input board through LED board | Untested |
+| `controller_probe/controller_probe.ino`, `controller_probe.md` | Raw input streaming | Untested |
 | `SimFeedback.msl` | Mobius state feedback | LEDs follow Mobius |
 | `system.xml` | Mobius config with 48 bindings | Full test not reported |
 | `device_SimController.py` | FL effect selection script | Never tested |
@@ -231,7 +240,7 @@ selected parameter. Dry/wet control for mic and tracks is also wanted.
   wait for sound.
 - Effect state feedback from FL to the page and LEDs.
 - Dry/wet control.
-- Firmware for Pro Micro #1, USB repair.
+- Standalone USB MIDI firmware for Pro Micro #1 (after FL/Patcher work), USB repair.
 
 ## 11. Effects: current thinking
 
@@ -252,7 +261,7 @@ current script cannot select effects inside Patcher and would need changes.
 2. Test tempo sync.
 3. Test one Patcher bank, then adapt the FL script.
 4. Add effect state feedback to the LEDs.
-5. Dump Pro Micro #1, map its pins, repair or replace it, write its firmware.
+5. Flash the probe, map controls, finish FL/Patcher, then write standalone firmware.
 
 ## 13. References
 - Mobius docs: https://mobius-looper.github.io/doc-main/
