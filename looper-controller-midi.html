@@ -1,0 +1,209 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Looper controller simulator</title>
+<meta name="claude:search" content="A simulator of a custom eight-track live looper controller with RGB LEDs. Click or hold the joysticks to record, overdub, mute, undo and clear, and watch the LED rings respond.">
+<style>
+:root{color-scheme:dark;--bg:#171a21;--panel:#20242e;--ink:#e8e6df;--mut:#9298a6;--key:#323848}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif;padding:16px}
+h1{font-size:18px;margin:0 0 8px}
+.bar{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+input[type=number]{width:70px}
+.scroll{overflow-x:auto}
+#dev{min-width:960px;background:var(--panel);border-radius:14px;padding:16px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.col{display:flex;flex-direction:column;align-items:center;gap:6px;width:108px}
+.led{width:14px;height:14px;border-radius:50%;background:#444}
+.ring{position:relative;width:96px;height:44px}.ring .led{position:absolute}
+.stick{display:grid;grid-template-columns:repeat(3,28px);grid-auto-rows:28px;gap:2px}
+button{background:var(--key);color:var(--ink);border:0;border-radius:6px;touch-action:none;user-select:none;cursor:pointer}
+button:active{filter:brightness(1.6)}
+.fader{writing-mode:vertical-lr;direction:rtl;height:100px}
+.big{width:90px}.small{width:64px}
+#log{color:var(--mut);height:90px;overflow:auto;margin-top:10px}
+</style></head><body>
+<h1>Looper controller simulator</h1>
+<div class="bar">
+<label>BPM <input id="bpm" type="number" value="100" min="40" max="240"></label>
+<label>Hold time (ms) <input id="hold" type="number" value="1000" step="100" min="200"></label>
+<button id="usb" style="padding:8px 12px">Connect LEDs</button>
+<button id="midi" style="padding:8px 12px">Connect MIDI</button>
+<button id="mic" style="padding:8px 12px">Play a mic signal</button>
+<span>Click a stick for a press, keep it down for a hold. The dot is push.</span>
+</div>
+<div class="scroll"><div id="dev">
+<div class="row" id="top"></div><div class="row" id="mid"></div>
+<div class="row" id="faders"></div><div class="row" id="rings"></div><div class="row" id="sticks"></div>
+</div></div>
+<div id="stats" style="margin-top:10px"></div>
+<div id="log" aria-live="polite"></div>
+<script>
+const $=id=>document.getElementById(id), leds=[];
+const el=(tag,cls,parent)=>{const e=document.createElement(tag);e.className=cls;parent.append(e);return e};
+const led=(n,p)=>{const e=el('div','led',p);e.title='LED '+n;leds[n]=e;return e};
+const log=m=>{const d=el('div','',$('log'));d.textContent=m;$('log').scrollTop=1e6};
+const tracks=Array.from({length:8},()=>({s:'empty',t0:0,len:0,armed:false,fx:false}));
+const fx={mic:{ch:0,config:false},track:{ch:0,config:false}};
+const flashes=[];
+let live=false,toMobius,toFL,nextCC=20;
+const tap=n=>{if(toMobius){toMobius.send([0x90,n,127]);toMobius.send([0x80,n,0],performance.now()+50)}};
+const cc=(n,v)=>{if(toFL)toFL.send([0xB1,n,v])};
+const beat=()=>60000/(+$('bpm').value||100);
+const flash=(ids,color,ms=300,delay=0)=>{const t=performance.now()+delay;flashes.push({ids,color,from:t,to:t+ms})};
+const ringIds=i=>[1,2,3,4].map(n=>i*4+n);
+
+function record(k){k.s='rec';k.t0=performance.now();k.armed=false}
+function finish(k){k.len=Math.max(1,Math.round((performance.now()-k.t0)/beat()));k.s='play';k.t0=performance.now()}
+function trackAct(i,a){
+ const k=tracks[i],r=ringIds(i);
+ if(live){
+  // note = track*8 + action: 0 Record, 1 Overdub, 2 Mute, 3 Reset, 4 Undo, 5 Redo
+  const act={'Up press':k.s==='empty'||k.s==='rec'?0:1,'Down press':2,'Down hold':3,'Left press':4,'Right press':5}[a];
+  if(act!==undefined)tap(i*8+act);
+  if(a==='Down hold')[0,400].forEach(d=>flash(r,[255,0,0],200,d));
+  if(a==='Left press')flash(r,[80,200,255]);
+  if(a==='Right press')flash(r,[170,60,255]);
+  if(a==='Push press'){k.fx=!k.fx;cc(50+i,k.fx?127:0);flash(r,k.fx?[255,255,255]:[255,80,0])}
+  return;
+ }
+ if(a==='Up press'){
+  if(k.s==='empty')record(k);else if(k.s==='rec')finish(k);
+  else k.s=k.s==='dub'?'play':'dub';
+ }else if(a==='Up hold'){if(k.s==='empty')k.armed=!k.armed}
+ else if(a==='Down press'){
+  if(k.s==='mute')k.s='play';else if(k.s==='play'||k.s==='dub')k.s='mute';
+ }else if(a==='Down hold'){
+  k.s='empty';k.armed=false;
+  [0,400].forEach(d=>flash(r,[255,0,0],200,d));[200,600].forEach(d=>flash(r,[0,0,0],200,d));
+ }else if(a==='Left press'&&k.s!=='empty')flash(r,[80,200,255]);
+ else if(a==='Right press'&&k.s!=='empty')flash(r,[170,60,255]);
+ else if(a==='Push press'){k.fx=!k.fx;log(`Track ${i+1} effect send ${k.fx?'on':'off'}`);flash(r,k.fx?[255,255,255]:[255,80,0])}
+}
+function bigAct(side,a){
+ const f=fx[side],ids=side==='mic'?[41,42]:[34,33];
+ const code=['Up press','Down press','Left press','Right press','Push press','Push hold'].indexOf(a);
+ if(live&&code>=0)cc((side==='mic'?60:70)+code,127);
+ if(a==='Push press'){f.config=!f.config;log(`${side}: ${f.config?'config':'normal'} mode`);return}
+ const [dir,kind]=a.split(' ');if(kind!=='press')return;
+ if(dir==='Up'||dir==='Down')log(`${side}: ${dir==='Up'?'previous':'next'} ${f.config?'parameter':'effect'}`);
+ else if(f.config){const on=dir==='Left';log(`${side}: effect ${on?'on':'off'}`);flash(ids,on?[255,255,255]:[255,80,0])}
+ else{f.ch=(f.ch+(dir==='Left'?2:1))%3;log(`${side}: effect channel ${f.ch+1}`)}
+}
+function stick(parent,name,handler){
+ const s=el('div','stick',parent);
+ ['','Up','','Left','Push','Right','','Down',''].forEach(d=>{
+  if(!d){el('span','',s);return}
+  const b=el('button','',s);b.textContent={Up:'▲',Down:'▼',Left:'◀',Right:'▶',Push:'●'}[d];
+  b.ariaLabel=name+' '+d;
+  let timer,down=false;
+  const start=()=>{if(down)return;down=true;timer=setTimeout(()=>{down=false;fire('hold')},+$('hold').value)};
+  const end=()=>{if(!down)return;down=false;clearTimeout(timer);fire('press')};
+  const fire=kind=>{log(`${name}: ${d} ${kind}`);handler(`${d} ${kind}`)};
+  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);start()};
+  b.onpointerup=end;
+  b.onpointercancel=()=>{down=false;clearTimeout(timer)};
+  b.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();start()}};
+  b.onkeyup=end;
+ });
+}
+const slider=(p,cls,label)=>{const i=el('input',cls,p);i.type='range';i.ariaLabel=label;const num=nextCC++;i.oninput=()=>cc(num,Math.round(i.value*1.27));i.onchange=()=>log(`${label}: ${Math.round(i.value*1.27)}`)};
+function big(side,knob,joy){
+ const c=el('div','col',$('top'));
+ slider(c,'big',side+' big knob');led(knob,c);stick(c,side+' selector',a=>bigAct(side,a));led(joy,c);
+}
+big('mic',42,41);el('span','',$('top')).textContent='Mic effects ◀ ▶ Track effects';big('track',33,34);
+[40,39,38,37,36,35].forEach((n,i)=>{const c=el('div','col',$('mid'));slider(c,'small',(i<3?'Mic':'Track')+' send '+(i%3+1));led(n,c)});
+tracks.forEach((_,i)=>{
+ slider(el('div','col',$('faders')),'fader',`Track ${i+1} volume`);
+ const ring=el('div','ring',el('div','col',$('rings')));
+ [[4,28],[24,4],[58,4],[78,28]].forEach(([x,y],j)=>{const e=led(i*4+j+1,ring);e.style.left=x+'px';e.style.top=y+'px'});
+ stick(el('div','col',$('sticks')),`Track ${i+1}`,a=>trackAct(i,a));
+});
+$('mic').onclick=()=>tracks.forEach(k=>{if(k.armed)record(k)});
+
+// frame() returns colors for LEDs 1-42. This is the part to port to FastLED.
+function frame(now){
+ const c=Array(43).fill([0,0,0]),B=beat();
+ tracks.forEach((k,i)=>{
+  if(k.armed){c[i*4+1+Math.floor(now/150)%4]=[255,0,0];return}
+  if(k.s==='empty')return;
+  if(k.s==='mute'){ringIds(i).forEach(n=>c[n]=[0,60,255]);return}
+  const beats=(now-k.t0)/B, len=k.s==='rec'?4:k.len;
+  const steps=live&&k.s!=='rec'?Math.floor(k.pos/128*8)+1:Math.floor((beats%len)/len*8)+1;
+  const base={rec:[255,0,0],dub:[255,200,0],play:[0,255,0]}[k.s];
+  const pulse=(clockAt?(now-clockAt)/B:beats)%1<.25?1:.6;
+  ringIds(i).forEach((n,j)=>{const level=steps>=2*j+2?1:steps===2*j+1?.4:0;c[n]=base.map(v=>v*level*pulse)});
+ });
+ [['mic',[40,39,38],42,41],['track',[37,36,35],33,34]].forEach(([side,small,knob,joy])=>{
+  const f=fx[side];
+  small.forEach((n,j)=>c[n]=j===f.ch?[0,180,255]:[25,35,45]);
+  c[knob]=f.config?[255,0,200]:[0,180,255];
+  c[joy]=f.config&&now%600<300?[255,0,200]:[60,60,60];
+ });
+ for(let i=flashes.length-1;i>=0;i--){
+  const f=flashes[i];if(now>f.to)flashes.splice(i,1);else if(now>=f.from)f.ids.forEach(n=>c[n]=f.color);
+ }
+ return c;
+}
+let port;
+$('usb').onclick=async()=>{
+ if(!navigator.serial){log('Open this file in Chrome or Edge to use USB');return}
+ if(port)return;
+ try{
+  port=await navigator.serial.requestPort();await port.open({baudRate:115200});
+  const w=port.writable.getWriter();log('LEDs connected');
+  const timer=setInterval(()=>{
+   if(w.desiredSize<=0)return;
+   const c=frame(performance.now()),out=[0xAA,0x55];
+   for(let n=1;n<=42;n++)out.push(...c[n].map(Math.round));
+   w.write(new Uint8Array(out)).catch(e=>{clearInterval(timer);port=null;log('LEDs disconnected. Reload the page to reconnect.')});
+  },33);
+ }catch(e){port=null;log('Could not connect: '+e.message)}
+};
+let ticks=0,clockAt=0,lastTick=0,beatTimes=[],rawTicks=0,fromMobius=0;
+function clock(e){
+ const b=e.data[0],t=e.timeStamp;
+ if(b===0xFA){ticks=0;beatTimes=[];return}   // FL pressed play
+ if(b!==0xF8)return;                          // 24 clock ticks per beat
+ rawTicks++;
+ if(t-lastTick<5)return;                      // ignore a doubled tick
+ if(t-lastTick>500){ticks=0;beatTimes=[]}
+ lastTick=t;
+ if(ticks++%24)return;
+ clockAt=t;beatTimes.push(t);
+ if(beatTimes.length>5)beatTimes.shift();
+ if(beatTimes.length>1)$('bpm').value=Math.round(60000*(beatTimes.length-1)/(t-beatTimes[0]));
+}
+setInterval(()=>{
+ if(!live)return;
+ $('stats').textContent=`Last second: ${fromMobius} messages from Mobius, ${rawTicks} clock ticks from FL`;
+ fromMobius=rawTicks=0;
+},1000);
+function feedback(e){
+ fromMobius++;
+ const [status,num,val]=e.data;
+ if(status!==0xBF)return;
+ if(num>=1&&num<=8){
+  const k=tracks[num-1],s=['empty','rec','dub','mute','play'][val];
+  if(s!==k.s){if(s==='rec')k.t0=performance.now();k.s=s;log(`Mobius: track ${num} ${s}`)}
+ }else if(num>=11&&num<=18)tracks[num-11].pos=val;
+}
+$('midi').onclick=async()=>{
+ try{
+  const m=await navigator.requestMIDIAccess();
+  const find=(list,name)=>[...list.values()].find(p=>p.name.includes(name));
+  toMobius=find(m.outputs,'SimToMobius');toFL=find(m.outputs,'SimToFL');
+  const from=find(m.inputs,'MobiusToSim');
+  if(!toMobius||!toFL||!from){log('Missing a port. Create SimToMobius, SimToFL and MobiusToSim, then click again.');return}
+  from.onmidimessage=feedback;live=true;
+  const fl=find(m.inputs,'FLClock');
+  if(fl)fl.onmidimessage=clock;else log('No FLClock port, so set BPM by hand.');
+  tracks.forEach(k=>{k.s='empty';k.pos=0;k.armed=false});
+  log('MIDI connected. Track state now comes from Mobius.');
+ }catch(e){log('Could not open MIDI: '+e.message)}
+};
+(function draw(){
+ const c=frame(performance.now());
+ leds.forEach((e,n)=>{const [r,g,b]=c[n],on=r+g+b>0;e.style.background=on?`rgb(${r},${g},${b})`:'#444';e.style.boxShadow=on?`0 0 10px rgb(${r},${g},${b})`:'none'});
+ requestAnimationFrame(draw);
+})();
+</script></body></html>
