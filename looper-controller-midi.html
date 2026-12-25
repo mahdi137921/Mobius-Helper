@@ -5,7 +5,7 @@
 :root{color-scheme:dark}
 body{margin:0;background:radial-gradient(circle at top,#232a3a,#0d0f14 70%) fixed;color:#e9e7e0;font:13px system-ui,sans-serif;padding:18px}
 .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-button,input[type=number]{background:#2b3244;color:inherit;border:1px solid #3d465c;border-radius:8px;padding:7px 11px}
+button,select,input[type=number]{background:#2b3244;color:inherit;border:1px solid #3d465c;border-radius:8px;padding:7px 11px}
 button{cursor:pointer}button:hover{border-color:#7aa2ff}
 input[type=number]{width:64px}
 #wiz{display:none;background:#33290f;border:1px solid #a98a2a;border-radius:10px;padding:12px;margin-bottom:12px}
@@ -23,14 +23,19 @@ input[type=number]{width:64px}
 .pad{width:72px;height:72px;border-radius:50%;background:radial-gradient(#111520,#242a39);border:1px solid #414a62;position:relative;touch-action:none;cursor:grab}
 .dot{position:absolute;left:22px;top:22px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8b95b0,#343b50);pointer-events:none}
 .dot.push{background:#7aa2ff}
-.fader{writing-mode:vertical-lr;direction:rtl;height:130px;accent-color:#7aa2ff}
+.fader{width:40px;height:150px;position:relative;cursor:ns-resize;touch-action:none}
+.fader:before,.fader:after{content:"";position:absolute;border-radius:4px}
+.fader:before{left:16px;width:8px;top:0;bottom:0;background:#080a0f;box-shadow:inset 0 0 4px #000}
+.fader:after{left:18px;width:4px;bottom:2px;height:calc(var(--v)*(100% - 4px));background:#7aa2ff;box-shadow:0 0 8px #7aa2ff}
+.fader i{position:absolute;z-index:1;left:2px;width:34px;height:18px;bottom:calc(var(--v)*(100% - 20px));border:1px solid #6d7892;border-radius:5px;background:linear-gradient(#59637b,#39415a 44%,#fff 44% 56%,#39415a 56%,#232a3b);box-shadow:0 4px 8px #000a}
 #stats,#raw,#log{color:#8d94a8;margin-top:8px}
 #raw{font:11px monospace;word-break:break-all}
 #log{height:90px;overflow:auto}
 </style></head><body>
 <div class="bar">
 <button id="midi">Connect MIDI</button><button id="usb">Connect LEDs</button>
-<button id="probe">Connect controller</button><button id="map">Map controls</button>
+<button id="probe">Connect controller</button><select id="one"></select><button id="map">Map controls</button>
+<button id="export">Export config</button>
 <button id="mic">Test mic signal</button>
 <label>BPM <input id="bpm" type="number" value="100"></label>
 <label>Hold ms <input id="hold" type="number" value="1000" step="100"></label>
@@ -125,11 +130,21 @@ function setPot(i,v){
  const p=pots[i];
  if(v===p.v)return;
  p.v=v;cc(20+i,v);
- if(p.input)p.input.value=v;else p.el.style.setProperty('--v',v/127);
+ p.el.style.setProperty('--v',v/127);p.val.textContent=v;
+}
+function addPot(i,e,parent,name){
+ el('i','',e);e.title=name;e.style.setProperty('--v',0);
+ pots[i]={name,el:e,v:0,val:el('div','cap',parent)};
+ pots[i].val.textContent=0;
+}
+function makeFader(i,parent,name){
+ const f=el('div','fader',parent);addPot(i,f,parent,name);
+ const move=e=>{const r=f.getBoundingClientRect();setPot(i,Math.round(clamp((r.bottom-10-e.clientY)/(r.height-20),0,1)*127))};
+ f.onpointerdown=e=>{f.setPointerCapture(e.pointerId);move(e)};
+ f.onpointermove=e=>{if(f.hasPointerCapture(e.pointerId))move(e)};
 }
 function makeKnob(i,parent,name,big){
- const k=el('div','knob'+(big?' big':''),parent);el('i','',k);k.title=name;k.style.setProperty('--v',0);
- pots[i]={name,el:k,v:0};
+ const k=el('div','knob'+(big?' big':''),parent);addPot(i,k,parent,name);
  let y,start;
  k.onpointerdown=e=>{k.setPointerCapture(e.pointerId);y=e.clientY;start=pots[i].v};
  k.onpointermove=e=>{if(k.hasPointerCapture(e.pointerId))setPot(i,Math.round(clamp(start+y-e.clientY,0,127)))};
@@ -142,10 +157,9 @@ const big=['mic','track'].map((side,n)=>{
  const holder=el('div','col',c);led(n?34:41,c);el('div','cap',c,side+' effects');
  return {side,holder};
 });
-[40,39,38,37,36,35].forEach((n,i)=>{const c=el('div','col',$('mid'));makeKnob(2+i,c,(i<3?'mic':'track')+' send '+(i%3+1));led(n,c)});
+[40,39,38,37,36,35].forEach((n,i)=>{const c=el('div','col',$('mid'));makeKnob(2+i,c,(i<3?'mic':'track')+' send '+(i%3+1));el('div','cap',c,(i<3?'Mic':'Track')+' FX '+(i%3+1)+' send');led(n,c)});
 tracks.forEach((_,i)=>{
- const f=el('input','fader',el('div','col',$('faders')));f.type='range';f.max=127;f.value=0;
- pots[8+i]={name:'slider '+(i+1),input:f,v:0};f.oninput=()=>{pots[8+i].v=+f.value;cc(28+i,+f.value)};
+ makeFader(8+i,el('div','col',$('faders')),'slider '+(i+1));
  const col=el('div','col',$('rings')),ring=el('div','ring',col);
  [[4,28],[24,4],[58,4],[78,28]].forEach(([x,y],j)=>{led(i*4+j+1,ring);leds[i*4+j+1].style.cssText=`left:${x}px;top:${y}px`});
  el('div','cap',col,'Track '+(i+1));
@@ -156,8 +170,13 @@ $('mic').onclick=()=>tracks.forEach(k=>{if(k.armed)record(k)});
 
 // ---------- raw controller input and mapping ----------
 let raw=null,map={stick:[],pot:[]},wiz=null;
-try{map=JSON.parse(localStorage.looperMap)||map}catch(e){}
-const save=()=>{try{localStorage.looperMap=JSON.stringify(map)}catch(e){}};
+try{const m=JSON.parse(localStorage.looperMap);if(m&&m.stick&&m.pot)map=m}catch(e){}
+map.pot.forEach(m=>{if(m)delete m.last});
+const save=()=>{try{localStorage.looperMap=JSON.stringify(map)}catch(e){log('Save failed: '+e.message)}};
+['bpm','hold','hi','lo'].forEach(id=>{
+ try{const v=localStorage.getItem('looper.'+id);if(v!==null)$(id).value=v}catch(e){}
+ $(id).addEventListener('change',()=>{try{localStorage.setItem('looper.'+id,$(id).value)}catch(e){}});
+});
 function axis(m){
  if(!m)return 0;
  const [j,rest,ext]=m,d=raw[j]-rest;
@@ -181,14 +200,14 @@ const steps=[];
 for(let i=0;i<10;i++)['u','r','p'].forEach(t=>steps.push([t,i]));
 for(let i=0;i<16;i++)['lo','hi'].forEach(t=>steps.push([t,i]));
 function ask(){
- if(!wiz||wiz.k>=steps.length){endMap();return}
- const [t,i]=steps[wiz.k],what={u:'push UP',r:'push RIGHT',p:'click DOWN',lo:'set to MINIMUM',hi:'set to MAXIMUM'}[t];
- $('ask').textContent=`${wiz.k+1}/${steps.length}: ${t==='lo'||t==='hi'?pots[i].name:sticks[i].name}: ${what}.`;
+ if(!wiz||wiz.k>=wiz.list.length){endMap();return}
+ const [t,i]=wiz.list[wiz.k],what={u:'push UP',r:'push RIGHT',p:'click DOWN',lo:'set to MINIMUM',hi:'set to MAXIMUM'}[t];
+ $('ask').textContent=`${wiz.k+1}/${wiz.list.length}: ${t==='lo'||t==='hi'?pots[i].name:sticks[i].name}: ${what}.`;
 }
 function endMap(){wiz=null;$('wiz').style.display='none';save()}
 function capture(){
  if(!wiz)return;
- const [t,i]=steps[wiz.k];
+ const [t,i]=wiz.list[wiz.k];
  const best=(a,b,ref)=>{let j=a;for(let n=a;n<=b;n++)if(Math.abs(raw[n]-ref[n])>Math.abs(raw[j]-ref[j]))j=n;return j};
  if(t==='lo')wiz.low=[...raw];
  else if(t==='hi'){
@@ -202,15 +221,31 @@ function capture(){
   if(Math.abs(raw[j]-wiz.rest[j])<(t==='p'?1:300))return log('No change seen. Try again.');
   m[t]=t==='p'?[j,raw[j]]:[j,wiz.rest[j],raw[j]];
  }
- wiz.k++;ask();
+ wiz.k++;save();ask();
 }
 $('map').onclick=()=>{
  if(!raw)return log('Connect the controller first');
- $('map').blur();wiz={k:0,rest:[...raw]};map={stick:[],pot:[]};$('wiz').style.display='block';ask();
+ $('map').blur();const one=$('one').value;
+ wiz={k:0,rest:[...raw],list:steps.filter(([t,i])=>!one||one===(t==='lo'||t==='hi'?'pot':'stick')+i)};
+ $('wiz').style.display='block';ask();
 };
 $('cap').onclick=()=>{capture();$('cap').blur()};
-$('skip').onclick=()=>{if(wiz){wiz.k+=steps[wiz.k][0]==='lo'?2:1;ask()}};
+$('skip').onclick=()=>{if(wiz){wiz.k+=wiz.list[wiz.k][0]==='lo'?2:1;ask()}};
 $('stop').onclick=endMap;
+$('one').append(new Option('All controls',''),...sticks.map((s,i)=>new Option(s.name,'stick'+i)),...pots.map((p,i)=>new Option(p.name,'pot'+i)));
+$('export').onclick=()=>{
+ const cfg={version:1,
+  channels:'0-15 A0 mux, 16-19 A2 mux, 20-35 A1 mux, 36-45 pin 6 mux',
+  format:'up/right: [channel, rest, full]. push: [channel, pressed value]',
+  settings:{holdMs:+$('hold').value,pressPercent:+$('hi').value,releasePercent:+$('lo').value},
+  sticks:sticks.map((s,i)=>{const m=map.stick[i]||{};return {name:s.name,up:m.u||null,right:m.r||null,push:m.p||null}}),
+  pots:pots.map((p,i)=>{const m=map.pot[i];return {name:p.name,cc:20+i,map:m?{channel:m.j,min:m.lo,max:m.hi}:null}})
+ };
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(cfg,null,1)],{type:'application/json'}));
+ a.download='looper-config.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
 document.onkeydown=e=>{if(wiz&&e.code==='Space'){e.preventDefault();if(!e.repeat)capture()}};
 $('probe').onclick=async()=>{
  try{

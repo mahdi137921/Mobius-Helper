@@ -1,3 +1,5 @@
+#include <FastLED.h>
+
 // Input Pro Micro: stream raw values on Serial1, 57600 baud.
 // Line: R, A0 mux x16, A2 mux x4, A1 mux x16, pin 6 mux x10
 #include <avr/wdt.h>

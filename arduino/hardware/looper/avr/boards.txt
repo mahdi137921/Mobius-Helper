@@ -1,0 +1,15 @@
+looper.name=Looper Input (serial adapter)
+looper.upload.tool=looperserial
+looper.upload.tool.default=looperserial
+looper.upload.protocol=serial
+looper.upload.maximum_size=28672
+looper.upload.maximum_data_size=2560
+looper.build.mcu=atmega32u4
+looper.build.f_cpu=16000000L
+looper.build.vid=0x2341
+looper.build.pid=0x8036
+looper.build.usb_product="Arduino Leonardo"
+looper.build.board=AVR_LEONARDO
+looper.build.core=arduino:arduino
+looper.build.variant=arduino:leonardo
+looper.build.extra_flags={build.usb_flags}

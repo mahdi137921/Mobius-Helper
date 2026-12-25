@@ -92,7 +92,8 @@ web page --USB serial-----------> LED Pro Micro
 | `led_receiver.ino` | LED board serial receiver | Flashed, working |
 | `looper-controller-midi.html` | Main app: controls, mapping, MIDI, LEDs | New version, untested |
 | `programmer/programmer.ino`, `flash_isp.ps1` | ISP flashing: install bootloader, restore | Untested |
-| `bootloader/`, `flash_serial.ps1` | Upload input board through the adapter | Compiled, untested |
+| `bootloader/`, `flash_serial.ps1` | Upload input board through the adapter | Working |
+| `arduino/`, `install_board.ps1` | Upload from Arduino IDE through the adapter | Untested |
 | `controller_probe/controller_probe.ino`, `controller_probe.md` | Raw input streaming | Untested |
 | `SimFeedback.msl` | Mobius state feedback | LEDs follow Mobius |
 | `system.xml` | Mobius config with 48 bindings | Full test not reported |

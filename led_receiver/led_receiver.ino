@@ -2,7 +2,7 @@
 
 #define NUM_LEDS 42
 #define DATA_PIN 6
-#define MAX_MA   1000   // Safe for USB power; raise to 1000+ only with an external 5V supply
+#define MAX_MA   2000   // Safe for USB power; raise to 1000+ only with an external 5V supply
 
 CRGB leds[NUM_LEDS];
 

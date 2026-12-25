@@ -1,0 +1,5 @@
+name=Looper Boards
+version=1.0.0
+tools.looperserial.upload.params.verbose=
+tools.looperserial.upload.params.quiet=
+tools.looperserial.upload.pattern=powershell -NoProfile -ExecutionPolicy Bypass -File "{runtime.platform.path}/flash_serial.ps1" -Port "{serial.port}" -App "{build.path}/{build.project_name}.hex"
