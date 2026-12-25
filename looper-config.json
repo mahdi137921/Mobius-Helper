@@ -1,0 +1,328 @@
+{
+ "version": 1,
+ "channels": "0-15 A0 mux, 16-19 A2 mux, 20-35 A1 mux, 36-45 pin 6 mux",
+ "format": "up/right: [channel, rest, full]. push: [channel, pressed value]",
+ "settings": {
+  "holdMs": 1000,
+  "pressPercent": 90,
+  "releasePercent": 10
+ },
+ "sticks": [
+  {
+   "name": "Track 1",
+   "up": [
+    14,
+    502,
+    0
+   ],
+   "right": [
+    15,
+    518,
+    0
+   ],
+   "push": [
+    45,
+    0
+   ]
+  },
+  {
+   "name": "Track 2",
+   "up": [
+    12,
+    526,
+    0
+   ],
+   "right": [
+    13,
+    526,
+    0
+   ],
+   "push": [
+    44,
+    0
+   ]
+  },
+  {
+   "name": "Track 3",
+   "up": [
+    10,
+    483,
+    0
+   ],
+   "right": [
+    11,
+    508,
+    0
+   ],
+   "push": [
+    43,
+    0
+   ]
+  },
+  {
+   "name": "Track 4",
+   "up": [
+    8,
+    520,
+    0
+   ],
+   "right": [
+    9,
+    508,
+    0
+   ],
+   "push": [
+    42,
+    0
+   ]
+  },
+  {
+   "name": "Track 5",
+   "up": [
+    6,
+    524,
+    0
+   ],
+   "right": [
+    7,
+    509,
+    0
+   ],
+   "push": [
+    41,
+    0
+   ]
+  },
+  {
+   "name": "Track 6",
+   "up": [
+    4,
+    507,
+    0
+   ],
+   "right": [
+    5,
+    506,
+    0
+   ],
+   "push": [
+    40,
+    0
+   ]
+  },
+  {
+   "name": "Track 7",
+   "up": [
+    2,
+    515,
+    0
+   ],
+   "right": [
+    3,
+    509,
+    0
+   ],
+   "push": [
+    39,
+    0
+   ]
+  },
+  {
+   "name": "Track 8",
+   "up": [
+    0,
+    501,
+    0
+   ],
+   "right": [
+    1,
+    512,
+    0
+   ],
+   "push": [
+    38,
+    0
+   ]
+  },
+  {
+   "name": "mic stick",
+   "up": [
+    16,
+    502,
+    1022
+   ],
+   "right": [
+    19,
+    505,
+    1022
+   ],
+   "push": [
+    36,
+    0
+   ]
+  },
+  {
+   "name": "track stick",
+   "up": [
+    17,
+    509,
+    1021
+   ],
+   "right": [
+    18,
+    506,
+    1021
+   ],
+   "push": [
+    37,
+    0
+   ]
+  }
+ ],
+ "pots": [
+  {
+   "name": "mic big knob",
+   "cc": 20,
+   "map": {
+    "channel": 20,
+    "min": 1022,
+    "max": 0
+   }
+  },
+  {
+   "name": "track big knob",
+   "cc": 21,
+   "map": {
+    "channel": 27,
+    "min": 1023,
+    "max": 0
+   }
+  },
+  {
+   "name": "mic send 1",
+   "cc": 22,
+   "map": {
+    "channel": 21,
+    "min": 1023,
+    "max": 0
+   }
+  },
+  {
+   "name": "mic send 2",
+   "cc": 23,
+   "map": {
+    "channel": 22,
+    "min": 1023,
+    "max": 0
+   }
+  },
+  {
+   "name": "mic send 3",
+   "cc": 24,
+   "map": {
+    "channel": 23,
+    "min": 1023,
+    "max": 0
+   }
+  },
+  {
+   "name": "track send 1",
+   "cc": 25,
+   "map": {
+    "channel": 24,
+    "min": 1023,
+    "max": 0
+   }
+  },
+  {
+   "name": "track send 2",
+   "cc": 26,
+   "map": {
+    "channel": 25,
+    "min": 1023,
+    "max": 0
+   }
+  },
+  {
+   "name": "track send 3",
+   "cc": 27,
+   "map": {
+    "channel": 26,
+    "min": 1023,
+    "max": 0
+   }
+  },
+  {
+   "name": "slider 1",
+   "cc": 28,
+   "map": {
+    "channel": 28,
+    "min": 1023,
+    "max": 0
+   }
+  },
+  {
+   "name": "slider 2",
+   "cc": 29,
+   "map": {
+    "channel": 29,
+    "min": 1023,
+    "max": 0
+   }
+  },
+  {
+   "name": "slider 3",
+   "cc": 30,
+   "map": {
+    "channel": 30,
+    "min": 1023,
+    "max": 0
+   }
+  },
+  {
+   "name": "slider 4",
+   "cc": 31,
+   "map": {
+    "channel": 31,
+    "min": 1023,
+    "max": 0
+   }
+  },
+  {
+   "name": "slider 5",
+   "cc": 32,
+   "map": {
+    "channel": 32,
+    "min": 1023,
+    "max": 0
+   }
+  },
+  {
+   "name": "slider 6",
+   "cc": 33,
+   "map": {
+    "channel": 33,
+    "min": 1023,
+    "max": 0
+   }
+  },
+  {
+   "name": "slider 7",
+   "cc": 34,
+   "map": {
+    "channel": 34,
+    "min": 1023,
+    "max": 0
+   }
+  },
+  {
+   "name": "slider 8",
+   "cc": 35,
+   "map": {
+    "channel": 35,
+    "min": 1023,
+    "max": 0
+   }
+  }
+ ]
+}

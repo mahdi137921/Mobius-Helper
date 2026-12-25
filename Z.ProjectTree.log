@@ -1,4 +1,10 @@
 Mobius-Helper/
+├── arduino/
+│   └── hardware/
+│       └── looper/
+│           └── avr/
+│               ├── boards.txt
+│               └── platform.txt
 ├── bootloader/
 │   ├── bootloader.c
 │   └── bootloader.hex
@@ -11,9 +17,13 @@ Mobius-Helper/
 │   │       ├── controller_probe.ino.with_bootloader.bin
 │   │       └── controller_probe.ino.with_bootloader.hex
 │   └── controller_probe.ino
+├── led_receiver/
+│   └── led_receiver.ino
 ├── patches/
 │   ├── phase1.md
-│   └── phase2.md
+│   ├── phase2.md
+│   ├── phase3.md
+│   └── phase3_fix.md
 ├── programmer/
 │   └── programmer.ino
 ├── .apply.py
@@ -24,7 +34,8 @@ Mobius-Helper/
 ├── flash.hex
 ├── flash_isp.ps1
 ├── flash_serial.ps1
-├── led_receiver.ino
+├── install_board.ps1
+├── looper-config.json
 ├── looper-controller-midi.html
 ├── PROJECT.md
 ├── SimFeedback.msl
