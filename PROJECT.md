@@ -29,7 +29,9 @@ One MIDI device shared by two apps. This needs the multi-client MIDI of Windows 
 |---|---|
 | `firmware/looper_brain/` | Pro Micro #2: USB MIDI, gestures, LEDs. `config.h` = calibration |
 | `firmware/input_board/` | Pro Micro #1: scans controls |
-| `bridge/looper_bridge.ps1` | Temporary: passes #1 data to #2 while the box is closed |
+| `bridge/looper_bridge.ps1` | Temporary: passes #1 data to #2 while FL runs |
+| `bridge/install_bridge.ps1` | Autostarts the bridge at login, copies the FL script |
+| `docs/phase7_questions.md` | Open design choices |
 | `arduino/`, `install_board.ps1`, `flash_serial.ps1` | Upload to #1 through the serial adapter |
 | `bootloader/` | Serial bootloader on #1 |
 | `programmer/`, `flash_isp.ps1` | ISP recovery, with #2 as programmer |
@@ -46,15 +48,16 @@ Not in this repo yet: `system.xml` (48 bindings), `device_SimController.py`
 - LEDs followed Mobius state (with the old web app).
 - Upload to #1 with `flash_serial.ps1`; all controls read and calibrated.
 - 8 tracks on separate FL inserts (reported done).
+- Phase 5: bridge, firmwares and controls, except big sticks and big knobs in FL.
 
 ### Untested
-- Both firmwares, the bridge and the FL script.
+- Phase 6: big sticks/knobs in FL, LED animations, bridge autostart.
 - Upload from Arduino IDE (`upload.protocol=serial` fix not confirmed).
 - All 48 bindings, overdub yellow, tempo sync, fader and knob links.
 
 ### Not built
 - Auto record on mic signal (Up hold does nothing).
-- Effect selection and effect state feedback from FL to LEDs.
+- Effect state feedback from FL to LEDs.
 - Dry/wet control.
 - Left, Right and Push hold on track sticks (undecided).
 
@@ -94,7 +97,7 @@ Ring order: lower left, top left, top right, lower right.
 |---|---|---|
 | To Mobius | 1 | Note (track-1)*8 + action: 0 Record, 1 Overdub, 2 Mute, 3 Reset, 4 Undo, 5 Redo |
 | To FL | 2 | CC 20-21 big knobs, 22-24 mic sends, 25-27 track sends, 28-35 faders |
-| To FL | 2 | CC 50-57 track to Track FX; 60-65 mic stick; 70-75 track stick |
+| To FL | 2 | CC 50-57 track to Track FX; 60-65 mic stick; 70-75 track stick (value = 8 + config*4 + bank) |
 | From Mobius | 16 | CC 1-8 mode (0 empty, 1 rec, 2 dub, 3 mute, 4 play), 11-18 position |
 | To device | 16 | CC 102 hold (x20 ms), 103 press %, 104 release % (saved on the board) |
 | From FL | - | MIDI clock |

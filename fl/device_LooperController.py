@@ -1,6 +1,117 @@
 # name=Looper Controller
+# Keeps FL from playing the looper notes, and drives the effects from the
+# two big sticks and big knobs. Effects = plugins in the slots of the FX inserts.
+import general
+import midi
+import mixer
+import plugins
+import ui
 
-# Notes on channel 1 are for Mobius. Stop FL from playing them.
+TRACKS = ((16, 17, 18), (11, 12, 13))  # side 0 = mic, side 1 = track
+NAMES = ("Mic FX", "Track FX")
+
+chan = [0, 0]
+config = [False, False]
+slot_of = {}    # insert -> selected slot
+param_of = {}   # (insert, slot) -> selected parameter
+last_knob = [None, None]
+
+
+def used_slots(track):
+    return [s for s in range(10) if plugins.isValid(track, s)]
+
+
+def current(side):
+    track = TRACKS[side][chan[side]]
+    slots = used_slots(track)
+    if not slots:
+        return track, None
+    if slot_of.get(track) not in slots:
+        slot_of[track] = slots[0]
+    return track, slot_of[track]
+
+
+def step_param(track, slot, start, step):
+    count = min(plugins.getParamCount(track, slot), 4096)
+    for i in range(1, count + 1):
+        p = (start + step * i) % count
+        if plugins.getParamName(p, track, slot):
+            return p
+    return None
+
+
+def current_param(track, slot):
+    if (track, slot) not in param_of:
+        param_of[(track, slot)] = step_param(track, slot, -1, 1)
+    return param_of[(track, slot)]
+
+
+def show(side, note=""):
+    track, slot = current(side)
+    text = "%s %d" % (NAMES[side], chan[side] + 1)
+    if slot is None:
+        ui.setHintMsg(text + ": no plugin in this insert")
+        return
+    text += " | " + plugins.getPluginName(track, slot)
+    p = current_param(track, slot)
+    if p is not None:
+        value = plugins.getParamValue(p, track, slot)
+        text += " | %s %d%%" % (plugins.getParamName(p, track, slot), round(value * 100))
+    if config[side]:
+        text += " [config]"
+    ui.setHintMsg(text + note)
+
+
+def set_enabled(track, slot, on):
+    event_id = mixer.getTrackPluginId(track, slot) + midi.REC_Plug_Mute
+    general.processRECEvent(event_id, 1 if on else 0,
+                            midi.REC_UpdateValue | midi.REC_UpdateControl)
+
+
+def stick(side, code, state):
+    config[side] = bool(state & 4)
+    chan[side] = min(state & 3, 2)
+    track, slot = current(side)
+    note = ""
+    if slot is not None and code in (0, 1):
+        step = -1 if code == 0 else 1
+        if config[side]:
+            p = current_param(track, slot)
+            if p is not None:
+                param_of[(track, slot)] = step_param(track, slot, p, step)
+        else:
+            slots = used_slots(track)
+            slot_of[track] = slots[(slots.index(slot) + step) % len(slots)]
+    elif slot is not None and code in (2, 3) and config[side]:
+        set_enabled(track, slot, code == 2)
+        note = " : ON" if code == 2 else " : OFF"
+    show(side, note)
+
+
+def knob(side, value):
+    first = last_knob[side] is None
+    last_knob[side] = value
+    if first:  # the position sent at power-up must not move a parameter
+        return
+    track, slot = current(side)
+    if slot is not None:
+        p = current_param(track, slot)
+        if p is not None:
+            plugins.setParamValue(value / 127, p, track, slot)
+    show(side)
+
+
 def OnMidiMsg(event):
     if event.midiId in (0x80, 0x90) and event.midiChan == 0:
         event.handled = True
+        return
+    if event.midiId != 0xB0 or event.midiChan != 1:
+        return
+    n = event.data1
+    if n in (20, 21):
+        event.handled = True
+        knob(n - 20, event.data2)
+    elif 60 <= n <= 65 or 70 <= n <= 75:
+        event.handled = True
+        side = 0 if n < 70 else 1
+        stick(side, n - (60 if side == 0 else 70), event.data2)

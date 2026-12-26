@@ -173,13 +173,15 @@ void trackAction(byte i, byte d, bool hold) {
 void bigAction(byte side, byte d, bool hold) {  // 0 mic, 1 track
   if (hold && d != D_PUSH) return;
   byte code = (d == D_PUSH) ? (hold ? 5 : 4) : d - 1;
-  sendCC((side ? 70 : 60) + code, 127);
-  if (hold) return;
-  if (d == D_PUSH) fxConfig[side] = !fxConfig[side];
-  else if (d == D_LEFT || d == D_RIGHT) {
-    if (fxConfig[side]) flash(8 + side, d == D_LEFT ? CRGB(255, 255, 255) : CRGB(255, 80, 0));
-    else fxChan[side] = (fxChan[side] + (d == D_LEFT ? 2 : 1)) % 3;
+  if (!hold) {
+    if (d == D_PUSH) fxConfig[side] = !fxConfig[side];
+    else if (d == D_LEFT || d == D_RIGHT) {
+      if (fxConfig[side]) flash(8 + side, d == D_LEFT ? CRGB(255, 255, 255) : CRGB(255, 80, 0));
+      else fxChan[side] = (fxChan[side] + (d == D_LEFT ? 2 : 1)) % 3;
+    }
   }
+  // value carries the state, so FL can never get out of step with the LEDs
+  sendCC((side ? 70 : 60) + code, 8 + (fxConfig[side] ? 4 : 0) + fxChan[side]);
 }
 
 void gesture(byte s) {
@@ -262,32 +264,73 @@ void render() {
   FastLED.show();
 }
 
+// ---------- animations ----------
+// Left to right position (0..255) of each LED on the box
+uint8_t ledX(byte k) { return k < 32 ? k / 4 * 32 + (k % 4 >= 2 ? 22 : 6) : (41 - k) * 28; }
+
+void intro() {
+  for (int f = 0; f <= 510; f += 6) {  // rainbow wave
+    for (byte k = 0; k < NUM_LEDS; k++) {
+      int d = f - ledX(k);
+      leds[k] = CRGB::Black;
+      if (d >= 0 && d <= 255) leds[k] = CHSV(ledX(k) + d / 2, 255, 255 - d);
+    }
+    FastLED.show();
+    delay(10);
+  }
+  const CRGB colors[3] = {CRGB(255, 0, 0), CRGB(255, 200, 0), CRGB(0, 255, 0)};
+  for (byte c = 0; c < 3; c++) {  // rings spin: record, overdub, play
+    for (byte j = 0; j < 4; j++) {
+      for (byte i = 0; i < 8; i++) leds[i * 4 + j] = colors[c];
+      FastLED.show();
+      delay(70);
+    }
+  }
+  for (int v = 255; v >= 0; v -= 5) {  // white flash, fade out
+    fill_solid(leds, NUM_LEDS, CRGB(v, v, v));
+    FastLED.show();
+    delay(10);
+  }
+}
+
+void idleAnim() {  // waiting: a soft light swinging across the box
+  int p = beatsin8(18, 0, 255);
+  for (byte k = 0; k < NUM_LEDS; k++) {
+    int d = abs((int)ledX(k) - p);
+    leds[k] = CHSV(140 + ledX(k) / 4, 240, d < 64 ? 200 - d * 3 : 8);
+  }
+  FastLED.show();
+}
+
 // ---------- main ----------
 void setup() {
   Serial.begin(115200);   // USB: frames from the bridge, text back
   FastLED.addLeds<WS2812B, DATA_PIN, GRB>(leds, NUM_LEDS);
   FastLED.setMaxPowerInVoltsAndMilliamps(5, MAX_MA);
-  fill_solid(leds, NUM_LEDS, CRGB(0, 30, 0));
-  FastLED.show();
-  delay(500);
+  intro();
   memset(potValue, 255, sizeof(potValue));
   loadSettings();
 }
 
 void loop() {
   static uint32_t lastFrame, lastShow;
+  static bool linked = false;
   readMidi();
   if (readFrame()) {
+    if (!linked) {
+      linked = true;
+      for (byte g = 0; g < 8; g++) flash(g, CRGB(0, 255, 80));  // connected
+    }
     lastFrame = millis();
     for (byte s = 0; s < 10; s++) gesture(s);
     updatePots();
     render();
-    lastShow = millis();
-  } else if (millis() - lastFrame > 200 && millis() - lastShow > 33) {
-    lastShow = millis();
-    render();
-    leds[0] = CRGB(60, 0, 60);  // purple LED 1 = no data from input board
-    FastLED.show();
+  } else if (millis() - lastFrame > 1500) {
+    linked = false;
+    if (millis() - lastShow > 20) {
+      lastShow = millis();
+      idleAnim();
+    }
   }
   releaseNotes();
   MidiUSB.flush();

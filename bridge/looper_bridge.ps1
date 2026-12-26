@@ -1,6 +1,24 @@
-# Forwards input board (serial adapter) -> LED board (USB). Ctrl+C to stop.
-# Finds both ports by what they say, and reconnects by itself.
+# Forwards input board (serial adapter) -> LED board (USB), only while FL Studio runs.
+# Installed by install_bridge.ps1. For debugging: close FL, then run with -Test.
+param([switch]$Test)
 $ErrorActionPreference = "Stop"
+$log = Join-Path $env:LOCALAPPDATA "LooperBridge.log"
+
+if (-not $Test) {
+  $mutex = New-Object System.Threading.Mutex($false, "LooperBridge")
+  if (-not $mutex.WaitOne(0)) { exit }
+  Set-Content $log "started $(Get-Date)"
+}
+
+$script:lastSaid = ""
+function Say($text) {
+  if ($text -eq $script:lastSaid) { return }
+  $script:lastSaid = $text
+  Write-Host $text
+  if (-not $Test) { Add-Content $log "$(Get-Date -Format T) $text" }
+}
+
+function Test-Wanted { $Test -or [bool](Get-Process -Name FL64 -ErrorAction SilentlyContinue) }
 
 function Open-Port($name, $baud, $dtr) {
   $p = New-Object System.IO.Ports.SerialPort $name, $baud
@@ -56,26 +74,36 @@ function Find-Input {
 }
 
 while ($true) {
+  if (-not (Test-Wanted)) { Say "Waiting for FL Studio"; Start-Sleep -Seconds 2; continue }
   $in = $null; $out = $null
   try {
-    "Searching..."
     $out = Find-Brain
     if (-not $out) { throw "LED board not found" }
     $in = Find-Input
     if (-not $in) { throw "input board not found" }
-    "Connected: input $($in.PortName), LED board $($out.PortName). r = raw values, Ctrl+C = stop."
+    Say "Connected: input $($in.PortName), LED board $($out.PortName)"
+    if ($Test) { Write-Host "r = raw values, Ctrl+C = stop" }
     $in.DiscardInBuffer()
     $last = [DateTime]::Now
+    $checked = $last
     while ($true) {
+      $now = [DateTime]::Now
       $b = Read-Bytes $in
-      if ($b.Length) { $out.Write($b, 0, $b.Length); $last = [DateTime]::Now }
-      elseif (([DateTime]::Now - $last).TotalSeconds -gt 2) { throw "no data from the input board" }
-      if ($out.BytesToRead) { Write-Host -NoNewline $out.ReadExisting() }
-      if ([Console]::KeyAvailable -and [Console]::ReadKey($true).KeyChar -eq 'r') { $out.Write("r") }
+      if ($b.Length) { $out.Write($b, 0, $b.Length); $last = $now }
+      elseif (($now - $last).TotalSeconds -gt 2) { throw "no data from the input board" }
+      if ($out.BytesToRead) {
+        $text = $out.ReadExisting()
+        if ($Test) { Write-Host -NoNewline $text }
+      }
+      if ($Test -and [Console]::KeyAvailable -and [Console]::ReadKey($true).KeyChar -eq 'r') { $out.Write("r") }
+      if (($now - $checked).TotalSeconds -gt 1) {
+        $checked = $now
+        if (-not (Test-Wanted)) { break }
+      }
       Start-Sleep -Milliseconds 2
     }
   } catch {
-    "Not connected: $($_.Exception.Message)"
+    Say "Not connected: $($_.Exception.Message)"
   } finally {
     foreach ($p in $in, $out) { if ($p) { try { $p.Close() } catch {} } }
   }
