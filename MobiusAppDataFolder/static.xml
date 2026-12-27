@@ -1,0 +1,342 @@
+<!--
+    Non-editable file of system information I want to keep out of compiled code.
+    Similar in style to help.xml and symbols.xml.
+
+    Mostly this contains the static tree and form definitions for the SessionEditor
+-->
+
+<StaticConfig>
+
+  <Tree name='sessionGlobal'>
+    <Tree name='General'/>
+    <Tree name='Sync' form='none'>
+      <Tree name='Leaders'/>
+      <Tree name='Transport'/>
+      <Tree name='External'/>
+    </Tree>
+    <Tree name='Scripts'/>
+    <Tree name='Overlay'/>
+  </Tree>
+  
+  <TreeForm name='sessionGlobalGeneral' title='General'
+        symbols='*section*Files,loadSnapshotMode,loadLoopMode,dropAutoSelect,*section*Audio,monitorAudio,inputLatency,outputLatency,noiseFloor,*section*Bindings,longPress,longDisable,spreadRange'/>
+  
+  <TreeForm name='sessionGlobalOverlay' title='Objects to Include'
+        symbols='sessionOverlay'/>
+
+  <TreeForm name='sessionGlobalScripts' title='Event Scripts'
+            symbols='eventScript,*spacer*,periodicScriptLow,periodicScriptMedium,periodicScriptHigh'/>
+  
+  <TreeForm name='sessionGlobalSyncLeaders' title='Leader/Master Auto Select' suppressPrefix='Leaders'
+        symbols='leaderResetElection,masterResetElection'/>
+
+  <!-- leave out transportMetronome till ready -->
+  <TreeForm name='sessionGlobalSyncTransport' title='Transport Parameters' suppressPrefix='Transport'
+        symbols='transportTempo,transportMinTempo,transportMaxTempo,*spacer*,transportBeatsPerBar,transportBarsPerLoop,*spacer*,transportMidi,transportClocks,transportManualStart,transportManualStop,*spacer*,transportStartQuantize,transportRealignQuantize,transportStopQuantize,transportStopQuantizeFallback'/>
+
+  <TreeForm name='sessionGlobalSyncExternal' title='External Sync Parameters' suppressPrefix='External'
+            symbols='*section*Host,hostOverride,hostBeatsPerBar,hostBarsPerLoop,*section*MIDI,midiBeatsPerBar,midiBarsPerLoop'/>
+  
+  <!-- =========================================================================
+       ParameterTree Forms
+
+       These aren't actually form definitions like the ones for Global parameters,
+       they just serve to define a title and to define the order of
+       the possible symbols if they are chosen to be included.
+
+       Since TreeNode can also define a symbol list, the only thing this really
+       provides is the form title so this all could be eliminated if we gave
+       TreeNode a title, but keeping it around for awhile in case we need to do
+       other formy things in here that shouldn't clutter up the TreeNode.
+
+       ========================================================================= -->
+
+  <Tree name='sessionCategory'>
+    <Tree name='Greatest Hits'/>
+    <Tree name='General'/>
+    <Tree name='Ports'/>
+    <Tree name='Midi'/>
+    <Tree name='Sync'/>
+    <Tree name='Advanced Sync'/>
+    <Tree name='Mixer'/>
+    <Tree name='Follow'/>
+    <Tree name='Quantize'/>
+    <Tree name='Switch'/>
+    <Tree name='Functions'/>
+    <Tree name='Effects'/>
+    <!-- leave out for now 
+         <Tree name='Advanced'/>
+    -->
+    <Tree name='Overlay'/>
+  </Tree>    
+
+  <TreeForm name='sessionCategoryGreatest Hits' title='Common Options'
+        symbols='trackName,trackGroup,loopCount,*spacer*,recordUnit,externalSyncSource,masterRequest,*spacer*,quantize,switchQuantize,subcycles,*spacer*,resetMode'/>
+
+  <TreeForm name='sessionCategoryGeneral' title='Track Identity'
+        symbols='trackName,trackGroup,focusLock,loopCount'/>
+
+  <TreeForm name='sessionCategoryPorts' title='IO Ports'
+        symbols='audioInputPort,audioOutputPort,pluginInputPort,pluginOutputPort,mono'/>
+  
+  <TreeForm name='sessionCategoryMidi' title='MIDI Devices'
+        symbols='midiInput,midiInputChannels,*spacer*,midiOutput,midiChannelOverride,midiThru'/>
+  
+  <!-- leave out recordEnd until that gets fleshed out -->
+  <TreeForm name='sessionCategorySync' title='Record Synchronization'
+            symbols='recordUnit,externalSyncSource,masterRequest,*spacer*,autoRecordUnits,recordThresholdEnable,recordThreshold'/>
+  
+  <TreeForm name='sessionCategoryMixer' title='Mixer'
+        symbols='input,output,feedback,altFeedback,altFeedbackEnable,pan'/>
+
+  <TreeForm name='sessionCategoryFollow' title='MIDI Follower Options'
+            symbols='playSync,followStart,followStartMuted,followStop,followMute'/>
+
+  <!-- removed overdubQuantized since SymbolOptions can do that
+       removed bounceQuantize since Bounce needs to be redesigned anyway -->
+  <TreeForm name='sessionCategoryQuantize' title='Quantization Control'
+        symbols='subcycles,quantize,*spacer*,switchQuantize,switchConfirm,emptySwitchQuantize,*spacer*,realignQuantize'/>
+  
+  <!-- leaving out till ready: switchVelocity -->
+  <TreeForm name='sessionCategorySwitch' title='Loop and Track Select Options'
+        symbols='*section*Loop Switch,switchConfirm,switchDuration,switchLocation,returnLocation,timeCopyMode,soundCopyMode,emptyLoopAction,*spacer*,recordTransfer,overdubTransfer,reverseTransfer,speedTransfer,*section*Track Select,trackLeaveAction,emptyTrackAction'/>
+  
+  <TreeForm name='sessionCategoryFunctions' title='Miscellaneous Function Options'
+        symbols='maxUndo,maxRedo,*spacer*,resetMode,muteMode,muteCancel,multiplyMode,recordResetsFeedback,roundingOverdub,shuffleMode,slipMode,slipTime,speedRecord,*spacer*,windowEdgeUnit,windowEdgeAmount,windowSlideUnit,windowSlideAmount'/>
+
+  <!-- not included: pitchSequence,pitchShiftRestart,pitchStepRange,pitchBendRange,timeStretchRange
+  -->
+  <TreeForm name='sessionCategoryEffects' title='Speed and Pitch Effects'
+        symbols='speedSequence,speedShiftRestart,speedStepRange,speedBendRange'/>
+  
+  <TreeForm name='sessionCategoryAdvanced' title="Things You Probably Don't Need"
+        symbols='noFeedbackUndo,noLayerFlattening'/>
+
+  <TreeForm name='sessionCategoryOverlay' title='Objects to Include'
+            symbols='trackOverlay'/>
+
+  <!-- left out autoRecord -->
+  <TreeForm name='sessionCategoryAdvanced Sync' title='Experimental things for the brave'
+            symbols='*section*Recording,hardLeader,recordStart,recordAlign,recordStartLimit,syncStoppedRecord,*section*Recording Leader Fallbacks,recordUnitFallback,recordStartFallback,autoRecordUnitsFallback,*section*Quantize Leader Fallbacks,quantizeFallback,switchQuantizeFallback,realignQuantizeFallback,extensionQuantize,*section*Realign,realignCorrection,*section*Leader/Master Auto Select,leaderAcceptance,leaderResetElection,*spacer*,masterAcceptance,masterResetElection'/>
+  
+  <!-- =========================================================================
+       System Configuration Forms
+
+       These are used by the System Parameters editor 
+       ========================================================================= -->
+
+  <Form name='systemPlugin' system='true'>
+    <Field name='pluginInputs' type='string'/>
+    <Field name='pluginOutputs' type='string'/>
+  </Form>
+
+  <!-- this one is no longer used, userLibrary is handled by UserLibraryTask
+       and it isn't worth a popup just for quicksaveFile -->
+  <Form name='systemFiles' system='true'>
+    <Field name='userLibrary' type='string' file='true'/>
+    <Field name='quicksaveFile' type='string'/>
+  </Form>
+
+  <!-- =========================================================================
+       Binding Forms
+
+       These are used by the BindingEditor (BindingDetails) to present
+       a form to gather action arguments to a built-in function
+   ========================================================================= -->
+
+  <Form name='Reset' overrides='resetMode'/>
+  <Form name='TrackReset' overrides='resetMode'/>
+  <Form name='GlobalReset' overrides='resetMode'/>
+
+  <!-- todo: recordResetsFeedback? -->
+  <Form name='Record' overrides='externalSyncSource,recordUnit,recordStart,recordAlign,recordStartLimit,autoRecord,autoRecordUnits,recordThreshold,recordSyncThreshold'>
+  </Form>
+  
+  <Form name='AutoRecord' overrides='externalSyncSource,recordUnit,recordStart,recordAlign,recordStartLimit,autoRecordUnits,recordThreshold,recordSyncThreshold'>
+  </Form>
+  
+  <Form name='SamplePlay'>
+    <Field name='number' label='Sample Number' type='int' required='true'/>
+  </Form>
+  
+  <Form name='Leader'>
+    <Field name='number' type='int' label='Track To Select'
+           valueGenerator='trackNumber'/>
+  </Form>
+  
+  <Form name='TransportMaster'>
+    <Field name='number' type='int' label='Track To Select'
+           valueGenerator='trackNumber'/>
+  </Form>
+
+  <Form name='SelectTrack' overrides='emptyTrackAction,trackLeaveAction'>
+    <Field name='number' type='int' required='true' label='Track To Select'
+           valueGenerator='trackNumber'/>
+  </Form>
+
+  <Form name='NextTrack' overrides='emptyTrackAction,trackLeaveAction'/>
+  <Form name='PrevTrack' overrides='emptyTrackAction,trackLeaveAction'/>
+  
+
+  <!-- values can be the name of a group plus a few special keywords
+       like "next" and "clear"
+       -->
+  <Form name='TrackGroup'>
+    <Field name='spec' type='string' label='Group'
+           valueGenerator='trackGroup'/>
+  </Form>
+
+  <!-- argument is not required and defaults to 2
+       consider getting rid of Divide3 and Divide4
+  -->
+  <Form name='Divide'>
+    <Field name='number' type='int' label='Divisions (default 2)'/>
+  </Form>    
+  <Form name='InstantMultiply'>
+    <Field name='number' type='int' label='Multiplications (default 2)'/>
+  </Form>
+
+  <Form name='Multiply' overrides='multiplyMode'/>
+
+  <!-- todo: switchVelocity, the follow options
+       note these do not override switchQuantize, for action overrides, quantize is used consistently
+  -->
+  <Form name='SelectLoop' overrides='quantize,switchLocation,switchDuration,returnLocation,emptyLoopAction,timeCopyMode,soundCopyMode'>
+    <Field name='number' type='int' required='true' label='Loop To Select'
+           valueGenerator='loopNumber'/>
+  </Form>
+  <Form name='NextLoop' overrides='quantize,switchLocation,switchDuration,returnLocation,emptyLoopAction,timeCopyMode,soundCopyMode'>
+  </Form>
+  <Form name='PrevLoop' overrides='quantize,switchLocation,switchDuration,returnLocation,emptyLoopAction,timeCopyMode,soundCopyMode'>
+  </Form>
+
+  <!-- this was allowed in bindings for awhile, but the argument is a frame number
+       which is useless for users, need to support some location keywords if
+       we expose this for bindings
+       -->
+  <Form name='Move'>
+    <Field name='location' type='int' label='Location'/>
+  </Form>
+
+  <Form name='Mute' overrides='muteMode'>
+  </Form>
+
+  <!-- todo: roundingOverdub ? -->
+  
+  <!-- this is actually more complicated, it accepts a "pattern"
+       but is only callable from MOS scripts, needs work
+       -->
+  <Form name='Shuffle' overrides='shuffleMode'>
+    <Field name='pattern' type='string' label='Pattern'/>
+  </Form>
+
+  <!-- what exactly does the non-directional Slip do?
+       slipTime applies only to msec slip which is obscure -->
+  <Form name='Slip' overrides='slipMode'>
+    <Field name='units' type='int' label='Units'/>
+  </Form>
+  
+  <Form name='SlipForward' overrides='slipMode'>
+    <Field name='units' type='int' label='Units'/>
+  </Form>
+  
+  <Form name='SlipBackward' overrides='slipMode'>
+    <Field name='units' type='int' label='Units'/>
+  </Form>
+
+  <Form name='SpeedDown'>
+    <Field name='amount' type='int' label='Amount'/>
+  </Form>
+  
+  <Form name='SpeedStep'>
+    <Field name='step' type='int' label='Scale Degree'/>
+  </Form>
+  
+  <Form name='SpeedUp'>
+    <Field name='amount' type='int' label='Amount'/>
+  </Form>
+
+  <!-- what about SUSSpeedToggle ? -->
+  <Form name='SpeedToggle'>
+    <Field name='step' type='int' label='Scale Degree'/>
+  </Form>
+
+  <!-- TODO: Most of the Window functions accept arguments -->
+  
+  <Form name='LoadSession'>
+    <Field name='name' type='string' label='Session Name'/>
+  </Form>
+  
+  <Form name='LoadSnapshot'>
+    <Field name='name' type='string' label='Snapshot Name'/>
+  </Form>
+
+  <!-- todo: use loadLoopMode to determine what happens
+       immediately after loading: usually stop but could be play.
+       need a way in the form to specify mandatory parameter overrides so you can
+       force Stop without having to ask for an override, or have the editor understand
+       that the default for restore mode is different than what the session says it is
+
+       adding filePurpose will cause a YanFile but the chooser options aren't working
+       right, it forces a folder selection, leave off until you revisit the file choosing
+       interface
+       -->
+  <Form name='LoadLoop'>
+    <Field name='file' type='string' label='Loop File'/>
+    <Field name='track' valueGenerator='trackNumber'/>
+    <Field name='loop' valueGenerator='loopAvailable'/>
+    <Field name='select' type='bool'/>
+  </Form>
+  
+  <Form name='LoadMidi'>
+    <Field name='file' type='string' label='MIDI File'/>
+    <Field name='track' valueGenerator='trackNumber'/>
+    <Field name='loop' valueGenerator='loopAvailable'/>
+  </Form>
+
+  <!-- todo: SaveLoop
+       this has arguments that DragonDropper adds but when used in a binding
+       it is unclear whether arguments are useful, still for symetry with LoadLoop
+       -->
+
+  <!-- valueGenerator should be more specfic about mutex vs. overlays -->
+  <Form name='ActivateBindings'>
+    <Field name='name' type='string'
+           label='Binding Set Name' valueGenerator='bindingSet'/>
+  </Form>
+  <Form name='DeactivateBindings'>
+    <Field name='name' type='string'
+           label='Binding Set Name' valueGenerator='bindingSet'/>
+  </Form>
+  <Form name='ToggleBindings'>
+    <Field name='name' type='string'
+           label='Binding Set Name' valueGenerator='bindingSet'/>
+  </Form>
+
+  <Form name='Realign' overrides='quantize,realignCorrection'/>
+  <Form name='MuteRealign' overrides='quantize,realignCorrection'/>
+    
+  <Form name='ShowPanel'>
+    <Field name='name' type='string' label='Panel Name' required='true'/>
+  </Form>
+  
+  <Form name='Message'>
+    <Field name='message' type='string' label='Message' required='true'/>
+  </Form>
+  <Form name='Alert'>
+    <Field name='message' type='string' label='Message' required='true'/>
+  </Form>
+
+  <Form name='TestThreshold'>
+    <Field name='level' type='int'/>
+  </Form>
+  
+  <Form name='TransportStart' overrides='transportStartQuantize'/>
+  <Form name='TransportRealign' overrides='transportRealignQuantize'/>
+  <Form name='TransportMuteRealign' overrides='transportRealignQuantize'/>
+  <Form name='TransportStop' overrides='transportStopQuantize,transportStopQuantizeFallback'/>
+  <Form name='TransportStartStop' overrides='transportStartQuantize,transportStopQuantize,transportStopQuantizeFallback'/>
+
+  <!-- todo: the various windowEdge parameters -->
+  
+</StaticConfig>

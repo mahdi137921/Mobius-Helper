@@ -1,0 +1,140 @@
+<MobiusConfig
+  version='1'
+  noiseFloor='13'
+  maxSyncDrift='2048'
+  trackCount='8'
+  groupCount='2'
+  maxLoops='4'
+  longPress='500'
+  spreadRange='48'
+  setup='Default'
+  controllerActionThreshold='0'>
+  <Preset
+    name='Default'
+    altFeedbackEnable='true'
+    emptyLoopAction='none'
+    emptyTrackAction='none'
+    loopCount='4'
+    maxRedo='2'
+    multiplyMode='normal'
+    muteCancel='never'
+    muteMode='continue'
+    overdubTransfer='off'
+    pitchBendRange='12'
+    pitchStepRange='24'
+    pitchTransfer='off'
+    quantize='loop'
+    speedBendRange='12'
+    speedStepRange='24'
+    speedTransfer='off'
+    timeStretchRange='12'
+    recordTransfer='off'
+    returnLocation='follow'
+    reverseTransfer='off'
+    roundingOverdub='true'
+    shuffleMode='reverse'
+    slipMode='subcycle'
+    soundCopyMode='play'
+    subcycles='4'
+    switchDuration='permanent'
+    switchLocation='follow'
+    switchQuantize='off'
+    timeCopyMode='play'
+    trackLeaveAction='none'
+    windowEdgeAmount='1'
+    windowEdgeUnit='loop'
+    windowSlideAmount='1'
+    windowSlideUnit='loop'/>
+  <Setup
+    name='Default'
+    active='0'
+    defaultSyncSource='track'
+    defaultTrackSyncUnit='loop'>
+    <SetupTrack
+      input='127'
+      output='127'
+      feedback='127'
+      altFeedback='127'
+      pan='64'
+      syncSource='track'
+      trackSyncUnit='loop'/>
+    <SetupTrack
+      input='127'
+      output='127'
+      feedback='127'
+      altFeedback='127'
+      pan='64'
+      syncSource='default'
+      trackSyncUnit='default'/>
+    <SetupTrack
+      input='127'
+      output='127'
+      feedback='127'
+      altFeedback='127'
+      pan='64'
+      syncSource='default'
+      trackSyncUnit='default'/>
+    <SetupTrack
+      input='127'
+      output='127'
+      feedback='127'
+      altFeedback='127'
+      pan='64'
+      syncSource='default'
+      trackSyncUnit='default'/>
+    <SetupTrack
+      input='127'
+      output='127'
+      feedback='127'
+      altFeedback='127'
+      pan='64'
+      syncSource='default'
+      trackSyncUnit='default'/>
+    <SetupTrack
+      input='127'
+      output='127'
+      feedback='127'
+      altFeedback='127'
+      pan='64'
+      syncSource='default'
+      trackSyncUnit='default'/>
+    <SetupTrack
+      input='127'
+      output='127'
+      feedback='127'
+      altFeedback='127'
+      pan='64'
+      syncSource='default'
+      trackSyncUnit='default'/>
+    <SetupTrack
+      input='127'
+      output='127'
+      feedback='127'
+      altFeedback='127'
+      pan='64'
+      syncSource='default'
+      trackSyncUnit='default'/>
+  </Setup>
+  <BindingSet ordinal='0'>
+    <Binding name='output' trigger='host'/>
+    <Binding name='feedback' trigger='host'/>
+    <Binding name='Record' trigger='key' value='82'/>
+    <Binding name='Reset' trigger='key' value='27'/>
+    <Binding name='NextLoop' trigger='key' value='65576'/>
+    <Binding name='PrevLoop' trigger='key' value='65574'/>
+    <Binding name='PrevTrack' trigger='key' value='65573'/>
+    <Binding name='NextTrack' trigger='key' value='65575'/>
+    <Binding name='UIParameterUp' trigger='key' value='327718'/>
+    <Binding name='UIParameterDown' trigger='key' value='327720'/>
+    <Binding name='UIParameterInc' trigger='key' value='327719'/>
+    <Binding name='UIParameterDec' trigger='key' value='327717'/>
+    <Binding name='Play' trigger='key' value='32'/>
+    <Binding name='Pause' trigger='key' value='80'/>
+    <Binding name='Overdub' trigger='key' value='79'/>
+  </BindingSet>
+  <SampleConfig>
+    <Sample path='$INSTALL/test/samples/gcloop.wav' button='true'/>
+  </SampleConfig>
+  <GroupDefinition name='A' color='0'/>
+  <GroupDefinition name='B' color='0'/>
+</MobiusConfig>

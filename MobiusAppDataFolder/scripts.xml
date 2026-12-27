@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ScriptRegistry>
+  <Machine name="Crysys-PC">
+    <Files>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\SimFeedback.msl"
+            name="SimFeedback" added="1798067284518"/>
+    </Files>
+  </Machine>
+</ScriptRegistry>

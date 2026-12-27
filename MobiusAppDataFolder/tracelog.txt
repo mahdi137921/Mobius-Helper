@@ -1,0 +1,1911 @@
+MslPools: created/requested/returned/deleted/pooled
+  values: 0 0 0 0
+  errors: 0 0 0 0
+  results: 0 0 0 0
+  bindings: 0 0 0 0
+  stacks: 0 0 0 0
+  sessions: 0 0 0 0
+MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
+MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
+*** 27 Dec 2026 8:32:10pm ***
+Supervisor: Beginning Plugin Initialization
+Supervisor: Host FruityLoops
+Supervisor: Plugin type VST3
+Supervisor: Root path C:\Users\Crysys\AppData\Local\Circular Labs\Mobius
+Supervisor: OS Computer name Crysys-PC
+Supervisor: Simplfied Computer name Crysys-PC
+Supervisor: meter Start elapsed 2
+Symbolizer: Reading symbol file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\symbols.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\system.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\uiconfig.xml
+SymbolTable: 167 functions 222 parameters 0 scripts 0 objects
+Symboliszer: There are 164 parameters
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\static.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\devices.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\mobius.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\parameters.xml
+Supervisor: Loaded startup session Default
+Supervisor: meter Initialize symbols elapsed 12
+Supervisor: meter MainWindow elapsed 0
+MobiusShell::initialize
+MobiusKernel::initialize
+Mobius: object sizes
+  Layer: 256
+  Loop: 184
+  Track: 1448
+  Action: 632
+Mobius::initialize
+Mobius: MOS scriptOnly function overlap MidiOut
+Mobius::configureTracks Reconfiguring tracks
+Transport: Changing clock tempo
+Transport: Optimizing for same tempo
+Transport: Changing clock tempo
+Transport: Sending Stop during session load
+MobiusShell::installScripts
+Supervisor: meter Mobius elapsed 21
+Supervisor: meter Maintenance Thread elapsed 0
+Supervisor: meter Devices elapsed 0
+Supervisor: meter Display Update elapsed 0
+Parametizer::initialize
+Parametizer::install
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\SimF
+Supervisor: meter Parameters elapsed 7
+Supervisor: Total startup time 42
+TaskMaster: Task ran to completion without suspending SnapshotStartup
+Supervisor::start finished
+Plugin busses at construction
+AudioStream: prepareToPlayPlugin first call
+AudioStream: prepareToPlayPlugin samplesPerBlock 240 sampleRate 44100
+AudioStream: releaseResources
+AudioStream: prepareToPlayPlugin
+AudioStream: prepareToPlayPlugin samplesPerBlock 240 sampleRate 44100
+Plugin busses at first block
+MobiusKernel: Changing block size from 0 to 240
+HostAnalyzer: Time signature 4 / 4
+HostAnalyzer: Start
+ERROR: HostAnalyzer: Starting in the middle of a beat
+HostAnalyzer: New host tempo 100.000000
+HostAnalyzer: Changing unit length 26460
+Transport: Optimizing for same tempo
+Transport: Sending Stop during session load
+MidiAnalyzer: Unlocking on globalReset
+101 0: Track::reset
+201 0: Track::reset
+301 0: Track::reset
+401 0: Track::reset
+501 0: Track::reset
+601 0: Track::reset
+701 0: Track::reset
+801 0: Track::reset
+NotifierScript: Script resolved SimFeedback interval 100
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -240
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -1200
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -2451
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3651
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -4349
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+MobiusPluginAudioProcessorEditor: Constructing
+Supervisor::getPluginEditorComponent
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+101 -240: Function Reset down
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+101 -240: Function Record down
+101 -240: Loop: Set mode synchronize
+101 -240: EventManager: Add pending event Record(Record) 0
+101 -240: Sync: Scheduled pulsed RecordStart
+ERROR: HostAnalyzer: Transport loop detected
+101 0: Loop: Set mode play
+101 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+101 0: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+SyncMaster: Host drift -5309
+101 80011: Function Record down
+101 80011: Sync: Added pulsed RecordStop
+101 80011: EventManager: Add pending event RecordStop(Record) 105840
+ERROR: HostAnalyzer: Transport loop detected
+101 105840: Sync: Stopping after 4 goal units reached
+101 105840: Loop: prepareLoop: loop frames 105840 remaining 0
+101 105840: Sync: Activating RecordStop at 105840 frames
+101 105840: E: RecordStop(Record) 105840
+101 105840: Loop: shift: playing 0, new record layer 1
+101 0: Loop: Set mode play
+101 0: Layer: Applying fade out before frame 105840
+101 91: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+101 80011: Function Reset down
+101 80011: Layer: Capture fade tail, 128 frames at 80491
+101 80011: Loop: Set mode reset
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+101 -240: Function Record down
+101 -240: Loop: Set mode synchronize
+101 -240: EventManager: Add pending event Record(Record) 0
+101 -240: Sync: Scheduled pulsed RecordStart
+101 0: Loop: Set mode play
+101 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+101 0: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+SyncMaster: Host drift -5309
+101 89611: Function Record down
+101 89611: Sync: Added pulsed RecordStop
+101 89611: EventManager: Add pending event RecordStop(Record) 105840
+ERROR: HostAnalyzer: Transport loop detected
+101 105840: Sync: Stopping after 4 goal units reached
+101 105840: Loop: prepareLoop: loop frames 105840 remaining 0
+101 105840: Sync: Activating RecordStop at 105840 frames
+101 105840: E: RecordStop(Record) 105840
+101 105840: Loop: shift: playing 2, new record layer 3
+101 0: Loop: Set mode play
+101 0: Layer: Applying fade out before frame 105840
+101 91: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+101 76171: Function SelectTrack down
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+201 -240: Function Record down
+201 -240: Loop: Set mode synchronize
+201 -240: EventManager: Add pending event Record(Record) 0
+201 -240: Sync: Scheduled pulsed RecordStart
+ERROR: HostAnalyzer: Transport loop detected
+201 -240: Function Record down
+201 -240: EventManager: Add pending event RecordStop(Record) 26460
+201 0: Loop: Set mode play
+201 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+201 26460: Sync: Stopping after 1 goal units reached
+201 26460: Loop: prepareLoop: loop frames 26460 remaining 0
+201 26460: Sync: Activating RecordStop at 26460 frames
+201 26460: E: RecordStop(Record) 26460
+SyncRecorder::RecordStop Partial bar
+201 26460: Loop: shift: playing 4, new record layer 5
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 26460
+201 31: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+201 17851: Function Reset down
+201 17851: Layer: Capture fade tail, 128 frames at 18331
+201 17851: Loop: Set mode reset
+SyncMaster: Host drift -5309
+201 -240: Function Record down
+201 -240: Loop: Set mode synchronize
+201 -240: EventManager: Add pending event Record(Record) 0
+201 -240: Sync: Scheduled pulsed RecordStart
+ERROR: HostAnalyzer: Transport loop detected
+201 0: Loop: Set mode play
+201 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+201 7291: Function Record down
+201 7291: Sync: Added pulsed RecordStop
+201 7291: EventManager: Add pending event RecordStop(Record) 26460
+201 26460: Sync: Stopping after 1 goal units reached
+201 26460: Loop: prepareLoop: loop frames 26460 remaining 0
+201 26460: Sync: Activating RecordStop at 26460 frames
+201 26460: E: RecordStop(Record) 26460
+SyncRecorder::RecordStop Partial bar
+201 26460: Loop: shift: playing 6, new record layer 7
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 26460
+201 31: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+201 21391: Function Reset down
+201 21391: Layer: Capture fade tail, 128 frames at 21871
+201 21391: Loop: Set mode reset
+SyncMaster: Host drift -5309
+201 -240: Function Record down
+201 -240: Loop: Set mode synchronize
+201 -240: EventManager: Add pending event Record(Record) 0
+201 -240: Sync: Scheduled pulsed RecordStart
+ERROR: HostAnalyzer: Transport loop detected
+201 0: Loop: Set mode play
+201 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+201 17131: Function Record down
+201 17131: Sync: Added pulsed RecordStop
+201 17131: EventManager: Add pending event RecordStop(Record) 26460
+201 26460: Sync: Stopping after 1 goal units reached
+201 26460: Loop: prepareLoop: loop frames 26460 remaining 0
+201 26460: Sync: Activating RecordStop at 26460 frames
+201 26460: E: RecordStop(Record) 26460
+SyncRecorder::RecordStop Partial bar
+201 26460: Loop: shift: playing 8, new record layer 9
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 26460
+201 31: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+201 11671: Function Reset down
+201 11671: Layer: Capture fade tail, 128 frames at 12151
+201 11671: Loop: Set mode reset
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+201 -240: Function Record down
+201 -240: Loop: Set mode synchronize
+201 -240: EventManager: Add pending event Record(Record) 0
+201 -240: Sync: Scheduled pulsed RecordStart
+ERROR: HostAnalyzer: Transport loop detected
+201 0: Loop: Set mode play
+201 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+201 13771: Function Record down
+201 13771: Sync: Added pulsed RecordStop
+201 13771: EventManager: Add pending event RecordStop(Record) 26460
+201 26460: Sync: Stopping after 1 goal units reached
+201 26460: Loop: prepareLoop: loop frames 26460 remaining 0
+201 26460: Sync: Activating RecordStop at 26460 frames
+201 26460: E: RecordStop(Record) 26460
+SyncRecorder::RecordStop Partial bar
+201 26460: Loop: shift: playing 10, new record layer 11
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 26460
+201 31: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+201 17011: Function Overdub down
+201 17011: EventManager: Add event Overdub(Overdub) 17251
+201 17084: E: Overdub(Overdub) 17251
+201 17251: Loop: Set mode overdub
+201 17251: Layer: Starting record fade in
+201 26460: Loop: shift: playing 11, new record layer 13
+201 0: Layer: Seamless shift, deferring fade out
+201 0: Layer: Seamless shift, deferring fade in
+ERROR: HostAnalyzer: Transport loop detected
+201 26460: Loop: shift: playing 13, new record layer 14
+201 0: Layer: Seamless shift, deferring fade out
+201 0: Layer: Seamless shift, deferring fade in
+201 4891: Function Overdub down
+201 4891: EventManager: Add event Overdub(Overdub) 5131
+201 4957: E: Overdub(Overdub) 5131
+201 5131: Loop: Set mode play
+201 5131: Layer: Applying fade out before frame 5131
+201 26460: Loop: shift: playing 14, new record layer 15
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+201 9571: Function SelectTrack down
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+301 -240: Function Record down
+301 -240: Loop: Set mode synchronize
+301 -240: EventManager: Add pending event Record(Record) 0
+301 -240: Sync: Scheduled pulsed RecordStart
+301 0: Loop: Set mode play
+301 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+301 0: E: Record(Record) 0
+301 0: Loop: Set mode record
+301 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+301 111031: Function Record down
+301 111031: Sync: Added pulsed RecordStop
+301 111031: EventManager: Add pending event RecordStop(Record) 132300
+ERROR: HostAnalyzer: Transport loop detected
+301 132300: Sync: Stopping after 5 goal units reached
+301 132300: Loop: prepareLoop: loop frames 132300 remaining 0
+301 132300: Sync: Activating RecordStop at 132300 frames
+301 132300: E: RecordStop(Record) 132300
+SyncRecorder::RecordStop Partial bar
+301 132300: Loop: shift: playing 16, new record layer 17
+301 0: Loop: Set mode play
+301 0: Layer: Applying fade out before frame 132300
+301 91: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+301 57211: Function SelectTrack down
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+401 -240: Function Record down
+401 -240: Loop: Set mode synchronize
+401 -240: EventManager: Add pending event Record(Record) 0
+401 -240: Sync: Scheduled pulsed RecordStart
+SyncMaster: Host drift -5309
+401 0: Loop: Set mode play
+401 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+401 0: E: Record(Record) 0
+401 0: Loop: Set mode record
+401 0: Layer: Starting record fade in
+401 39811: Function Record down
+401 39811: Sync: Added pulsed RecordStop
+401 39811: EventManager: Add pending event RecordStop(Record) 52920
+ERROR: HostAnalyzer: Transport loop detected
+401 52920: Sync: Stopping after 2 goal units reached
+401 52920: Loop: prepareLoop: loop frames 52920 remaining 0
+401 52920: Sync: Activating RecordStop at 52920 frames
+401 52920: E: RecordStop(Record) 52920
+SyncRecorder::RecordStop Partial bar
+401 52920: Loop: shift: playing 18, new record layer 19
+401 0: Loop: Set mode play
+401 0: Layer: Applying fade out before frame 52920
+401 91: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+401 21211: Function SelectTrack down
+SyncMaster: Host drift -5309
+501 -240: Function Record down
+501 -240: Loop: Set mode synchronize
+501 -240: EventManager: Add pending event Record(Record) 0
+501 -240: Sync: Scheduled pulsed RecordStart
+501 0: Loop: Set mode play
+501 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+501 0: E: Record(Record) 0
+501 0: Loop: Set mode record
+501 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+501 37111: Function Record down
+501 37111: Sync: Added pulsed RecordStop
+501 37111: EventManager: Add pending event RecordStop(Record) 52920
+501 52920: Sync: Stopping after 2 goal units reached
+501 52920: Loop: prepareLoop: loop frames 52920 remaining 0
+501 52920: Sync: Activating RecordStop at 52920 frames
+501 52920: E: RecordStop(Record) 52920
+SyncRecorder::RecordStop Partial bar
+501 52920: Loop: shift: playing 20, new record layer 21
+501 0: Loop: Set mode play
+501 0: Layer: Applying fade out before frame 52920
+501 31: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+501 6631: Function SelectTrack down
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+601 -240: Function Record down
+601 -240: Loop: Set mode synchronize
+601 -240: EventManager: Add pending event Record(Record) 0
+601 -240: Sync: Scheduled pulsed RecordStart
+601 0: Loop: Set mode play
+601 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+601 0: E: Record(Record) 0
+601 0: Loop: Set mode record
+601 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+601 19111: Function Record down
+601 19111: Sync: Added pulsed RecordStop
+601 19111: EventManager: Add pending event RecordStop(Record) 26460
+601 26460: Sync: Stopping after 1 goal units reached
+601 26460: Loop: prepareLoop: loop frames 26460 remaining 0
+601 26460: Sync: Activating RecordStop at 26460 frames
+601 26460: E: RecordStop(Record) 26460
+SyncRecorder::RecordStop Partial bar
+601 26460: Loop: shift: playing 22, new record layer 23
+601 0: Loop: Set mode play
+601 0: Layer: Applying fade out before frame 26460
+601 91: Layer: Starting play fade in at 480
+601 17311: Function SelectTrack down
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+701 -240: Function Record down
+701 -240: Loop: Set mode synchronize
+701 -240: EventManager: Add pending event Record(Record) 0
+701 -240: Sync: Scheduled pulsed RecordStart
+SyncMaster: Host drift -5309
+701 0: Loop: Set mode play
+701 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+701 0: E: Record(Record) 0
+701 0: Loop: Set mode record
+701 0: Layer: Starting record fade in
+701 29971: Function Record down
+701 29971: Sync: Added pulsed RecordStop
+701 29971: EventManager: Add pending event RecordStop(Record) 52920
+ERROR: HostAnalyzer: Transport loop detected
+701 52920: Sync: Stopping after 2 goal units reached
+701 52920: Loop: prepareLoop: loop frames 52920 remaining 0
+701 52920: Sync: Activating RecordStop at 52920 frames
+701 52920: E: RecordStop(Record) 52920
+SyncRecorder::RecordStop Partial bar
+701 52920: Loop: shift: playing 24, new record layer 25
+701 0: Loop: Set mode play
+701 0: Layer: Applying fade out before frame 52920
+701 91: Layer: Starting play fade in at 480
+701 27451: Function SelectTrack down
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+801 -240: Function Record down
+801 -240: Loop: Set mode synchronize
+801 -240: EventManager: Add pending event Record(Record) 0
+801 -240: Sync: Scheduled pulsed RecordStart
+ERROR: HostAnalyzer: Transport loop detected
+801 0: Loop: Set mode play
+801 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+801 0: E: Record(Record) 0
+801 0: Loop: Set mode record
+801 0: Layer: Starting record fade in
+801 20011: Function Record down
+801 20011: Sync: Added pulsed RecordStop
+801 20011: EventManager: Add pending event RecordStop(Record) 26460
+801 26460: Sync: Stopping after 1 goal units reached
+801 26460: Loop: prepareLoop: loop frames 26460 remaining 0
+801 26460: Sync: Activating RecordStop at 26460 frames
+801 26460: E: RecordStop(Record) 26460
+SyncRecorder::RecordStop Partial bar
+801 26460: Loop: shift: playing 26, new record layer 27
+801 0: Loop: Set mode play
+801 0: Layer: Applying fade out before frame 26460
+801 31: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+Transport: Optimizing for same tempo
+Transport: Sending Stop during session load
+MidiAnalyzer: Unlocking on globalReset
+101 51211: Track::reset
+101 51211: Layer: Capture fade tail, 128 frames at 51691
+101 51211: Loop: Set mode reset
+201 24751: Track::reset
+201 24751: Layer: Capture fade tail, 128 frames at 25231
+201 24751: Loop: Set mode reset
+301 51211: Track::reset
+301 51211: Layer: Capture fade tail, 128 frames at 51691
+301 51211: Loop: Set mode reset
+401 51211: Track::reset
+401 51211: Layer: Capture fade tail, 128 frames at 51691
+401 51211: Loop: Set mode reset
+501 24751: Track::reset
+501 24751: Layer: Capture fade tail, 128 frames at 25231
+501 24751: Loop: Set mode reset
+601 24751: Track::reset
+601 24751: Layer: Capture fade tail, 128 frames at 25231
+601 24751: Loop: Set mode reset
+701 51211: Track::reset
+701 51211: Layer: Capture fade tail, 128 frames at 51691
+701 51211: Loop: Set mode reset
+801 24751: Track::reset
+801 24751: Layer: Capture fade tail, 128 frames at 25231
+801 24751: Loop: Set mode reset
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+101 -240: Function Record down
+101 -240: Loop: Set mode synchronize
+101 -240: EventManager: Add pending event Record(Record) 0
+101 -240: Sync: Scheduled pulsed RecordStart
+101 0: Loop: Set mode play
+101 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+101 0: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+101 22951: Function Record down
+101 22951: Sync: Added pulsed RecordStop
+101 22951: EventManager: Add pending event RecordStop(Record) 26460
+101 26460: Sync: Stopping after 1 goal units reached
+101 26460: Loop: prepareLoop: loop frames 26460 remaining 0
+101 26460: Sync: Activating RecordStop at 26460 frames
+101 26460: E: RecordStop(Record) 26460
+SyncRecorder::RecordStop Partial bar
+101 26460: Loop: shift: playing 0, new record layer 1
+101 0: Loop: Set mode play
+101 0: Layer: Applying fade out before frame 26460
+101 91: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+101 16771: Function SelectTrack down
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+201 -240: Function Reset down
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+201 -240: Function Record down
+201 -240: Loop: Set mode synchronize
+201 -240: EventManager: Add pending event Record(Record) 0
+201 -240: Sync: Scheduled pulsed RecordStart
+201 0: Loop: Set mode play
+201 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+201 26731: Function Record down
+201 26731: Sync: Added pulsed RecordStop
+201 26731: EventManager: Add pending event RecordStop(Record) 52920
+SyncMaster: Host drift -5309
+201 52920: Sync: Stopping after 2 goal units reached
+201 52920: Loop: prepareLoop: loop frames 52920 remaining 0
+201 52920: Sync: Activating RecordStop at 52920 frames
+201 52920: E: RecordStop(Record) 52920
+SyncRecorder::RecordStop Partial bar
+201 52920: Loop: shift: playing 2, new record layer 3
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 52920
+201 211: Layer: Starting play fade in at 480
+ERROR: HostAnalyzer: Transport loop detected
+201 45571: Function Reset down
+201 45571: Layer: Capture fade tail, 128 frames at 46051
+201 45571: Loop: Set mode reset
+SyncMaster: Host drift -5309
+201 -240: Function Record down
+201 -240: Loop: Set mode synchronize
+201 -240: EventManager: Add pending event Record(Record) 0
+201 -240: Sync: Scheduled pulsed RecordStart
+ERROR: HostAnalyzer: Transport loop detected
+201 0: Loop: Set mode play
+201 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+201 31051: Function Record down
+201 31051: Sync: Added pulsed RecordStop
+201 31051: EventManager: Add pending event RecordStop(Record) 52920
+SyncMaster: Host drift -5309
+201 52920: Sync: Stopping after 2 goal units reached
+201 52920: Loop: prepareLoop: loop frames 52920 remaining 0
+201 52920: Sync: Activating RecordStop at 52920 frames
+201 52920: E: RecordStop(Record) 52920
+SyncRecorder::RecordStop Partial bar
+201 52920: Loop: shift: playing 4, new record layer 5
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 52920
+201 211: Layer: Starting play fade in at 480
+ERROR: HostAnalyzer: Transport loop detected
+201 15211: Function SelectTrack down
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+301 -240: Function Record down
+301 -240: Loop: Set mode synchronize
+301 -240: EventManager: Add pending event Record(Record) 0
+301 -240: Sync: Scheduled pulsed RecordStart
+ERROR: HostAnalyzer: Transport loop detected
+301 0: Loop: Set mode play
+301 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+301 0: E: Record(Record) 0
+301 0: Loop: Set mode record
+301 0: Layer: Starting record fade in
+SyncMaster: Host drift -5309
+301 82171: Function Record down
+301 82171: Sync: Added pulsed RecordStop
+301 82171: EventManager: Add pending event RecordStop(Record) 105840
+ERROR: HostAnalyzer: Transport loop detected
+301 105840: Sync: Stopping after 4 goal units reached
+301 105840: Loop: prepareLoop: loop frames 105840 remaining 0
+301 105840: Sync: Activating RecordStop at 105840 frames
+301 105840: E: RecordStop(Record) 105840
+301 105840: Loop: shift: playing 6, new record layer 7
+301 0: Loop: Set mode play
+301 0: Layer: Applying fade out before frame 105840
+301 91: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+301 105691: Function Reset down
+301 105691: Layer: Capture fade tail, 128 frames at 331
+301 105691: Loop: Set mode reset
+SyncMaster: Host drift -5309
+301 -240: Function Record down
+301 -240: Loop: Set mode synchronize
+301 -240: EventManager: Add pending event Record(Record) 0
+301 -240: Sync: Scheduled pulsed RecordStart
+ERROR: HostAnalyzer: Transport loop detected
+301 0: Loop: Set mode play
+301 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+301 0: E: Record(Record) 0
+301 0: Loop: Set mode record
+301 0: Layer: Starting record fade in
+SyncMaster: Host drift -5309
+301 85051: Function Record down
+301 85051: Sync: Added pulsed RecordStop
+301 85051: EventManager: Add pending event RecordStop(Record) 105840
+ERROR: HostAnalyzer: Transport loop detected
+301 105840: Sync: Stopping after 4 goal units reached
+301 105840: Loop: prepareLoop: loop frames 105840 remaining 0
+301 105840: Sync: Activating RecordStop at 105840 frames
+301 105840: E: RecordStop(Record) 105840
+301 105840: Loop: shift: playing 8, new record layer 9
+301 0: Loop: Set mode play
+301 0: Layer: Applying fade out before frame 105840
+301 91: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+301 86491: Function Record down
+301 86491: Loop: Set mode synchronize
+301 86491: EventManager: Add pending event Record(Record) 0
+301 86491: Sync: Scheduled pulsed RecordStart
+301 86491: Layer: Capture fade tail, 128 frames at 86971
+ERROR: HostAnalyzer: Transport loop detected
+Synchronizer: Rerecord starting
+ERROR: Synchronizer: Unexpected stupid startFrame calculation
+301 86491: Loop: Set mode play
+301 86491: Sync: RecordEvent scheduled for frame 0 starting from 86491
+301 0: E: Record(Record) 0
+301 0: Loop: Set mode record
+301 0: Layer: Starting record fade in
+SyncMaster: Host drift -5309
+301 68822: Function Record down
+301 68822: Sync: Added pulsed RecordStop
+301 68822: EventManager: Add pending event RecordStop(Record) 79380
+ERROR: HostAnalyzer: Transport loop detected
+301 79380: Sync: Stopping after 3 goal units reached
+301 79380: Loop: prepareLoop: loop frames 79380 remaining 0
+301 79380: Sync: Activating RecordStop at 79380 frames
+301 79380: E: RecordStop(Record) 79380
+SyncRecorder::RecordStop Partial bar
+301 79380: Loop: shift: playing 9, new record layer 10
+301 0: Loop: Set mode play
+301 0: Layer: Applying fade out before frame 79380
+301 2: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+301 32462: Function Reset down
+301 32462: Layer: Capture fade tail, 128 frames at 32942
+301 32462: Loop: Set mode reset
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+301 -240: Function SelectTrack down
+ERROR: HostAnalyzer: Transport loop detected
+201 17851: Function Reset down
+201 17851: Layer: Capture fade tail, 128 frames at 18331
+201 17851: Loop: Set mode reset
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+201 -240: Function Record down
+201 -240: Loop: Set mode synchronize
+201 -240: EventManager: Add pending event Record(Record) 0
+201 -240: Sync: Scheduled pulsed RecordStart
+ERROR: HostAnalyzer: Transport loop detected
+201 0: Loop: Set mode play
+201 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+SyncMaster: Host drift -5309
+201 65131: Function Record down
+201 65131: Sync: Added pulsed RecordStop
+201 65131: EventManager: Add pending event RecordStop(Record) 79380
+201 79380: Sync: Stopping after 3 goal units reached
+201 79380: Loop: prepareLoop: loop frames 79380 remaining 0
+201 79380: Sync: Activating RecordStop at 79380 frames
+201 79380: E: RecordStop(Record) 79380
+SyncRecorder::RecordStop Partial bar
+201 79380: Loop: shift: playing 11, new record layer 12
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 79380
+201 151: Layer: Starting play fade in at 480
+ERROR: HostAnalyzer: Transport loop detected
+201 67591: Function Reset down
+201 67591: Layer: Capture fade tail, 128 frames at 68071
+201 67591: Loop: Set mode reset
+SyncMaster: Host drift -5309
+201 -240: Function Record down
+201 -240: Loop: Set mode synchronize
+201 -240: EventManager: Add pending event Record(Record) 0
+201 -240: Sync: Scheduled pulsed RecordStart
+ERROR: HostAnalyzer: Transport loop detected
+201 0: Loop: Set mode play
+201 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+SyncMaster: Host drift -5309
+201 58651: Function Reset down
+201 58651: Loop: Set mode reset
+201 -240: Function Record down
+201 -240: Loop: Set mode synchronize
+201 -240: EventManager: Add pending event Record(Record) 0
+201 -240: Sync: Scheduled pulsed RecordStart
+ERROR: HostAnalyzer: Transport loop detected
+201 0: Loop: Set mode play
+201 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+201 28651: Function Record down
+201 28651: Sync: Added pulsed RecordStop
+201 28651: EventManager: Add pending event RecordStop(Record) 52920
+SyncMaster: Host drift -5309
+201 52920: Sync: Stopping after 2 goal units reached
+201 52920: Loop: prepareLoop: loop frames 52920 remaining 0
+201 52920: Sync: Activating RecordStop at 52920 frames
+201 52920: E: RecordStop(Record) 52920
+SyncRecorder::RecordStop Partial bar
+201 52920: Loop: shift: playing 14, new record layer 15
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 52920
+201 211: Layer: Starting play fade in at 480
+ERROR: HostAnalyzer: Transport loop detected
+201 25051: Function Reset down
+201 25051: Layer: Capture fade tail, 128 frames at 25531
+201 25051: Loop: Set mode reset
+SyncMaster: Host drift -5309
+201 -240: Function Record down
+201 -240: Loop: Set mode synchronize
+201 -240: EventManager: Add pending event Record(Record) 0
+201 -240: Sync: Scheduled pulsed RecordStart
+ERROR: HostAnalyzer: Transport loop detected
+201 0: Loop: Set mode play
+201 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+201 39211: Function Reset down
+201 39211: Loop: Set mode reset
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+201 -240: Function Record down
+201 -240: Loop: Set mode synchronize
+201 -240: EventManager: Add pending event Record(Record) 0
+201 -240: Sync: Scheduled pulsed RecordStart
+ERROR: HostAnalyzer: Transport loop detected
+201 0: Loop: Set mode play
+201 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+201 29131: Function Record down
+201 29131: Sync: Added pulsed RecordStop
+201 29131: EventManager: Add pending event RecordStop(Record) 52920
+SyncMaster: Host drift -5309
+201 52920: Sync: Stopping after 2 goal units reached
+201 52920: Loop: prepareLoop: loop frames 52920 remaining 0
+201 52920: Sync: Activating RecordStop at 52920 frames
+201 52920: E: RecordStop(Record) 52920
+SyncRecorder::RecordStop Partial bar
+201 52920: Loop: shift: playing 17, new record layer 18
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 52920
+201 211: Layer: Starting play fade in at 480
+ERROR: HostAnalyzer: Transport loop detected
+201 48691: Function Reset down
+201 48691: Layer: Capture fade tail, 128 frames at 49171
+201 48691: Loop: Set mode reset
+201 -240: Function Reset down
+201 -240: Function SelectTrack down
+SyncMaster: Host drift -5309
+101 23971: Function Record down
+101 23971: Loop: Set mode synchronize
+101 23971: EventManager: Add pending event Record(Record) 0
+101 23971: Sync: Scheduled pulsed RecordStart
+101 23971: Layer: Capture fade tail, 128 frames at 24451
+Synchronizer: Rerecord starting
+ERROR: Synchronizer: Unexpected stupid startFrame calculation
+101 23971: Loop: Set mode play
+101 23971: Sync: RecordEvent scheduled for frame 0 starting from 23971
+101 0: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+101 38462: Function Reset down
+101 38462: Loop: Set mode reset
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+101 -240: Function Record down
+101 -240: Loop: Set mode synchronize
+101 -240: EventManager: Add pending event Record(Record) 0
+101 -240: Sync: Scheduled pulsed RecordStart
+101 0: Loop: Set mode play
+101 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+101 0: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+101 27211: Function Record down
+101 27211: Sync: Added pulsed RecordStop
+101 27211: EventManager: Add pending event RecordStop(Record) 52920
+SyncMaster: Host drift -5309
+101 52920: Sync: Stopping after 2 goal units reached
+101 52920: Loop: prepareLoop: loop frames 52920 remaining 0
+101 52920: Sync: Activating RecordStop at 52920 frames
+101 52920: E: RecordStop(Record) 52920
+SyncRecorder::RecordStop Partial bar
+101 52920: Loop: shift: playing 19, new record layer 20
+101 0: Loop: Set mode play
+101 0: Layer: Applying fade out before frame 52920
+101 211: Layer: Starting play fade in at 480
+ERROR: HostAnalyzer: Transport loop detected
+101 46531: Function SelectTrack down
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+201 -240: Function Record down
+201 -240: Loop: Set mode synchronize
+201 -240: EventManager: Add pending event Record(Record) 0
+201 -240: Sync: Scheduled pulsed RecordStart
+ERROR: HostAnalyzer: Transport loop detected
+201 0: Loop: Set mode play
+201 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+201 26491: Function Record down
+201 26491: Sync: Added pulsed RecordStop
+201 26491: EventManager: Add pending event RecordStop(Record) 52920
+SyncMaster: Host drift -5309
+201 52920: Sync: Stopping after 2 goal units reached
+201 52920: Loop: prepareLoop: loop frames 52920 remaining 0
+201 52920: Sync: Activating RecordStop at 52920 frames
+201 52920: E: RecordStop(Record) 52920
+SyncRecorder::RecordStop Partial bar
+201 52920: Loop: shift: playing 21, new record layer 22
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 52920
+201 211: Layer: Starting play fade in at 480
+ERROR: HostAnalyzer: Transport loop detected
+201 4171: Function Reset down
+201 4171: Layer: Capture fade tail, 128 frames at 4651
+201 4171: Loop: Set mode reset
+SyncMaster: Host drift -5309
+201 -240: Function Record down
+201 -240: Loop: Set mode synchronize
+201 -240: EventManager: Add pending event Record(Record) 0
+201 -240: Sync: Scheduled pulsed RecordStart
+201 0: Loop: Set mode play
+201 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+201 31111: Function Record down
+201 31111: Sync: Added pulsed RecordStop
+201 31111: EventManager: Add pending event RecordStop(Record) 52920
+201 52920: Sync: Stopping after 2 goal units reached
+201 52920: Loop: prepareLoop: loop frames 52920 remaining 0
+201 52920: Sync: Activating RecordStop at 52920 frames
+201 52920: E: RecordStop(Record) 52920
+SyncRecorder::RecordStop Partial bar
+201 52920: Loop: shift: playing 23, new record layer 24
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 52920
+201 31: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+201 19351: Function Reset down
+201 19351: Layer: Capture fade tail, 128 frames at 19831
+201 19351: Loop: Set mode reset
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+201 -240: Function Record down
+201 -240: Loop: Set mode synchronize
+201 -240: EventManager: Add pending event Record(Record) 0
+201 -240: Sync: Scheduled pulsed RecordStart
+201 0: Loop: Set mode play
+201 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+201 16171: Function Record down
+201 16171: Sync: Added pulsed RecordStop
+201 16171: EventManager: Add pending event RecordStop(Record) 26460
+201 26460: Sync: Stopping after 1 goal units reached
+201 26460: Loop: prepareLoop: loop frames 26460 remaining 0
+201 26460: Sync: Activating RecordStop at 26460 frames
+201 26460: E: RecordStop(Record) 26460
+SyncRecorder::RecordStop Partial bar
+201 26460: Loop: shift: playing 25, new record layer 26
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 26460
+201 31: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+201 7111: Function Reset down
+201 7111: Layer: Capture fade tail, 128 frames at 7591
+201 7111: Loop: Set mode reset
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+201 -240: Function Record down
+201 -240: Loop: Set mode synchronize
+201 -240: EventManager: Add pending event Record(Record) 0
+201 -240: Sync: Scheduled pulsed RecordStart
+201 0: Loop: Set mode play
+201 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+201 16533: Function Record down
+201 16533: Sync: Added pulsed RecordStop
+201 16533: EventManager: Add pending event RecordStop(Record) 26460
+201 26460: Sync: Stopping after 1 goal units reached
+201 26460: Loop: prepareLoop: loop frames 26460 remaining 0
+201 26460: Sync: Activating RecordStop at 26460 frames
+201 26460: E: RecordStop(Record) 26460
+SyncRecorder::RecordStop Partial bar
+201 26460: Loop: shift: playing 27, new record layer 28
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 26460
+201 31: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+201 7351: Function Overdub down
+201 7351: EventManager: Add event Overdub(Overdub) 7591
+201 7437: E: Overdub(Overdub) 7591
+201 7591: Loop: Set mode overdub
+201 7591: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+201 26460: Loop: shift: playing 28, new record layer 29
+201 0: Layer: Seamless shift, deferring fade out
+201 0: Layer: Seamless shift, deferring fade in
+201 1771: Function Overdub down
+201 1771: EventManager: Add event Overdub(Overdub) 2011
+201 1925: E: Overdub(Overdub) 2011
+201 2011: Loop: Set mode play
+201 2011: Layer: Applying fade out before frame 2011
+201 26460: Loop: shift: playing 29, new record layer 30
+SyncMaster: Host drift -5309
+201 1831: Function SelectTrack down
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+301 -240: Function Record down
+301 -240: Loop: Set mode synchronize
+301 -240: EventManager: Add pending event Record(Record) 0
+301 -240: Sync: Scheduled pulsed RecordStart
+ERROR: HostAnalyzer: Transport loop detected
+301 0: Loop: Set mode play
+301 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+301 0: E: Record(Record) 0
+301 0: Loop: Set mode record
+301 0: Layer: Starting record fade in
+301 15155: Function Record down
+301 15155: Sync: Added pulsed RecordStop
+301 15155: EventManager: Add pending event RecordStop(Record) 26460
+301 26460: Sync: Stopping after 1 goal units reached
+301 26460: Loop: prepareLoop: loop frames 26460 remaining 0
+301 26460: Sync: Activating RecordStop at 26460 frames
+301 26460: E: RecordStop(Record) 26460
+SyncRecorder::RecordStop Partial bar
+301 26460: Loop: shift: playing 31, new record layer 32
+301 0: Loop: Set mode play
+301 0: Layer: Applying fade out before frame 26460
+301 31: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+301 12391: Function Overdub down
+301 12391: EventManager: Add event Overdub(Overdub) 12631
+301 12399: E: Overdub(Overdub) 12631
+301 12631: Loop: Set mode overdub
+301 12631: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+301 26460: Loop: shift: playing 32, new record layer 33
+301 0: Layer: Seamless shift, deferring fade out
+301 0: Layer: Seamless shift, deferring fade in
+301 9211: Function Overdub down
+301 9211: EventManager: Add event Overdub(Overdub) 9451
+301 9367: E: Overdub(Overdub) 9451
+301 9451: Loop: Set mode play
+301 9451: Layer: Applying fade out before frame 9451
+301 26460: Loop: shift: playing 33, new record layer 34
+SyncMaster: Host drift -5309
+301 14131: Function SelectTrack down
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+401 -240: Function Record down
+401 -240: Loop: Set mode synchronize
+401 -240: EventManager: Add pending event Record(Record) 0
+401 -240: Sync: Scheduled pulsed RecordStart
+ERROR: HostAnalyzer: Transport loop detected
+401 0: Loop: Set mode play
+401 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+401 0: E: Record(Record) 0
+401 0: Loop: Set mode record
+401 0: Layer: Starting record fade in
+SyncMaster: Host drift -5309
+401 92731: Function Record down
+401 92731: Sync: Added pulsed RecordStop
+401 92731: EventManager: Add pending event RecordStop(Record) 105840
+ERROR: HostAnalyzer: Transport loop detected
+401 105840: Sync: Stopping after 4 goal units reached
+401 105840: Loop: prepareLoop: loop frames 105840 remaining 0
+401 105840: Sync: Activating RecordStop at 105840 frames
+401 105840: E: RecordStop(Record) 105840
+401 105840: Loop: shift: playing 35, new record layer 36
+401 0: Loop: Set mode play
+401 0: Layer: Applying fade out before frame 105840
+401 91: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+401 67291: Function SelectTrack down
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+501 -240: Function Record down
+501 -240: Loop: Set mode synchronize
+501 -240: EventManager: Add pending event Record(Record) 0
+501 -240: Sync: Scheduled pulsed RecordStart
+ERROR: HostAnalyzer: Transport loop detected
+501 0: Loop: Set mode play
+501 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+501 0: E: Record(Record) 0
+501 0: Loop: Set mode record
+501 0: Layer: Starting record fade in
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+501 195451: Function Record down
+501 195451: Sync: Added pulsed RecordStop
+501 195451: EventManager: Add pending event RecordStop(Record) 211680
+ERROR: HostAnalyzer: Transport loop detected
+501 211680: Sync: Stopping after 8 goal units reached
+501 211680: Loop: prepareLoop: loop frames 211680 remaining 0
+501 211680: Sync: Activating RecordStop at 211680 frames
+501 211680: E: RecordStop(Record) 211680
+501 211680: Loop: shift: playing 37, new record layer 38
+501 0: Loop: Set mode play
+501 0: Layer: Applying fade out before frame 211680
+501 91: Layer: Starting play fade in at 480
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+501 59611: Function Reset down
+501 59611: Layer: Capture fade tail, 128 frames at 60091
+501 59611: Loop: Set mode reset
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+Transport: Optimizing for same tempo
+Transport: Sending Stop during session load
+MidiAnalyzer: Unlocking on globalReset
+101 40891: Track::reset
+101 40891: Layer: Capture fade tail, 128 frames at 41371
+101 40891: Loop: Set mode reset
+201 14431: Track::reset
+201 14431: Layer: Capture fade tail, 128 frames at 14911
+201 14431: Loop: Set mode reset
+301 14431: Track::reset
+301 14431: Layer: Capture fade tail, 128 frames at 14911
+301 14431: Loop: Set mode reset
+401 40891: Track::reset
+401 40891: Layer: Capture fade tail, 128 frames at 41371
+401 40891: Loop: Set mode reset
+501 -240: Track::reset
+601 -240: Track::reset
+701 -240: Track::reset
+801 -240: Track::reset
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+MobiusPluginAudioProcessorEditor: Destructing
+Supervisor::closePluginEditor
+MobiusPluginAudioProcessorEditor: Constructing
+Supervisor::getPluginEditorComponent
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -5309
+ERROR: HostAnalyzer: Transport loop detected
+HostAnalyzer: New host tempo 101.000000
+HostAnalyzer: Changing unit length 26198
+HostAnalyzer: New host tempo 102.000000
+HostAnalyzer: Changing unit length 25942
+HostAnalyzer: New host tempo 103.000000
+HostAnalyzer: Changing unit length 25690
+HostAnalyzer: New host tempo 104.000000
+HostAnalyzer: Changing unit length 25442
+HostAnalyzer: New host tempo 105.000000
+HostAnalyzer: Changing unit length 25200
+HostAnalyzer: New host tempo 106.000000
+HostAnalyzer: Changing unit length 24962
+HostAnalyzer: New host tempo 107.000000
+HostAnalyzer: Changing unit length 24728
+HostAnalyzer: New host tempo 108.000000
+HostAnalyzer: Changing unit length 24500
+HostAnalyzer: New host tempo 109.000000
+HostAnalyzer: Changing unit length 24276
+HostAnalyzer: New host tempo 110.000000
+HostAnalyzer: Changing unit length 24054
+ERROR: HostAnalyzer: Possible host loop of 1 beat or less
+HostAnalyzer: New host tempo 111.000000
+HostAnalyzer: Changing unit length 23838
+HostAnalyzer: New host tempo 112.000000
+HostAnalyzer: Changing unit length 23626
+HostAnalyzer: New host tempo 113.000000
+HostAnalyzer: Changing unit length 23416
+HostAnalyzer: New host tempo 114.000000
+HostAnalyzer: Changing unit length 23210
+HostAnalyzer: New host tempo 115.000000
+HostAnalyzer: Changing unit length 23008
+HostAnalyzer: New host tempo 116.000000
+HostAnalyzer: Changing unit length 22810
+HostAnalyzer: New host tempo 117.000000
+HostAnalyzer: Changing unit length 22616
+HostAnalyzer: New host tempo 118.000000
+HostAnalyzer: Changing unit length 22424
+HostAnalyzer: New host tempo 119.000000
+HostAnalyzer: Changing unit length 22236
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+HostAnalyzer: New host tempo 120.000000
+HostAnalyzer: Changing unit length 22050
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+101 -240: Function Record down
+101 -240: Loop: Set mode synchronize
+101 -240: EventManager: Add pending event Record(Record) 0
+101 -240: Sync: Scheduled pulsed RecordStart
+101 0: Loop: Set mode play
+101 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+101 0: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+101 352159: Function Record down
+101 352159: Sync: Added pulsed RecordStop
+101 352159: EventManager: Add pending event RecordStop(Record) 352800
+101 352800: Sync: Stopping after 16 goal units reached
+101 352800: Loop: prepareLoop: loop frames 352800 remaining 0
+101 352800: Sync: Activating RecordStop at 352800 frames
+101 352800: E: RecordStop(Record) 352800
+101 352800: Loop: shift: playing 0, new record layer 1
+101 0: Loop: Set mode play
+101 0: Layer: Applying fade out before frame 352800
+101 79: Layer: Starting play fade in at 480
+ERROR: HostAnalyzer: Transport loop detected
+101 75919: Function SelectTrack down
+ERROR: HostAnalyzer: Transport loop detected
+201 -240: Function Record down
+201 -240: Loop: Set mode synchronize
+201 -240: EventManager: Add pending event Record(Record) 0
+201 -240: Sync: Scheduled pulsed RecordStart
+201 0: Loop: Set mode play
+201 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+201 9199: Function Record down
+201 9199: Sync: Added pulsed RecordStop
+201 9199: EventManager: Add pending event RecordStop(Record) 22050
+201 22050: Sync: Stopping after 1 goal units reached
+201 22050: Loop: prepareLoop: loop frames 22050 remaining 0
+201 22050: Sync: Activating RecordStop at 22050 frames
+201 22050: E: RecordStop(Record) 22050
+SyncRecorder::RecordStop Partial bar
+201 22050: Loop: shift: playing 2, new record layer 3
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 22050
+201 109: Layer: Starting play fade in at 480
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+201 20809: Function Record down
+201 20809: Loop: Set mode synchronize
+201 20809: EventManager: Add pending event Record(Record) 0
+201 20809: Sync: Scheduled pulsed RecordStart
+201 20809: Layer: Capture fade tail, 128 frames at 21289
+Synchronizer: Rerecord starting
+ERROR: Synchronizer: Unexpected stupid startFrame calculation
+201 20809: Loop: Set mode play
+201 20809: Sync: RecordEvent scheduled for frame 0 starting from 20809
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+201 83198: Function Record down
+201 83198: Sync: Added pulsed RecordStop
+201 83198: EventManager: Add pending event RecordStop(Record) 88200
+201 88200: Sync: Stopping after 4 goal units reached
+201 88200: Loop: prepareLoop: loop frames 88200 remaining 0
+201 88200: Sync: Activating RecordStop at 88200 frames
+201 88200: E: RecordStop(Record) 88200
+201 88200: Loop: shift: playing 3, new record layer 4
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 88200
+201 38: Layer: Starting play fade in at 480
+201 47798: Function SelectTrack down
+ERROR: HostAnalyzer: Transport loop detected
+301 -240: Function Record down
+301 -240: Loop: Set mode synchronize
+301 -240: EventManager: Add pending event Record(Record) 0
+301 -240: Sync: Scheduled pulsed RecordStart
+301 0: Loop: Set mode play
+301 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+301 0: E: Record(Record) 0
+301 0: Loop: Set mode record
+301 0: Layer: Starting record fade in
+301 7879: Function Record down
+301 7879: Sync: Added pulsed RecordStop
+301 7879: EventManager: Add pending event RecordStop(Record) 22050
+301 22050: Sync: Stopping after 1 goal units reached
+301 22050: Loop: prepareLoop: loop frames 22050 remaining 0
+301 22050: Sync: Activating RecordStop at 22050 frames
+301 22050: E: RecordStop(Record) 22050
+SyncRecorder::RecordStop Partial bar
+301 22050: Loop: shift: playing 5, new record layer 6
+301 0: Loop: Set mode play
+301 0: Layer: Applying fade out before frame 22050
+301 229: Layer: Starting play fade in at 480
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+301 19969: Function Mute down
+301 19969: EventManager: Add event Mute(Mute) 22036
+301 19969: EventManager: Add event JumpPlay( ) 21556
+301 21409: E: JumpPlay 21556
+301 21556: Loop: Jump forcing mute on
+301 21556: Loop: Playback jumping from 22036 to frame 22036 of layer 5 latency loss 0
+301 21591: Layer: Capture fade tail, 14 frames at 22036
+301 21889: E: Mute(Mute) 22036
+301 22036: Loop: Set mode mute
+ERROR: HostAnalyzer: Transport loop detected
+301 17989: Function SelectTrack down
+ERROR: HostAnalyzer: Transport loop detected
+201 81758: Function Mute down
+201 81758: EventManager: Add event Mute(Mute) 86811
+201 81758: EventManager: Add event JumpPlay( ) 86331
+201 86318: E: JumpPlay 86331
+201 86331: Loop: Jump forcing mute on
+201 86331: Loop: Playback jumping from 86811 to frame 86811 of layer 3 latency loss 0
+201 86500: Layer: Capture fade tail, 128 frames at 86811
+201 86798: E: Mute(Mute) 86811
+201 86811: Loop: Set mode mute
+201 26678: Function SelectTrack down
+ERROR: HostAnalyzer: Transport loop detected
+301 11929: Function Mute down
+301 11929: EventManager: Add event Mute(Mute) 22035
+301 11929: EventManager: Add event JumpPlay( ) 21555
+301 21529: E: JumpPlay 21555
+301 21555: Loop: Jump forcing mute off
+301 21555: Loop: Playback jumping from 22035 to frame 22035 of layer 5 latency loss 0
+301 21591: Layer: Starting play fade in at 22035
+301 22009: E: Mute(Mute) 22035
+301 22035: Loop: Set mode play
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+301 1309: Function SelectTrack down
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+201 77438: Function Record down
+201 77438: Loop: Set mode synchronize
+201 77438: EventManager: Add pending event Record(Record) 0
+201 77438: Sync: Scheduled pulsed RecordStart
+Synchronizer: Rerecord starting
+ERROR: Synchronizer: Unexpected stupid startFrame calculation
+201 77438: Loop: Set mode play
+201 77438: Sync: RecordEvent scheduled for frame 0 starting from 77438
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+201 64917: Function Record down
+201 64917: Sync: Added pulsed RecordStop
+201 64917: EventManager: Add pending event RecordStop(Record) 66150
+201 66150: Sync: Stopping after 3 goal units reached
+201 66150: Loop: prepareLoop: loop frames 66150 remaining 0
+201 66150: Sync: Activating RecordStop at 66150 frames
+201 66150: E: RecordStop(Record) 66150
+SyncRecorder::RecordStop Partial bar
+201 66150: Loop: shift: playing 4, new record layer 7
+201 0: Loop: Set mode mute
+201 0: Layer: Applying fade out before frame 66150
+ERROR: HostAnalyzer: Transport loop detected
+201 2307: Function Mute down
+201 2307: EventManager: Add event Mute(Mute) 11265
+201 2307: EventManager: Add event JumpPlay( ) 10785
+201 10707: E: JumpPlay 10785
+201 10785: Loop: Jump forcing mute off
+201 10785: Loop: Playback jumping from 11265 to frame 11265 of layer 4 latency loss 0
+201 10829: Layer: Starting play fade in at 11265
+201 11187: E: Mute(Mute) 11265
+201 11265: Loop: Set mode play
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+201 54507: Function Record down
+201 54507: Loop: Set mode synchronize
+201 54507: EventManager: Add pending event Record(Record) 0
+201 54507: Sync: Scheduled pulsed RecordStart
+201 54507: Layer: Capture fade tail, 128 frames at 54987
+Synchronizer: Rerecord starting
+ERROR: Synchronizer: Unexpected stupid startFrame calculation
+201 54507: Loop: Set mode play
+201 54507: Sync: RecordEvent scheduled for frame 0 starting from 54507
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+201 70756: Function Record down
+201 70756: Sync: Added pulsed RecordStop
+201 70756: EventManager: Add pending event RecordStop(Record) 88200
+201 88200: Sync: Stopping after 4 goal units reached
+201 88200: Loop: prepareLoop: loop frames 88200 remaining 0
+201 88200: Sync: Activating RecordStop at 88200 frames
+201 88200: E: RecordStop(Record) 88200
+201 88200: Loop: shift: playing 7, new record layer 8
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 88200
+201 71: Layer: Starting play fade in at 480
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+201 76396: Function Overdub down
+201 76396: EventManager: Add event Overdub(Overdub) 76636
+201 76557: E: Overdub(Overdub) 76636
+201 76636: Loop: Set mode overdub
+201 76636: Layer: Starting record fade in
+201 88200: Loop: shift: playing 8, new record layer 9
+201 0: Layer: Seamless shift, deferring fade out
+201 0: Layer: Seamless shift, deferring fade in
+ERROR: HostAnalyzer: Transport loop detected
+201 74116: Function Overdub down
+201 74116: EventManager: Add event Overdub(Overdub) 74356
+201 74260: E: Overdub(Overdub) 74356
+201 74356: Loop: Set mode play
+201 74356: Layer: Applying fade out before frame 74356
+201 88200: Loop: shift: playing 9, new record layer 10
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+201 11476: Function Undo down
+201 11476: EventManager: Add event Undo(Undo) 11476
+201 11476: E: Undo(Undo) 11476
+201 11476: Layer: Capture fade tail, 128 frames at 11956
+201 11476: Layer: Performing local fade right
+201 11476: Loop: Undo resuming at frame 11476 play frame 11956
+201 11556: Layer: Starting play fade in at 11956
+ERROR: HostAnalyzer: Transport loop detected
+201 11356: Function Undo down
+201 11356: EventManager: Add event Undo(Undo) 11356
+201 11356: E: Undo(Undo) 11356
+201 11356: Layer: Capture fade tail, 128 frames at 11836
+201 11356: Loop: Undo resuming at frame 11356 play frame 11836
+201 11556: Layer: Starting play fade in at 11836
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+201 88036: Function Undo down
+201 88036: EventManager: Add event Undo(Undo) 88036
+201 88036: E: Undo(Undo) 88036
+201 88036: Layer: Capture fade tail, 128 frames at 316
+201 88042: Layer: Starting play fade in at 316
+ERROR: HostAnalyzer: Transport loop detected
+201 31636: Function Undo down
+201 31636: EventManager: Add event Undo(Undo) 31636
+201 31636: E: Undo(Undo) 31636
+201 31636: Layer: Capture fade tail, 128 frames at 32116
+201 31768: Layer: Starting play fade in at 32116
+201 45556: Function Undo down
+201 45556: EventManager: Add event Undo(Undo) 45556
+201 45556: E: Undo(Undo) 45556
+201 45556: Layer: Capture fade tail, 128 frames at 46036
+201 45779: Layer: Starting play fade in at 46036
+ERROR: HostAnalyzer: Transport loop detected
+201 55876: Function Undo down
+201 55876: EventManager: Add event Undo(Undo) 55876
+201 55876: E: Undo(Undo) 55876
+201 55876: Layer: Capture fade tail, 128 frames at 56356
+201 55885: Layer: Starting play fade in at 56356
+201 70036: Function Undo down
+201 70036: EventManager: Add event Undo(Undo) 70036
+201 70036: E: Undo(Undo) 70036
+201 70036: Layer: Capture fade tail, 128 frames at 70516
+201 70126: Layer: Starting play fade in at 70516
+201 76996: Function Undo down
+201 76996: EventManager: Add event Undo(Undo) 76996
+201 76996: E: Undo(Undo) 76996
+201 76996: Layer: Capture fade tail, 128 frames at 77476
+201 77017: Layer: Starting play fade in at 77476
+201 83956: Function Undo down
+201 83956: EventManager: Add event Undo(Undo) 83956
+201 83956: E: Undo(Undo) 83956
+201 83956: Layer: Capture fade tail, 128 frames at 84436
+201 84137: Layer: Starting play fade in at 84436
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+201 84076: Function Overdub down
+201 84076: EventManager: Add event Overdub(Overdub) 84316
+201 84137: E: Overdub(Overdub) 84316
+201 84316: Loop: Set mode overdub
+201 84316: Layer: Starting record fade in
+201 88200: Loop: shift: playing 10, new record layer 11
+201 0: Layer: Seamless shift, deferring fade out
+201 0: Layer: Seamless shift, deferring fade in
+ERROR: HostAnalyzer: Transport loop detected
+201 79876: Function Overdub down
+201 79876: EventManager: Add event Overdub(Overdub) 80116
+201 80003: E: Overdub(Overdub) 80116
+201 80116: Loop: Set mode play
+201 80116: Layer: Applying fade out before frame 80116
+201 88200: Loop: shift: playing 11, new record layer 12
+ERROR: HostAnalyzer: Transport loop detected
+201 40036: Function SelectTrack down
+ERROR: HostAnalyzer: Transport loop detected
+401 -240: Function SelectTrack down
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected
+301 5119: Function SelectTrack down
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Transport loop detected

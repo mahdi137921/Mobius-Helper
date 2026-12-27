@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<SystemConfig>
+  <ValueSet/>
+  <SymbolOptions/>
+  <BindingSets>
+    <BindingSet name="Base">
+      <Binding symbol="Record" trigger="note" channel="1" scope="1"/>
+      <Binding symbol="Overdub" trigger="note" value="1" channel="1" scope="1"/>
+      <Binding symbol="Mute" trigger="note" value="2" channel="1" scope="1"/>
+      <Binding symbol="Reset" trigger="note" value="3" channel="1" scope="1"/>
+      <Binding symbol="Undo" trigger="note" value="4" channel="1" scope="1"/>
+      <Binding symbol="Redo" trigger="note" value="5" channel="1" scope="1"/>
+      <Binding symbol="Record" trigger="note" value="8" channel="1" scope="2"/>
+      <Binding symbol="Overdub" trigger="note" value="9" channel="1" scope="2"/>
+      <Binding symbol="Mute" trigger="note" value="10" channel="1" scope="2"/>
+      <Binding symbol="Reset" trigger="note" value="11" channel="1" scope="2"/>
+      <Binding symbol="Undo" trigger="note" value="12" channel="1" scope="2"/>
+      <Binding symbol="Redo" trigger="note" value="13" channel="1" scope="2"/>
+      <Binding symbol="Record" trigger="note" value="16" channel="1" scope="3"/>
+      <Binding symbol="Overdub" trigger="note" value="17" channel="1" scope="3"/>
+      <Binding symbol="Mute" trigger="note" value="18" channel="1" scope="3"/>
+      <Binding symbol="Reset" trigger="note" value="19" channel="1" scope="3"/>
+      <Binding symbol="Undo" trigger="note" value="20" channel="1" scope="3"/>
+      <Binding symbol="Redo" trigger="note" value="21" channel="1" scope="3"/>
+      <Binding symbol="Record" trigger="note" value="24" channel="1" scope="4"/>
+      <Binding symbol="Overdub" trigger="note" value="25" channel="1" scope="4"/>
+      <Binding symbol="Mute" trigger="note" value="26" channel="1" scope="4"/>
+      <Binding symbol="Reset" trigger="note" value="27" channel="1" scope="4"/>
+      <Binding symbol="Undo" trigger="note" value="28" channel="1" scope="4"/>
+      <Binding symbol="Redo" trigger="note" value="29" channel="1" scope="4"/>
+      <Binding symbol="Record" trigger="note" value="32" channel="1" scope="5"/>
+      <Binding symbol="Overdub" trigger="note" value="33" channel="1" scope="5"/>
+      <Binding symbol="Mute" trigger="note" value="34" channel="1" scope="5"/>
+      <Binding symbol="Reset" trigger="note" value="35" channel="1" scope="5"/>
+      <Binding symbol="Undo" trigger="note" value="36" channel="1" scope="5"/>
+      <Binding symbol="Redo" trigger="note" value="37" channel="1" scope="5"/>
+      <Binding symbol="Record" trigger="note" value="40" channel="1" scope="6"/>
+      <Binding symbol="Overdub" trigger="note" value="41" channel="1" scope="6"/>
+      <Binding symbol="Mute" trigger="note" value="42" channel="1" scope="6"/>
+      <Binding symbol="Reset" trigger="note" value="43" channel="1" scope="6"/>
+      <Binding symbol="Undo" trigger="note" value="44" channel="1" scope="6"/>
+      <Binding symbol="Redo" trigger="note" value="45" channel="1" scope="6"/>
+      <Binding symbol="Record" trigger="note" value="48" channel="1" scope="7"/>
+      <Binding symbol="Overdub" trigger="note" value="49" channel="1" scope="7"/>
+      <Binding symbol="Mute" trigger="note" value="50" channel="1" scope="7"/>
+      <Binding symbol="Reset" trigger="note" value="51" channel="1" scope="7"/>
+      <Binding symbol="Undo" trigger="note" value="52" channel="1" scope="7"/>
+      <Binding symbol="Redo" trigger="note" value="53" channel="1" scope="7"/>
+      <Binding symbol="Record" trigger="note" value="56" channel="1" scope="8"/>
+      <Binding symbol="Overdub" trigger="note" value="57" channel="1" scope="8"/>
+      <Binding symbol="Mute" trigger="note" value="58" channel="1" scope="8"/>
+      <Binding symbol="Reset" trigger="note" value="59" channel="1" scope="8"/>
+      <Binding symbol="Undo" trigger="note" value="60" channel="1" scope="8"/>
+      <Binding symbol="Redo" trigger="note" value="61" channel="1" scope="8"/>
+    </BindingSet>
+  </BindingSets>
+  <GroupDefinitions>
+    <GroupDefinition name="A"/>
+    <GroupDefinition name="B"/>
+  </GroupDefinitions>
+  <SampleConfig>
+    <Sample file="$INSTALL/test/samples/gcloop.wav" button="true"/>
+  </SampleConfig>
+</SystemConfig>
