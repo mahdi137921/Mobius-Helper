@@ -2,7 +2,12 @@
 
 <SystemConfig>
   <ValueSet/>
-  <SymbolOptions/>
+  <SymbolOptions>
+    <ValueSet>
+      <Value name="Overdub.quantize" value="session"/>
+      <Value name="RealignStartPoint.quantize" value="session"/>
+    </ValueSet>
+  </SymbolOptions>
   <BindingSets>
     <BindingSet name="Base">
       <Binding symbol="Record" trigger="note" channel="1" scope="1"/>
@@ -53,6 +58,22 @@
       <Binding symbol="Reset" trigger="note" value="59" channel="1" scope="8"/>
       <Binding symbol="Undo" trigger="note" value="60" channel="1" scope="8"/>
       <Binding symbol="Redo" trigger="note" value="61" channel="1" scope="8"/>
+      <Binding symbol="Record" trigger="key" value="82"/>
+      <Binding symbol="NextTrack" trigger="key" value="65575"/>
+      <Binding symbol="PrevTrack" trigger="key" value="65573"/>
+      <Binding symbol="SelectTrack" trigger="key" value="49" arguments="1"/>
+      <Binding symbol="SelectTrack" trigger="key" value="50" arguments="2"/>
+      <Binding symbol="SelectTrack" trigger="key" value="51" arguments="3"/>
+      <Binding symbol="SelectTrack" trigger="key" value="52" arguments="4"/>
+      <Binding symbol="SelectTrack" trigger="key" value="53" arguments="5"/>
+      <Binding symbol="SelectTrack" trigger="key" value="54" arguments="6"/>
+      <Binding symbol="SelectTrack" trigger="key" value="55" arguments="7"/>
+      <Binding symbol="SelectTrack" trigger="key" value="56" arguments="8"/>
+      <Binding symbol="Mute" trigger="key" value="77"/>
+      <Binding symbol="Clear" trigger="key" value="67"/>
+      <Binding symbol="Multiply" trigger="key" value="262212"/>
+      <Binding symbol="Divide" trigger="key" value="131140" arguments="2"/>
+      <Binding symbol="Record" trigger="key" value="131137" arguments="recordStartLimit 4 autoRecordUnits 4 recordThreshold 4"/>
     </BindingSet>
   </BindingSets>
   <GroupDefinitions>

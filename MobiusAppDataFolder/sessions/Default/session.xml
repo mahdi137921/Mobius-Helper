@@ -230,7 +230,7 @@
     <Value name="recordStartFallback" value="recordUnit" type="enum" ordinal="0"/>
     <Value name="recordStartLimit" value="0" type="int"/>
     <Value name="recordThreshold" value="0" type="enum" ordinal="0"/>
-    <Value name="recordThresholdEnable" value="false" type="bool"/>
+    <Value name="recordThresholdEnable" value="true" type="bool"/>
     <Value name="recordTransfer" value="off" type="enum" ordinal="0"/>
     <Value name="recordUnit" value="beat" type="enum" ordinal="1"/>
     <Value name="recordUnitFallback" value="none" type="enum" ordinal="0"/>

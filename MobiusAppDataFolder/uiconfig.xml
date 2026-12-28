@@ -37,13 +37,13 @@
     <Button action="GlobalReset"/>
     <Button action="Reset"/>
     <Button action="Record"/>
+    <Button action="AutoRecord"/>
     <Button action="Overdub"/>
     <Button action="Undo"/>
     <Button action="Mute"/>
-    <Button action="NextLoop"/>
-    <Button action="PrevLoop"/>
+    <Button action="Multiply"/>
+    <Button action="Divide"/>
     <Button action="Reverse"/>
-    <Button action="Halfspeed"/>
   </ButtonSet>
   <Properties>
     <Property name="mainWindow" value="0,0,1200,842"/>

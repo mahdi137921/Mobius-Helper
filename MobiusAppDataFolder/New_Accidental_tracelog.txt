@@ -1,0 +1,593 @@
+MslPools: created/requested/returned/deleted/pooled
+  values: 0 0 0 0
+  errors: 0 0 0 0
+  results: 0 0 0 0
+  bindings: 0 0 0 0
+  stacks: 0 0 0 0
+  sessions: 0 0 0 0
+MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
+MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
+*** 27 Dec 2026 11:50:08pm ***
+Supervisor: Beginning Plugin Initialization
+Supervisor: Host FruityLoops
+Supervisor: Plugin type VST3
+Supervisor: Root path C:\Users\Crysys\AppData\Local\Circular Labs\Mobius
+Supervisor: OS Computer name Crysys-PC
+Supervisor: Simplfied Computer name Crysys-PC
+Supervisor: meter Start elapsed 3
+Symbolizer: Reading symbol file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\symbols.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\system.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\uiconfig.xml
+SymbolTable: 167 functions 222 parameters 0 scripts 0 objects
+Symboliszer: There are 164 parameters
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\static.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\devices.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\mobius.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\parameters.xml
+Supervisor: Loaded startup session Default
+Supervisor: meter Initialize symbols elapsed 17
+Supervisor: meter MainWindow elapsed 2
+MobiusShell::initialize
+MobiusKernel::initialize
+Mobius: object sizes
+  Layer: 256
+  Loop: 184
+  Track: 1448
+  Action: 632
+Mobius::initialize
+Mobius: MOS scriptOnly function overlap MidiOut
+Mobius::configureTracks Reconfiguring tracks
+Transport: Changing clock tempo
+Transport: Optimizing for same tempo
+Transport: Changing clock tempo
+Transport: Sending Stop during session load
+MobiusShell::installScripts
+Supervisor: meter Mobius elapsed 38
+Supervisor: meter Maintenance Thread elapsed 0
+Supervisor: meter Devices elapsed 0
+Supervisor: meter Display Update elapsed 0
+Parametizer::initialize
+Parametizer::install
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\SimF
+Supervisor: meter Parameters elapsed 13
+Supervisor: Total startup time 73
+TaskMaster: Task ran to completion without suspending SnapshotStartup
+Supervisor::start finished
+Plugin busses at construction
+AudioStream: prepareToPlayPlugin first call
+AudioStream: prepareToPlayPlugin samplesPerBlock 240 sampleRate 44100
+AudioStream: releaseResources
+AudioStream: prepareToPlayPlugin
+AudioStream: prepareToPlayPlugin samplesPerBlock 240 sampleRate 44100
+MobiusPluginAudioProcessor::reset
+Supervisor: Mobius is late on a refresh request
+Supervisor: Mobius is late on a refresh request
+Supervisor: Mobius is late on a refresh request
+Plugin busses at first block
+MobiusKernel: Changing block size from 0 to 240
+HostAnalyzer: Time signature 4 / 4
+HostAnalyzer: New host tempo 120.000000
+HostAnalyzer: Changing unit length 22050
+Transport: Optimizing for same tempo
+Transport: Sending Stop during session load
+MidiAnalyzer: Unlocking on globalReset
+101 0: Track::reset
+201 0: Track::reset
+301 0: Track::reset
+401 0: Track::reset
+501 0: Track::reset
+601 0: Track::reset
+701 0: Track::reset
+801 0: Track::reset
+NotifierScript: Script resolved SimFeedback interval 100
+MobiusPluginAudioProcessor::reset
+Supervisor: Mobius is late on a refresh request
+MobiusPluginAudioProcessor::reset
+MobiusPluginAudioProcessorEditor: Constructing
+Supervisor::getPluginEditorComponent
+MobiusPluginAudioProcessorEditor: Destructing
+Supervisor::closePluginEditor
+MobiusPluginAudioProcessorEditor: Constructing
+Supervisor::getPluginEditorComponent
+MobiusPluginAudioProcessorEditor: Destructing
+Supervisor::closePluginEditor
+HostAnalyzer: Start
+ERROR: HostAnalyzer: Possible host loop of 1 beat or less
+SyncMaster: Host drift -20
+MobiusPluginAudioProcessorEditor: Constructing
+Supervisor::getPluginEditorComponent
+SyncMaster: Host drift -20
+SyncMaster: Host drift -20
+SyncMaster: Host drift -20
+101 -240: Function Record down
+101 -240: Loop: Set mode synchronize
+101 -240: EventManager: Add pending event Record(Record) 0
+101 -240: Sync: Scheduled pulsed RecordStart
+101 0: Loop: Set mode play
+101 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+101 0: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+101 16440: Function Record down
+101 16440: Sync: Added pulsed RecordStop
+101 16440: EventManager: Add pending event RecordStop(Record) 22050
+101 22050: Sync: Stopping after 1 goal units reached
+101 22050: Loop: prepareLoop: loop frames 22050 remaining 0
+101 22050: Sync: Activating RecordStop at 22050 frames
+101 22050: E: RecordStop(Record) 22050
+SyncRecorder::RecordStop Partial bar
+101 22050: Loop: shift: playing 0, new record layer 1
+101 0: Loop: Set mode play
+101 0: Layer: Applying fade out before frame 22050
+101 150: Layer: Starting play fade in at 480
+SyncMaster: Host drift -20
+101 3870: Function SelectTrack down
+201 -240: Function SelectTrack down
+101 5010: Function Overdub down
+101 5010: EventManager: Add event Overdub(Overdub) 5250
+101 5053: E: Overdub(Overdub) 5250
+101 5250: Loop: Set mode overdub
+101 5250: Layer: Starting record fade in
+SyncMaster: Host drift -20
+101 22050: Loop: shift: playing 1, new record layer 3
+101 0: Layer: Seamless shift, deferring fade out
+101 0: Layer: Seamless shift, deferring fade in
+101 5760: Function Overdub down
+101 5760: EventManager: Add event Overdub(Overdub) 6000
+101 5972: E: Overdub(Overdub) 6000
+101 6000: Loop: Set mode play
+101 6000: Layer: Applying fade out before frame 6000
+101 22050: Loop: shift: playing 3, new record layer 4
+101 2010: Function SelectTrack down
+SyncMaster: Host drift -20
+101 20010: Function Record down
+101 20010: Loop: Set mode synchronize
+101 20010: EventManager: Add pending event Record(Record) 0
+101 20010: Sync: Scheduled pulsed RecordStart
+201 -240: Function Record down
+201 -240: Loop: Set mode synchronize
+201 -240: EventManager: Add pending event Record(Record) 0
+201 -240: Sync: Scheduled pulsed RecordStart
+101 20010: Layer: Capture fade tail, 128 frames at 20490
+Synchronizer: Rerecord starting
+ERROR: Synchronizer: Unexpected stupid startFrame calculation
+101 20010: Loop: Set mode play
+101 20010: Sync: RecordEvent scheduled for frame 0 starting from 20010
+201 0: Loop: Set mode play
+201 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+101 0: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+101 2400: Function Record down
+101 2400: Sync: Added pulsed RecordStop
+101 2400: EventManager: Add pending event RecordStop(Record) 22050
+201 4440: Function Record down
+201 4440: Sync: Added pulsed RecordStop
+201 4440: EventManager: Add pending event RecordStop(Record) 22050
+201 22050: Sync: Stopping after 1 goal units reached
+201 22050: Loop: prepareLoop: loop frames 22050 remaining 0
+201 22050: Sync: Activating RecordStop at 22050 frames
+201 22050: E: RecordStop(Record) 22050
+SyncRecorder::RecordStop Partial bar
+201 22050: Loop: shift: playing 5, new record layer 6
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 22050
+201 150: Layer: Starting play fade in at 480
+101 22050: Sync: Stopping after 1 goal units reached
+101 22050: Loop: prepareLoop: loop frames 22050 remaining 0
+101 22050: Sync: Activating RecordStop at 22050 frames
+101 22050: E: RecordStop(Record) 22050
+SyncRecorder::RecordStop Partial bar
+101 22050: Loop: shift: playing 4, new record layer 7
+101 0: Loop: Set mode play
+101 0: Layer: Applying fade out before frame 22050
+101 27: Layer: Starting play fade in at 480
+SyncMaster: Host drift -20
+201 20190: Function SelectTrack down
+101 7440: Function SelectTrack down
+201 16500: Function Reset down
+201 16500: Layer: Capture fade tail, 128 frames at 16980
+201 16500: Loop: Set mode reset
+Transport: Optimizing for same tempo
+Transport: Sending Stop during session load
+MidiAnalyzer: Unlocking on globalReset
+101 12090: Track::reset
+101 12090: Layer: Capture fade tail, 128 frames at 12570
+101 12090: Loop: Set mode reset
+201 -240: Track::reset
+301 -240: Track::reset
+401 -240: Track::reset
+501 -240: Track::reset
+601 -240: Track::reset
+701 -240: Track::reset
+801 -240: Track::reset
+SyncMaster: Host drift -20
+101 -240: Function Record down
+101 -240: Loop: Set mode synchronize
+101 -240: EventManager: Add pending event Record(Record) 0
+101 -240: Sync: Scheduled pulsed RecordStart
+101 0: Loop: Set mode play
+101 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+101 0: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+101 22440: Function Record down
+101 22440: Sync: Added pulsed RecordStop
+101 22440: EventManager: Add pending event RecordStop(Record) 44100
+101 44100: Sync: Stopping after 2 goal units reached
+101 44100: Loop: prepareLoop: loop frames 44100 remaining 0
+101 44100: Sync: Activating RecordStop at 44100 frames
+101 44100: E: RecordStop(Record) 44100
+SyncRecorder::RecordStop Partial bar
+101 44100: Loop: shift: playing 0, new record layer 1
+101 0: Loop: Set mode play
+101 0: Layer: Applying fade out before frame 44100
+101 180: Layer: Starting play fade in at 480
+SyncMaster: Host drift -20
+101 17040: Function Reset down
+101 17040: Layer: Capture fade tail, 128 frames at 17520
+101 17040: Loop: Set mode reset
+101 -240: Function Record down
+101 -240: Loop: Set mode synchronize
+101 -240: EventManager: Add pending event Record(Record) 0
+101 -240: Sync: Scheduled pulsed RecordStart
+101 0: Loop: Set mode play
+101 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+101 0: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+101 10440: Function Record down
+101 10440: Sync: Added pulsed RecordStop
+101 10440: EventManager: Add pending event RecordStop(Record) 22050
+101 22050: Sync: Stopping after 1 goal units reached
+101 22050: Loop: prepareLoop: loop frames 22050 remaining 0
+101 22050: Sync: Activating RecordStop at 22050 frames
+101 22050: E: RecordStop(Record) 22050
+SyncRecorder::RecordStop Partial bar
+101 22050: Loop: shift: playing 2, new record layer 3
+101 0: Loop: Set mode play
+101 0: Layer: Applying fade out before frame 22050
+101 150: Layer: Starting play fade in at 480
+101 14850: Function SelectTrack down
+SyncMaster: Host drift -20
+SyncMaster: Host drift -20
+201 -240: Function Record down
+201 -240: Loop: Set mode synchronize
+201 -240: EventManager: Add pending event Record(Record) 0
+201 -240: Sync: Scheduled pulsed RecordStart
+201 0: Loop: Set mode play
+201 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+201 0: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+201 81960: Function Record down
+201 81960: Sync: Added pulsed RecordStop
+201 81960: EventManager: Add pending event RecordStop(Record) 88200
+SyncMaster: Host drift -20
+201 88200: Sync: Stopping after 4 goal units reached
+201 88200: Loop: prepareLoop: loop frames 88200 remaining 0
+201 88200: Sync: Activating RecordStop at 88200 frames
+201 88200: E: RecordStop(Record) 88200
+201 88200: Loop: shift: playing 4, new record layer 5
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 88200
+201 230: Layer: Starting play fade in at 480
+201 43920: Function SelectTrack down
+301 -240: Function Record down
+301 -240: Loop: Set mode synchronize
+301 -240: EventManager: Add pending event Record(Record) 0
+301 -240: Sync: Scheduled pulsed RecordStart
+SyncMaster: Host drift -20
+301 0: Loop: Set mode play
+301 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+301 0: E: Record(Record) 0
+301 0: Loop: Set mode record
+301 0: Layer: Starting record fade in
+301 82080: Function Record down
+301 82080: Sync: Added pulsed RecordStop
+301 82080: EventManager: Add pending event RecordStop(Record) 88200
+301 88200: Sync: Stopping after 4 goal units reached
+301 88200: Loop: prepareLoop: loop frames 88200 remaining 0
+301 88200: Sync: Activating RecordStop at 88200 frames
+301 88200: E: RecordStop(Record) 88200
+301 88200: Loop: shift: playing 6, new record layer 7
+301 0: Loop: Set mode play
+301 0: Layer: Applying fade out before frame 88200
+301 120: Layer: Starting play fade in at 480
+SyncMaster: Host drift -20
+301 87960: Function Overdub down
+301 87960: EventManager: Add event Overdub(Overdub) 88200
+SyncMaster: Host drift -20
+301 87970: E: Overdub(Overdub) 88200
+301 88200: Loop: Set mode overdub
+301 0: Layer: Starting record fade in
+301 88200: Loop: shift: playing 7, new record layer 8
+301 0: Layer: Seamless shift, deferring fade out
+301 0: Layer: Seamless shift, deferring fade in
+301 50280: Function Overdub down
+301 50280: EventManager: Add event Overdub(Overdub) 50520
+301 50302: E: Overdub(Overdub) 50520
+301 50520: Loop: Set mode play
+301 50520: Layer: Applying fade out before frame 50520
+SyncMaster: Host drift -20
+301 88200: Loop: shift: playing 8, new record layer 9
+301 59760: Function SelectTrack down
+SyncMaster: Host drift -20
+401 -240: Function Record down
+401 -240: Loop: Set mode synchronize
+401 -240: EventManager: Add pending event Record(Record) 0
+401 -240: Sync: Scheduled pulsed RecordStart
+401 0: Loop: Set mode play
+401 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+401 0: E: Record(Record) 0
+401 0: Loop: Set mode record
+401 0: Layer: Starting record fade in
+401 130380: Function Record down
+401 130380: Sync: Added pulsed RecordStop
+401 130380: EventManager: Add pending event RecordStop(Record) 132300
+SyncMaster: Host drift -20
+401 132300: Sync: Stopping after 6 goal units reached
+401 132300: Loop: prepareLoop: loop frames 132300 remaining 0
+401 132300: Sync: Activating RecordStop at 132300 frames
+401 132300: E: RecordStop(Record) 132300
+SyncRecorder::RecordStop Partial bar
+401 132300: Loop: shift: playing 10, new record layer 11
+401 0: Loop: Set mode play
+401 0: Layer: Applying fade out before frame 132300
+401 230: Layer: Starting play fade in at 480
+401 71040: Function SelectTrack down
+SyncMaster: Host drift -20
+501 -240: Function SelectTrack down
+SyncMaster: Host drift -20
+SyncMaster: Host drift -20
+401 130080: Function Record down
+401 130080: Loop: Set mode synchronize
+401 130080: EventManager: Add pending event Record(Record) 0
+401 130080: Sync: Scheduled pulsed RecordStart
+401 130080: Layer: Capture fade tail, 128 frames at 130560
+Synchronizer: Rerecord starting
+ERROR: Synchronizer: Unexpected stupid startFrame calculation
+401 130080: Loop: Set mode play
+401 130080: Sync: RecordEvent scheduled for frame 0 starting from 130080
+401 0: E: Record(Record) 0
+401 0: Loop: Set mode record
+401 0: Layer: Starting record fade in
+SyncMaster: Host drift -20
+401 70200: Function Reset down
+401 70200: Loop: Set mode reset
+401 -240: Function Record down
+401 -240: Loop: Set mode synchronize
+401 -240: EventManager: Add pending event Record(Record) 0
+401 -240: Sync: Scheduled pulsed RecordStart
+401 0: Loop: Set mode play
+401 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+401 0: E: Record(Record) 0
+401 0: Loop: Set mode record
+401 0: Layer: Starting record fade in
+401 82440: Function Record down
+401 82440: Sync: Added pulsed RecordStop
+401 82440: EventManager: Add pending event RecordStop(Record) 88200
+SyncMaster: Host drift -20
+401 88200: Sync: Stopping after 4 goal units reached
+401 88200: Loop: prepareLoop: loop frames 88200 remaining 0
+401 88200: Sync: Activating RecordStop at 88200 frames
+401 88200: E: RecordStop(Record) 88200
+401 88200: Loop: shift: playing 12, new record layer 13
+401 0: Loop: Set mode play
+401 0: Layer: Applying fade out before frame 88200
+401 230: Layer: Starting play fade in at 480
+401 80640: Function SelectTrack down
+SyncMaster: Host drift -20
+SyncMaster: Host drift -20
+501 -240: Function Record down
+501 -240: Loop: Set mode synchronize
+501 -240: EventManager: Add pending event Record(Record) 0
+501 -240: Sync: Scheduled pulsed RecordStart
+SyncMaster: Host drift -20
+501 0: Loop: Set mode play
+501 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+501 0: E: Record(Record) 0
+501 0: Loop: Set mode record
+501 0: Layer: Starting record fade in
+SyncMaster: Host drift -20
+501 347760: Function Record down
+501 347760: Sync: Added pulsed RecordStop
+501 347760: EventManager: Add pending event RecordStop(Record) 352800
+SyncMaster: Host drift -20
+501 352800: Sync: Stopping after 16 goal units reached
+501 352800: Loop: prepareLoop: loop frames 352800 remaining 0
+501 352800: Sync: Activating RecordStop at 352800 frames
+501 352800: E: RecordStop(Record) 352800
+501 352800: Loop: shift: playing 14, new record layer 15
+501 0: Loop: Set mode play
+501 0: Layer: Applying fade out before frame 352800
+501 230: Layer: Starting play fade in at 480
+501 35760: Function SelectTrack down
+SyncMaster: Host drift -20
+601 -240: Function Record down
+601 -240: Loop: Set mode synchronize
+601 -240: EventManager: Add pending event Record(Record) 0
+601 -240: Sync: Scheduled pulsed RecordStart
+SyncMaster: Host drift -20
+601 0: Loop: Set mode play
+601 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+601 0: E: Record(Record) 0
+601 0: Loop: Set mode record
+601 0: Layer: Starting record fade in
+SyncMaster: Host drift -20
+601 351600: Function Record down
+601 351600: Sync: Added pulsed RecordStop
+601 351600: EventManager: Add pending event RecordStop(Record) 352800
+SyncMaster: Host drift -20
+601 352800: Sync: Stopping after 16 goal units reached
+601 352800: Loop: prepareLoop: loop frames 352800 remaining 0
+601 352800: Sync: Activating RecordStop at 352800 frames
+601 352800: E: RecordStop(Record) 352800
+601 352800: Loop: shift: playing 16, new record layer 17
+601 0: Loop: Set mode play
+601 0: Layer: Applying fade out before frame 352800
+601 230: Layer: Starting play fade in at 480
+601 79200: Function Overdub down
+601 79200: EventManager: Add event Overdub(Overdub) 79440
+601 79242: E: Overdub(Overdub) 79440
+601 79440: Loop: Set mode overdub
+601 79440: Layer: Starting record fade in
+SyncMaster: Host drift -20
+SyncMaster: Host drift -20
+601 352800: Loop: shift: playing 17, new record layer 18
+601 0: Layer: Seamless shift, deferring fade out
+601 0: Layer: Seamless shift, deferring fade in
+601 85200: Function Overdub down
+601 85200: EventManager: Add event Overdub(Overdub) 85440
+601 85214: E: Overdub(Overdub) 85440
+601 85440: Loop: Set mode play
+601 85440: Layer: Applying fade out before frame 85440
+601 160080: Function SelectTrack down
+SyncMaster: Host drift -20
+SyncMaster: Host drift -20
+601 352800: Loop: shift: playing 18, new record layer 19
+701 -240: Function Record down
+701 -240: Loop: Set mode synchronize
+701 -240: EventManager: Add pending event Record(Record) 0
+701 -240: Sync: Scheduled pulsed RecordStart
+SyncMaster: Host drift -20
+701 0: Loop: Set mode play
+701 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+701 0: E: Record(Record) 0
+701 0: Loop: Set mode record
+701 0: Layer: Starting record fade in
+701 49200: Function Record down
+701 49200: Sync: Added pulsed RecordStop
+701 49200: EventManager: Add pending event RecordStop(Record) 66150
+701 66150: Sync: Stopping after 3 goal units reached
+701 66150: Loop: prepareLoop: loop frames 66150 remaining 0
+701 66150: Sync: Activating RecordStop at 66150 frames
+701 66150: E: RecordStop(Record) 66150
+SyncRecorder::RecordStop Partial bar
+701 66150: Loop: shift: playing 20, new record layer 21
+701 0: Loop: Set mode play
+701 0: Layer: Applying fade out before frame 66150
+701 90: Layer: Starting play fade in at 480
+701 56490: Function Reset down
+701 56490: Layer: Capture fade tail, 128 frames at 56970
+701 56490: Loop: Set mode reset
+701 -240: Function Record down
+701 -240: Loop: Set mode synchronize
+701 -240: EventManager: Add pending event Record(Record) 0
+701 -240: Sync: Scheduled pulsed RecordStart
+SyncMaster: Host drift -20
+701 0: Loop: Set mode play
+701 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+701 0: E: Record(Record) 0
+701 0: Loop: Set mode record
+701 0: Layer: Starting record fade in
+701 85680: Function Record down
+701 85680: Sync: Added pulsed RecordStop
+701 85680: EventManager: Add pending event RecordStop(Record) 88200
+701 88200: Sync: Stopping after 4 goal units reached
+701 88200: Loop: prepareLoop: loop frames 88200 remaining 0
+701 88200: Sync: Activating RecordStop at 88200 frames
+701 88200: E: RecordStop(Record) 88200
+701 88200: Loop: shift: playing 22, new record layer 23
+701 0: Loop: Set mode play
+701 0: Layer: Applying fade out before frame 88200
+701 120: Layer: Starting play fade in at 480
+SyncMaster: Host drift -20
+701 37680: Function SelectTrack down
+SyncMaster: Host drift -20
+801 -240: Function Record down
+801 -240: Loop: Set mode synchronize
+801 -240: EventManager: Add pending event Record(Record) 0
+801 -240: Sync: Scheduled pulsed RecordStart
+801 0: Loop: Set mode play
+801 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+801 0: E: Record(Record) 0
+801 0: Loop: Set mode record
+801 0: Layer: Starting record fade in
+801 64110: Function Record down
+801 64110: Sync: Added pulsed RecordStop
+801 64110: EventManager: Add pending event RecordStop(Record) 66150
+801 66150: Sync: Stopping after 3 goal units reached
+801 66150: Loop: prepareLoop: loop frames 66150 remaining 0
+801 66150: Sync: Activating RecordStop at 66150 frames
+801 66150: E: RecordStop(Record) 66150
+SyncRecorder::RecordStop Partial bar
+801 66150: Loop: shift: playing 24, new record layer 25
+801 0: Loop: Set mode play
+801 0: Layer: Applying fade out before frame 66150
+801 120: Layer: Starting play fade in at 480
+801 44280: Function Reset down
+801 44280: Layer: Capture fade tail, 128 frames at 44760
+801 44280: Loop: Set mode reset
+801 -240: Function Record down
+801 -240: Loop: Set mode synchronize
+801 -240: EventManager: Add pending event Record(Record) 0
+801 -240: Sync: Scheduled pulsed RecordStart
+SyncMaster: Host drift -20
+801 0: Loop: Set mode play
+801 0: Sync: RecordEvent scheduled for frame 0 starting from 0
+801 0: E: Record(Record) 0
+801 0: Loop: Set mode record
+801 0: Layer: Starting record fade in
+801 82800: Function Record down
+801 82800: Sync: Added pulsed RecordStop
+801 82800: EventManager: Add pending event RecordStop(Record) 88200
+801 88200: Sync: Stopping after 4 goal units reached
+801 88200: Loop: prepareLoop: loop frames 88200 remaining 0
+801 88200: Sync: Activating RecordStop at 88200 frames
+801 88200: E: RecordStop(Record) 88200
+801 88200: Loop: shift: playing 26, new record layer 27
+801 0: Loop: Set mode play
+801 0: Layer: Applying fade out before frame 88200
+801 120: Layer: Starting play fade in at 480
+SyncMaster: Host drift -20
+SyncMaster: Host drift -20
+SyncMaster: Host drift -20
+SyncMaster: Host drift -20
+MobiusPluginAudioProcessorEditor: Destructing
+Supervisor::closePluginEditor
+SyncMaster: Host drift -20
+MobiusPluginAudioProcessorEditor: Constructing
+Supervisor::getPluginEditorComponent
+SyncMaster: Host drift -20
+SyncMaster: Host drift -20
+SyncMaster: Host drift -20
+SyncMaster: Host drift -20
+SyncMaster: Host drift -20
+Transport: Optimizing for same tempo
+Transport: Sending Stop during session load
+MidiAnalyzer: Unlocking on globalReset
+101 2130: Track::reset
+101 2130: Layer: Capture fade tail, 128 frames at 2610
+101 2130: Loop: Set mode reset
+201 68280: Track::reset
+201 68280: Layer: Capture fade tail, 128 frames at 68760
+201 68280: Loop: Set mode reset
+301 68280: Track::reset
+301 68280: Layer: Capture fade tail, 128 frames at 68760
+301 68280: Loop: Set mode reset
+401 68280: Track::reset
+401 68280: Layer: Capture fade tail, 128 frames at 68760
+401 68280: Loop: Set mode reset
+501 332880: Track::reset
+501 332880: Layer: Capture fade tail, 128 frames at 333360
+501 332880: Loop: Set mode reset
+601 332880: Track::reset
+601 332880: Layer: Capture fade tail, 128 frames at 333360
+601 332880: Loop: Set mode reset
+701 68280: Track::reset
+701 68280: Layer: Capture fade tail, 128 frames at 68760
+701 68280: Loop: Set mode reset
+801 68280: Track::reset
+801 68280: Layer: Capture fade tail, 128 frames at 68760
+801 68280: Loop: Set mode reset
+SyncMaster: Host drift -20
+ERROR: DriftMonitor: Drift starting to get out of hand -9647
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+HostAnalyzer: Stop
+MobiusPluginAudioProcessorEditor: Destructing
+Supervisor::closePluginEditor
