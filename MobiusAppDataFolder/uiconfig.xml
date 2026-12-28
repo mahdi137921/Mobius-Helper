@@ -47,5 +47,6 @@
   </ButtonSet>
   <Properties>
     <Property name="mainWindow" value="0,0,1200,842"/>
+    <Property name="scriptWindow" value="20,40,400,800"/>
   </Properties>
 </UIConfig>

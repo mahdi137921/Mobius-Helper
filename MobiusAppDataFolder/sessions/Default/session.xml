@@ -7,7 +7,7 @@
       <Value name="altFeedback" value="127" type="int"/>
       <Value name="audioInputPort" value="0" type="int"/>
       <Value name="audioOutputPort" value="0" type="int"/>
-      <Value name="externalSyncSource" value="host" type="enum" ordinal="1"/>
+      <Value name="externalSyncSource" value="internal" type="enum" ordinal="0"/>
       <Value name="feedback" value="127" type="int"/>
       <Value name="focusLock" value="false" type="bool"/>
       <Value name="input" value="127" type="int"/>
@@ -17,7 +17,7 @@
       <Value name="pluginInputPort" value="0" type="int"/>
       <Value name="pluginOutputPort" value="0" type="int"/>
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0"/>
-      <Value name="recordUnit" value="beat" type="enum" ordinal="1"/>
+      <Value name="recordUnit" value="leaderSubcycle" type="enum" ordinal="4"/>
     </ValueSet>
   </Track>
   <Track id="2" type="audio" name="2">
@@ -25,7 +25,7 @@
       <Value name="altFeedback" value="127" type="int"/>
       <Value name="audioInputPort" value="0" type="int"/>
       <Value name="audioOutputPort" value="1" type="int"/>
-      <Value name="externalSyncSource" value="host" type="enum" ordinal="1"/>
+      <Value name="externalSyncSource" value="internal" type="enum" ordinal="0"/>
       <Value name="feedback" value="127" type="int"/>
       <Value name="focusLock" value="false" type="bool"/>
       <Value name="input" value="127" type="int"/>
@@ -35,7 +35,7 @@
       <Value name="pluginInputPort" value="0" type="int"/>
       <Value name="pluginOutputPort" value="1" type="int"/>
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0"/>
-      <Value name="recordUnit" value="beat" type="enum" ordinal="1"/>
+      <Value name="recordUnit" value="leaderSubcycle" type="enum" ordinal="4"/>
     </ValueSet>
   </Track>
   <Track id="3" type="audio" name="3">
@@ -43,7 +43,7 @@
       <Value name="altFeedback" value="127" type="int"/>
       <Value name="audioInputPort" value="0" type="int"/>
       <Value name="audioOutputPort" value="2" type="int"/>
-      <Value name="externalSyncSource" value="host" type="enum" ordinal="1"/>
+      <Value name="externalSyncSource" value="internal" type="enum" ordinal="0"/>
       <Value name="feedback" value="127" type="int"/>
       <Value name="focusLock" value="false" type="bool"/>
       <Value name="input" value="127" type="int"/>
@@ -53,7 +53,7 @@
       <Value name="pluginInputPort" value="0" type="int"/>
       <Value name="pluginOutputPort" value="2" type="int"/>
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0"/>
-      <Value name="recordUnit" value="beat" type="enum" ordinal="1"/>
+      <Value name="recordUnit" value="leaderSubcycle" type="enum" ordinal="4"/>
     </ValueSet>
   </Track>
   <Track id="4" type="audio" name="4">
@@ -61,7 +61,7 @@
       <Value name="altFeedback" value="127" type="int"/>
       <Value name="audioInputPort" value="0" type="int"/>
       <Value name="audioOutputPort" value="3" type="int"/>
-      <Value name="externalSyncSource" value="host" type="enum" ordinal="1"/>
+      <Value name="externalSyncSource" value="internal" type="enum" ordinal="0"/>
       <Value name="feedback" value="127" type="int"/>
       <Value name="focusLock" value="false" type="bool"/>
       <Value name="input" value="127" type="int"/>
@@ -71,7 +71,7 @@
       <Value name="pluginInputPort" value="0" type="int"/>
       <Value name="pluginOutputPort" value="3" type="int"/>
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0"/>
-      <Value name="recordUnit" value="beat" type="enum" ordinal="1"/>
+      <Value name="recordUnit" value="leaderSubcycle" type="enum" ordinal="4"/>
     </ValueSet>
   </Track>
   <Track id="5" type="audio" name="5">
@@ -79,7 +79,7 @@
       <Value name="altFeedback" value="127" type="int"/>
       <Value name="audioInputPort" value="0" type="int"/>
       <Value name="audioOutputPort" value="4" type="int"/>
-      <Value name="externalSyncSource" value="host" type="enum" ordinal="1"/>
+      <Value name="externalSyncSource" value="internal" type="enum" ordinal="0"/>
       <Value name="feedback" value="127" type="int"/>
       <Value name="focusLock" value="false" type="bool"/>
       <Value name="input" value="127" type="int"/>
@@ -89,7 +89,7 @@
       <Value name="pluginInputPort" value="0" type="int"/>
       <Value name="pluginOutputPort" value="4" type="int"/>
       <Value name="recordStart" value="recordUnit"/>
-      <Value name="recordUnit" value="beat" type="enum" ordinal="1"/>
+      <Value name="recordUnit" value="leaderSubcycle" type="enum" ordinal="4"/>
     </ValueSet>
   </Track>
   <Track id="7" type="audio" name="6">
@@ -97,7 +97,7 @@
       <Value name="altFeedback" value="127" type="int"/>
       <Value name="audioInputPort" value="0" type="int"/>
       <Value name="audioOutputPort" value="5" type="int"/>
-      <Value name="externalSyncSource" value="host" type="enum" ordinal="1"/>
+      <Value name="externalSyncSource" value="internal" type="enum" ordinal="0"/>
       <Value name="feedback" value="127" type="int"/>
       <Value name="focusLock" value="false" type="bool"/>
       <Value name="input" value="127" type="int"/>
@@ -107,7 +107,7 @@
       <Value name="pluginInputPort" value="0" type="int"/>
       <Value name="pluginOutputPort" value="5" type="int"/>
       <Value name="recordStart" value="recordUnit"/>
-      <Value name="recordUnit" value="beat" type="enum" ordinal="1"/>
+      <Value name="recordUnit" value="leaderSubcycle" type="enum" ordinal="4"/>
     </ValueSet>
   </Track>
   <Track id="6" type="audio" name="7">
@@ -115,7 +115,7 @@
       <Value name="altFeedback" value="127" type="int"/>
       <Value name="audioInputPort" value="0" type="int"/>
       <Value name="audioOutputPort" value="6" type="int"/>
-      <Value name="externalSyncSource" value="host" type="enum" ordinal="1"/>
+      <Value name="externalSyncSource" value="internal" type="enum" ordinal="0"/>
       <Value name="feedback" value="127" type="int"/>
       <Value name="focusLock" value="false" type="bool"/>
       <Value name="input" value="127" type="int"/>
@@ -125,7 +125,7 @@
       <Value name="pluginInputPort" value="0" type="int"/>
       <Value name="pluginOutputPort" value="6" type="int"/>
       <Value name="recordStart" value="recordUnit"/>
-      <Value name="recordUnit" value="beat" type="enum" ordinal="1"/>
+      <Value name="recordUnit" value="leaderSubcycle" type="enum" ordinal="4"/>
     </ValueSet>
   </Track>
   <Track id="8" type="audio" name="8">
@@ -133,7 +133,7 @@
       <Value name="altFeedback" value="127" type="int"/>
       <Value name="audioInputPort" value="0" type="int"/>
       <Value name="audioOutputPort" value="7" type="int"/>
-      <Value name="externalSyncSource" value="host" type="enum" ordinal="1"/>
+      <Value name="externalSyncSource" value="internal" type="enum" ordinal="0"/>
       <Value name="feedback" value="127" type="int"/>
       <Value name="focusLock" value="false" type="bool"/>
       <Value name="input" value="127" type="int"/>
@@ -142,8 +142,8 @@
       <Value name="pan" value="64" type="int"/>
       <Value name="pluginInputPort" value="0" type="int"/>
       <Value name="pluginOutputPort" value="7" type="int"/>
-      <Value name="recordStart" value="recordUnit"/>
-      <Value name="recordUnit" value="beat" type="enum" ordinal="1"/>
+      <Value name="recordStart" value="recordUnit" type="enum" ordinal="0"/>
+      <Value name="recordUnit" value="none" type="enum" ordinal="0"/>
     </ValueSet>
   </Track>
   <ValueSet>
@@ -162,7 +162,7 @@
     <Value name="emptySwitchQuantize" value="syncSource" type="enum" ordinal="0"/>
     <Value name="emptyTrackAction" value="none" type="enum" ordinal="0"/>
     <Value name="extensionQuantize" value="before" type="enum" ordinal="0"/>
-    <Value name="externalSyncSource" value="host" type="enum" ordinal="1"/>
+    <Value name="externalSyncSource" value="internal" type="enum" ordinal="0"/>
     <Value name="fadeFrames" value="128" type="int"/>
     <Value name="feedback" value="127" type="int"/>
     <Value name="focusLock" value="false" type="bool"/>
@@ -173,7 +173,7 @@
     <Value name="hardLeader" value="0"/>
     <Value name="hostBarsPerLoop" value="1" type="int"/>
     <Value name="hostBeatsPerBar" value="4" type="int"/>
-    <Value name="hostOverride" value="false" type="bool"/>
+    <Value name="hostOverride" value="true" type="bool"/>
     <Value name="input" value="127" type="int"/>
     <Value name="inputLatency" value="0" type="int"/>
     <Value name="isolateOverdubs" value="false" type="bool"/>
@@ -183,7 +183,7 @@
     <Value name="loadSnapshotMode" value="stop" type="enum" ordinal="0"/>
     <Value name="longDisable" value="false" type="bool"/>
     <Value name="longPress" value="500" type="int"/>
-    <Value name="loopCount" value="4" type="int"/>
+    <Value name="loopCount" value="1" type="int"/>
     <Value name="masterAcceptance" value="default" type="enum" ordinal="0"/>
     <Value name="masterRequest" value="false" type="bool"/>
     <Value name="masterResetElection" value="false" type="bool"/>
@@ -193,8 +193,9 @@
     <Value name="maxUndo" value="0" type="int"/>
     <Value name="midiBarsPerLoop" value="1" type="int"/>
     <Value name="midiBeatsPerBar" value="4" type="int"/>
-    <Value name="midiChannelOverride" value="off" type="enum" ordinal="0"/>
+    <Value name="midiChannelOverride" value="2" type="enum" ordinal="2"/>
     <Value name="midiInput" value="Host"/>
+    <Value name="midiInputChannels" value="2"/>
     <Value name="midiOutput" value="Host"/>
     <Value name="midiRecordMode" value="average" type="enum" ordinal="0"/>
     <Value name="midiThru" value="false" type="bool"/>
@@ -232,9 +233,9 @@
     <Value name="recordThreshold" value="0" type="enum" ordinal="0"/>
     <Value name="recordThresholdEnable" value="true" type="bool"/>
     <Value name="recordTransfer" value="off" type="enum" ordinal="0"/>
-    <Value name="recordUnit" value="beat" type="enum" ordinal="1"/>
+    <Value name="recordUnit" value="none" type="enum" ordinal="0"/>
     <Value name="recordUnitFallback" value="none" type="enum" ordinal="0"/>
-    <Value name="resetMode" value="all" type="enum" ordinal="0"/>
+    <Value name="resetMode" value="content" type="enum" ordinal="1"/>
     <Value name="returnLocation" value="follow" type="enum" ordinal="0"/>
     <Value name="reverseTransfer" value="off" type="enum" ordinal="0"/>
     <Value name="roundingOverdub" value="true" type="bool"/>
@@ -263,11 +264,11 @@
     <Value name="trackName" value="Loop"/>
     <Value name="transportBarsPerLoop" value="1" type="int"/>
     <Value name="transportBeatsPerBar" value="4" type="int"/>
-    <Value name="transportClocks" value="false" type="bool"/>
+    <Value name="transportClocks" value="true" type="bool"/>
     <Value name="transportManualStart" value="false" type="bool"/>
     <Value name="transportManualStop" value="false" type="bool"/>
     <Value name="transportMaxTempo" value="300" type="int"/>
-    <Value name="transportMidi" value="false" type="bool"/>
+    <Value name="transportMidi" value="true" type="bool"/>
     <Value name="transportMinTempo" value="30" type="int"/>
     <Value name="transportRealignQuantize" value="none" type="enum" ordinal="0"/>
     <Value name="transportStartQuantize" value="none" type="enum" ordinal="0"/>

@@ -5,6 +5,12 @@
     <Files>
       <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\SimFeedback.msl"
             name="SimFeedback" added="1798067284518"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Double.msl"
+            name="P7Double" added="1798435272906"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Halve.msl"
+            name="P7Halve" added="1798435272906"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Reverse.msl"
+            name="P7Reverse" added="1798435272907"/>
     </Files>
   </Machine>
 </ScriptRegistry>

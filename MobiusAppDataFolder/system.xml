@@ -69,11 +69,34 @@
       <Binding symbol="SelectTrack" trigger="key" value="54" arguments="6"/>
       <Binding symbol="SelectTrack" trigger="key" value="55" arguments="7"/>
       <Binding symbol="SelectTrack" trigger="key" value="56" arguments="8"/>
-      <Binding symbol="Mute" trigger="key" value="77"/>
-      <Binding symbol="Clear" trigger="key" value="67"/>
-      <Binding symbol="Multiply" trigger="key" value="262212"/>
-      <Binding symbol="Divide" trigger="key" value="131140" arguments="2"/>
-      <Binding symbol="Record" trigger="key" value="131137" arguments="recordStartLimit 4 autoRecordUnits 4 recordThreshold 4"/>
+      <Binding symbol="Divide" trigger="note" value="6" channel="1" scope="1"/>
+      <Binding symbol="InstantMultiply" trigger="note" value="7" channel="1"
+               scope="1"/>
+      <Binding symbol="Divide" trigger="note" value="14" channel="1" scope="2"/>
+      <Binding symbol="InstantMultiply" trigger="note" value="15" channel="1"
+               scope="2"/>
+      <Binding symbol="Divide" trigger="note" value="22" channel="1" scope="3"/>
+      <Binding symbol="InstantMultiply" trigger="note" value="23" channel="1"
+               scope="3"/>
+      <Binding symbol="Divide" trigger="note" value="30" channel="1" scope="4"/>
+      <Binding symbol="InstantMultiply" trigger="note" value="31" channel="1"
+               scope="4"/>
+      <Binding symbol="Divide" trigger="note" value="38" channel="1" scope="5"/>
+      <Binding symbol="InstantMultiply" trigger="note" value="39" channel="1"
+               scope="5"/>
+      <Binding symbol="Divide" trigger="note" value="46" channel="1" scope="6"/>
+      <Binding symbol="InstantMultiply" trigger="note" value="47" channel="1"
+               scope="6"/>
+      <Binding symbol="Divide" trigger="note" value="54" channel="1" scope="7"/>
+      <Binding symbol="InstantMultiply" trigger="note" value="55" channel="1"
+               scope="7"/>
+      <Binding symbol="Divide" trigger="note" value="62" channel="1" scope="8"/>
+      <Binding symbol="InstantMultiply" trigger="note" value="63" channel="1"
+               scope="8"/>
+      <Binding symbol="P7Reverse" trigger="key" value="81"/>
+      <Binding symbol="P7Double" trigger="key" value="87"/>
+      <Binding symbol="P7Halve" trigger="key" value="69"/>
+      <Binding symbol="RestartOnce" trigger="key" value="84"/>
     </BindingSet>
   </BindingSets>
   <GroupDefinitions>
@@ -83,4 +106,5 @@
   <SampleConfig>
     <Sample file="$INSTALL/test/samples/gcloop.wav" button="true"/>
   </SampleConfig>
+  <Buses/>
 </SystemConfig>
