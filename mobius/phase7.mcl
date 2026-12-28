@@ -1,0 +1,21 @@
+session active
+resetMode content
+loopCount 1
+
+bindings Base
+type note channel 1 value 6 scope 1 symbol Divide
+type note channel 1 value 7 scope 1 symbol InstantMultiply
+type note channel 1 value 14 scope 2 symbol Divide
+type note channel 1 value 15 scope 2 symbol InstantMultiply
+type note channel 1 value 22 scope 3 symbol Divide
+type note channel 1 value 23 scope 3 symbol InstantMultiply
+type note channel 1 value 30 scope 4 symbol Divide
+type note channel 1 value 31 scope 4 symbol InstantMultiply
+type note channel 1 value 38 scope 5 symbol Divide
+type note channel 1 value 39 scope 5 symbol InstantMultiply
+type note channel 1 value 46 scope 6 symbol Divide
+type note channel 1 value 47 scope 6 symbol InstantMultiply
+type note channel 1 value 54 scope 7 symbol Divide
+type note channel 1 value 55 scope 7 symbol InstantMultiply
+type note channel 1 value 62 scope 8 symbol Divide
+type note channel 1 value 63 scope 8 symbol InstantMultiply

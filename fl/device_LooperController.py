@@ -1,20 +1,30 @@
 # name=Looper Controller
-# Keeps FL from playing the looper notes, and drives the effects from the
-# two big sticks and big knobs. Effects = plugins in the slots of the FX inserts.
+# Keeps FL from playing the looper notes, switches each track between its dry
+# and FX route, and drives the effects from the two big sticks and big knobs.
 import general
 import midi
 import mixer
 import plugins
 import ui
 
-TRACKS = ((16, 17, 18), (11, 12, 13))  # side 0 = mic, side 1 = track
+TRACKS = ((18, 19, 20), (12, 13, 14))  # side 0 = mic, side 1 = track
 NAMES = ("Mic FX", "Track FX")
+TRACK_IN, TRACK_FX_IN = 10, 11
+UNITY = 0.8  # FL API: 0.8 is the default send level
 
 chan = [0, 0]
 config = [False, False]
 slot_of = {}    # insert -> selected slot
 param_of = {}   # (insert, slot) -> selected parameter
 last_knob = [None, None]
+
+
+def track_fx(track, on):
+    # both routes must already exist on the track
+    mixer.setRouteToLevel(track, TRACK_IN, 0.0 if on else UNITY)
+    mixer.setRouteToLevel(track, TRACK_FX_IN, UNITY if on else 0.0)
+    mixer.afterRoutingChanged()
+    ui.setHintMsg("Track %d FX %s" % (track, "on" if on else "off"))
 
 
 def used_slots(track):
@@ -111,6 +121,9 @@ def OnMidiMsg(event):
     if n in (20, 21):
         event.handled = True
         knob(n - 20, event.data2)
+    elif 50 <= n <= 57:
+        event.handled = True
+        track_fx(n - 49, event.data2 > 0)
     elif 60 <= n <= 65 or 70 <= n <= 75:
         event.handled = True
         side = 0 if n < 70 else 1

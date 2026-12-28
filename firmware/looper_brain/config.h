@@ -1,4 +1,4 @@
-// Calibration, copied from looper-config.json
+// Calibration of this box, and default settings
 #pragma once
 
 struct Axis { byte ch; int rest; int full; };
@@ -29,6 +29,8 @@ const Pot POTS[16] = {
 };
 
 const uint16_t DEFAULT_HOLD_MS = 1000;
-const byte DEFAULT_PRESS_PCT = 90;
-const byte DEFAULT_RELEASE_PCT = 10;
-#define MAX_MA 1000  // set to suit the LED supply
+const byte DEFAULT_PRESS_PCT = 75;
+const byte DEFAULT_RELEASE_PCT = 25;
+const byte UP_PCT = 50;           // track Up (record) fires here
+const uint16_t SUPER_MS = 2000;   // super hold Down: clear all
+#define MAX_MA 1800               // LEDs have their own 2 A supply
