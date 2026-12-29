@@ -6,12 +6,14 @@ var others = 0
 in all { if trackNumber != me and trackNumber < 8 and loopFrames > 0 { others = 1 } }
 
 if me == 8 {
-  Record(recordUnit=:none)
+  recordUnit = "none"
+  Record
 }
 else if others == 0 {
   // first loop: free length, sets the tempo, then restarts FL on its downbeat
   var stopping = mode == "Record"
-  Record(recordUnit=:none)
+  recordUnit = "none"
+  Record
   if stopping {
     wait last
     TransportMaster(me)
@@ -20,6 +22,7 @@ else if others == 0 {
   }
 }
 else if mode != "Record" {
+  recordUnit = "beat"
   Record
 }
 else {
