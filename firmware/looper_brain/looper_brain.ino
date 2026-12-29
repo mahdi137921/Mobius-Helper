@@ -40,19 +40,17 @@ byte flashKind[10];
 uint32_t beatAt, lastTick;
 uint16_t beatMs = 600;
 byte ticks;
-// loop lengths allowed: 1, 2, 4, 8 ... beats (1/4, 1/2, 1, 2 ... 64 bars)
-uint32_t loopBeat;      // Mobius beat in ms, learned from the first loop (0 = unknown)
-uint32_t pressedAt[8];  // when the recording was started
-uint32_t stopAt[8];     // when to send a delayed stop (0 = nothing pending)
+uint16_t midiIn, midiOut;  // counted for the health log
 
 uint16_t offAt[81];  // 64 transport stop, 65-72 first record, 73-80 make master
 byte potValue[16];
 int potLast[16];
 
 // ---------- MIDI out ----------
-void sendCC(byte n, byte v) { MidiUSB.sendMIDI({0x0B, 0xB1, n, v}); }  // channel 2
+void sendCC(byte n, byte v) { midiOut++; MidiUSB.sendMIDI({0x0B, 0xB1, n, v}); }  // channel 2
 
 void tapNote(byte n) {  // channel 1, note off 50 ms later
+  midiOut++;
   MidiUSB.sendMIDI({0x09, 0x90, n, 127});
   offAt[n] = (uint16_t)(millis() + 50) | 1;
 }
@@ -89,15 +87,15 @@ void setMode(byte i, byte v) {
     // the first loop has ended: its length becomes the tempo
     if (firstRec[i] && v != M_EMPTY) tapNote(73 + i);
     firstRec[i] = false;
-    stopAt[i] = 0;  // recording ended some other way (mute, reset)
   }
   mode[i] = v;
 }
 
 void readMidi() {
-  for (;;) {
+  for (byte k = 0; k < 64; k++) {  // a MIDI flood must not freeze the sticks
     midiEventPacket_t p = MidiUSB.read();
     if (!p.header) return;
+    midiIn++;
     uint32_t now = millis();
     if (p.byte1 == 0xFA) ticks = 0;
     else if (p.byte1 == 0xF8) {
@@ -175,52 +173,18 @@ void clearTrack(byte i) {
   tapNote(i * 8 + N_RESET);
   startMuted[i] = false;
   firstRec[i] = false;
-  stopAt[i] = 0;
   flash(i, CRGB(255, 0, 0), F_TWICE);
 }
 
-// Mobius ends a recording on the first whole beat (counted from its start)
-// after the stop note, so a late enough stop note picks the length.
-void stopPending() {
-  for (byte i = 0; i < 8; i++) {
-    if (stopAt[i] && (int32_t)(millis() - stopAt[i]) >= 0) {
-      stopAt[i] = 0;
-      tapNote(i * 8 + N_REC);
-    }
-  }
-}
-
+// Loop lengths are Mobius's job; the board only says which button was used.
 void trackUp(byte i) {
-  bool record = mode[i] == M_EMPTY || mode[i] == M_REC || mode[i] == M_WAIT;
-  if (!record) {
-    tapNote(i * 8 + N_DUB);
-    return;
-  }
-  uint32_t now = millis();
-  if (mode[i] == M_EMPTY) {  // start; first loop = tracks 1-7 hold nothing else
+  if (mode[i] == M_EMPTY) {  // first loop = tracks 1-7 hold nothing else
     firstRec[i] = i < 7;
     for (byte t = 0; t < 7; t++)
       if (t != i && mode[t] != M_EMPTY) firstRec[i] = false;
-    pressedAt[i] = now;
-    stopAt[i] = 0;
-    tapNote(firstRec[i] ? 65 + i : i * 8 + N_REC);
-    return;
   }
-  if (stopAt[i]) return;  // already waiting for the right length
-  uint32_t elapsed = now - pressedAt[i];
-  if (firstRec[i]) {  // learn the beat, same 80-160 BPM range as Mobius
-    uint32_t beat = elapsed;
-    while (beat > 750) beat /= 2;
-    while (beat && beat < 375) beat *= 2;
-    loopBeat = beat;
-    tapNote(65 + i);
-  } else if (i < 7 && loopBeat && pressedAt[i]) {
-    uint32_t n = 1;
-    while (n * loopBeat < elapsed) n *= 2;  // round up: 3 -> 4, 7 -> 8
-    stopAt[i] = pressedAt[i] + n * loopBeat - loopBeat / 2;
-  } else {
-    tapNote(i * 8 + N_REC);  // track 8 is free length
-  }
+  bool record = mode[i] == M_EMPTY || mode[i] == M_REC || mode[i] == M_WAIT;
+  tapNote(!record ? i * 8 + N_DUB : firstRec[i] ? 65 + i : i * 8 + N_REC);
 }
 
 void trackAction(byte i, byte d, bool hold) {
@@ -442,7 +406,21 @@ void loop() {
       idleAnim();
     }
   }
-  stopPending();
   releaseNotes();
   MidiUSB.flush();
+
+  // health line for the bridge log, once a second
+  static uint32_t prev, statAt;
+  static uint16_t worst;
+  uint32_t now = millis();
+  if (now - prev > worst) worst = now - prev;
+  prev = now;
+  if (now - statAt >= 1000) {
+    statAt = now;
+    Serial.print(F("# up=")); Serial.print(now / 1000);
+    Serial.print(F(" midiIn=")); Serial.print(midiIn);
+    Serial.print(F(" midiOut=")); Serial.print(midiOut);
+    Serial.print(F(" worstLoopMs=")); Serial.println(worst);
+    worst = midiIn = midiOut = 0;
+  }
 }

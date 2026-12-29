@@ -85,19 +85,26 @@ while ($true) {
     if ($Test) { Write-Host "r = raw values, Ctrl+C = stop" }
     $in.DiscardInBuffer()
     $last = [DateTime]::Now
-    $checked = $last
+    $checked = $last; $rx = 0; $slow = 0
     while ($true) {
       $now = [DateTime]::Now
       $b = Read-Bytes $in
-      if ($b.Length) { $out.Write($b, 0, $b.Length); $last = $now }
+      if ($b.Length) {
+        $sw = [Diagnostics.Stopwatch]::StartNew()
+        $out.Write($b, 0, $b.Length); $last = $now
+        $rx += $b.Length; $slow = [Math]::Max($slow, $sw.ElapsedMilliseconds)
+      }
       elseif (($now - $last).TotalSeconds -gt 2) { throw "no data from the input board" }
       if ($out.BytesToRead) {
         $text = $out.ReadExisting()
         if ($Test) { Write-Host -NoNewline $text }
+        else { Add-Content $log $text.TrimEnd() }
       }
       if ($Test -and [Console]::KeyAvailable -and [Console]::ReadKey($true).KeyChar -eq 'r') { $out.Write("r") }
       if (($now - $checked).TotalSeconds -gt 1) {
         $checked = $now
+        if (-not $Test) { Add-Content $log "$(Get-Date -Format T) inputBytes=$rx slowestWrite=$slow ms" }
+        $rx = 0; $slow = 0
         if (-not (Test-Wanted)) { break }
       }
       Start-Sleep -Milliseconds 2
