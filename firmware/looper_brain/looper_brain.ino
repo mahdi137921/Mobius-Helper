@@ -41,7 +41,7 @@ uint32_t beatAt, lastTick;
 uint16_t beatMs = 600;
 byte ticks;
 
-uint16_t offAt[64];
+uint16_t offAt[65];  // 64 = transport stop
 byte potValue[16];
 int potLast[16];
 
@@ -54,7 +54,7 @@ void tapNote(byte n) {  // channel 1, note off 50 ms later
 }
 
 void releaseNotes() {
-  for (byte n = 0; n < 64; n++) {
+  for (byte n = 0; n < 65; n++) {
     if (offAt[n] && (int16_t)((uint16_t)millis() - offAt[n]) >= 0) {
       MidiUSB.sendMIDI({0x08, 0x80, n, 0});
       offAt[n] = 0;
@@ -79,12 +79,8 @@ void loadSettings() {
 
 void setMode(byte i, byte v) {
   if (v == M_REC && mode[i] != M_REC) recStart[i] = millis();
-  // muted record: mute as soon as the recording has ended
-  if (mode[i] == M_REC && (v == M_PLAY || v == M_DUB) && startMuted[i]) {
-    if (v == M_DUB) tapNote(i * 8 + N_DUB);
-    tapNote(i * 8 + N_MUTE);
-    startMuted[i] = false;
-  }
+  // Mobius keeps the mute itself; the flag only drives the dim blue ring
+  if (mode[i] == M_REC && v != M_REC) startMuted[i] = false;
   mode[i] = v;
 }
 
@@ -184,8 +180,8 @@ void trackAction(byte i, byte d, bool hold) {
     flash(i, fxSend[i] ? CRGB(255, 80, 0) : CRGB(255, 255, 255));
   } else if (d == D_DOWN) {
     if (hold) clearTrack(i);
-    else if (empty) startMuted[i] = !startMuted[i];
     else {
+      if (empty) startMuted[i] = !startMuted[i];
       if (mode[i] == M_DUB) tapNote(i * 8 + N_DUB);  // stop overdub before muting
       tapNote(i * 8 + N_MUTE);
     }
@@ -256,6 +252,7 @@ void gesture(byte s) {
   } else if (stage[s] == 1 && s < 8 && d == D_DOWN && now - since[s] >= SUPER_MS) {
     stage[s] = 2;
     for (byte i = 0; i < 8; i++) clearTrack(i);  // super hold: clear all
+    tapNote(64);  // stop the transport, so the next first loop is free again
   }
 }
 

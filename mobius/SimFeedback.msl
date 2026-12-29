@@ -12,6 +12,9 @@ in all {
   else if mode == "Mute" { code = 3 }
   else if mode == "Synchronize" or mode == "Threshold" { code = 5 }
 
+  // an empty track that was muted in advance is still empty
+  if loopFrames == 0 and mode == "Mute" { code = 0 }
+
   var pos = 0
   if loopFrames > 0 { pos = ScaleRange(loopFrame loopFrames 127) }
 
