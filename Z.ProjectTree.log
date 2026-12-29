@@ -8,36 +8,80 @@ Mobius-Helper/
 ├── bootloader/
 │   ├── bootloader.c
 │   └── bootloader.hex
-├── controller_probe/
-│   ├── build/
-│   │   └── arduino.avr.leonardo/
-│   │       ├── controller_probe.ino.eep
-│   │       ├── controller_probe.ino.elf
-│   │       ├── controller_probe.ino.hex
-│   │       ├── controller_probe.ino.with_bootloader.bin
-│   │       └── controller_probe.ino.with_bootloader.hex
-│   └── controller_probe.ino
+├── bridge/
+│   ├── install_bridge.ps1
+│   └── looper_bridge.ps1
+├── docs/
+│   ├── phase7.md
+│   └── phase7_summary_v2.md
+├── dump/
+│   ├── eeprom.hex
+│   └── flash.hex
+├── firmware/
+│   ├── input_board/
+│   │   └── input_board.ino
+│   └── looper_brain/
+│       ├── config.h
+│       └── looper_brain.ino
+├── fl/
+│   └── device_LooperController.py
 ├── led_receiver/
-│   └── led_receiver.ino
+├── mobius/
+│   ├── tests/
+│   │   ├── P7Double.msl
+│   │   ├── P7Halve.msl
+│   │   ├── P7Redo.msl
+│   │   ├── P7Reverse.msl
+│   │   └── P7Undo.msl
+│   ├── apply_settings.ps1
+│   ├── phase7.mcl
+│   └── SimFeedback.msl
+├── MobiusAppDataFolder/
+│   ├── scripts/
+│   │   ├── P7Double.msl
+│   │   ├── P7Halve.msl
+│   │   ├── P7Redo.msl
+│   │   ├── P7Reverse.msl
+│   │   ├── P7Undo.msl
+│   │   └── SimFeedback.msl
+│   ├── sessions/
+│   │   └── Default/
+│   │       └── session.xml
+│   ├── snapshots/
+│   ├── test/
+│   │   └── samples/
+│   ├── devices.xml
+│   ├── help.xml
+│   ├── mobius.xml
+│   ├── parameters.xml
+│   ├── scripts.xml
+│   ├── session.xml
+│   ├── static.xml
+│   ├── symbols.xml
+│   ├── system.xml
+│   ├── tracelog.txt
+│   └── uiconfig.xml
 ├── patches/
-│   ├── phase1.md
-│   ├── phase2.md
-│   ├── phase3.md
-│   └── phase3_fix.md
+│   ├── phase7.md
+│   ├── phase7b.md
+│   ├── phase7c.md
+│   ├── phase7d.md
+│   ├── phase7e.md
+│   ├── phase7f.md
+│   ├── phase7g.md
+│   ├── phase7h.md
+│   ├── phase7i.md
+│   └── phase7j.md
 ├── programmer/
 │   └── programmer.ino
 ├── .apply.py
 ├── .apply.py.ReadMe.md
 ├── .gitignore
-├── controller_probe.md
-├── eeprom.hex
-├── flash.hex
+├── FL-Log.log
 ├── flash_isp.ps1
 ├── flash_serial.ps1
 ├── install_board.ps1
-├── looper-config.json
-├── looper-controller-midi.html
+├── Mobius Saved Preset.vstpreset
 ├── PROJECT.md
-├── SimFeedback.msl
 ├── Z.ProjectTree.log
 └── Z.ProjectTree.py

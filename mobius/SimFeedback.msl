@@ -22,8 +22,8 @@ in all {
   MidiOut("control" 15 (trackNumber + 10) pos)
 
   // tempo for FL, offset by 60 to fit in 0-127
-  if trackNumber == 1 and syncTempo >= 60 and syncTempo <= 187 {
-    MidiOut("control" 15 19 (syncTempo - 60))
+  if trackNumber == 1 and transportTempo >= 60 and transportTempo <= 187 {
+    MidiOut("control" 15 19 (transportTempo - 60))
   }
 
 }
