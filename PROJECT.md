@@ -32,7 +32,7 @@ One MIDI device shared by two apps (Windows MIDI Services, Windows 11 24H2 or la
 | `firmware/input_board/` | Pro Micro #1: scans controls |
 | `bridge/` | Temporary: passes #1 data to #2 while FL runs; installer |
 | `fl/device_LooperController.py` | Notes filter, tempo, FL restart, track FX, big sticks and knobs |
-| `mobius/SimFeedback.msl` | Reports track state and tempo every 0.1 s |
+| `mobius/SimFeedback.msl` | Reports state, position, cycle count every 0.1 s. Keep it tiny |
 | `mobius/scripts/` | Record (lengths, tempo), halve, double, undo, redo, reverse |
 | `patches/` | Latest patch for `.apply.py`; older ones are in git history |
 | `crash_tracelog.txt` | Mobius log from a crash, kept until the crash is fixed |
@@ -52,28 +52,23 @@ Live Mobius folder: `%LOCALAPPDATA%\Circular Labs\Mobius`.
 - FL follows the Mobius transport tempo (whole BPM).
 - The lag after recording is gone. Recording with `P7Record` works.
 
-### Added, not tested
-- Tempo with decimals (7k, 7r).
-- FL restarts on the first loop's downbeat (7k).
-- Allowed lengths and first-loop tempo in `P7Record` (7k).
-- Halve, undo and redo that keep time (7s).
-- LEDs show how far a loop is halved; redo is cleared by a new action (7t).
-- Track 7 one-shot; track 8 overdub waits for its own loop start (7t).
+
+### Confirmed in 7t
+- Halved LEDs, redo after undo, one-shot on track 7, overdub quantize on track 8.
+- With `SimFeedback` off there were no crashes.
+
+### Added in 7u, not tested
+- `SimFeedback` back to its small form at full speed; tempo maths moved to `P7Record`.
+- Preset length per track, Free Start, config mode with those two parameters.
 
 ### Known problems
-- Crash (FL error in `ilbridge.exe`, read of 0x88). Both saved logs show Mobius's
-  script engine breaking first: `Lingering child result in pooled stack`, then
-  `unresolved symbol` for a variable that exists (`me`, then `tenths` in
-  `SimFeedback`). Likely a Mobius bug; not proven. 7t lightens the load; test with
-  `apply_settings.ps1 -NoFeedback`.
-- Halving the tempo master makes Mobius recalculate the tempo from the shorter
-  cycle (`Refreshing tempo due to cycle length change`). Check after 7s.
+- Crash (`ilbridge.exe`, read of 0x88), tied to the large `SimFeedback` of 7s/7t.
+  7u should fix it; not proven yet. Keep `crash_tracelog.txt` until it is.
+- FL gets its tempo from the first loop only.
 
 ### Next
-1. Test 7t.
-2. The crash: `-NoFeedback` test, then Mobius build 47 or later.
-3. SuperConfig and Patcher.
-4. The rest of phase 7 (`docs/phase7.md`).
+1. Test 7u, the crash first.
+2. Second half of phase 7: full config mode, then SuperConfig and track bus.
 
 ### Not confirmed
 - Big sticks/knobs driving FL effects, muted record, double timing.
@@ -106,7 +101,8 @@ Ring order: lower left, top left, top right, lower right.
 | To FL | 2 | CC 50-57 track FX on/off; 60-65 mic stick; 70-75 track stick (value = 8 + config*4 + bank) |
 | To FL | 2 | CC 80/81 tempo (high/low), 82 restart on downbeat |
 | From Mobius | 16 | CC 1-8 state (0 empty, 1 rec, 2 dub, 3 mute, 4 play, 5 waiting), 11-18 position |
-| From Mobius | 16 | CC 19/20 (bpm-60)*100 high/low, 21 first loop downbeat, 31-38 halved (0-3) |
+| From Mobius | 16 | CC 19/20 (bpm-60)*100 high/low, 21 first loop downbeat, 31-38 cycle count, 41-48 doubled (1) / double undone (0) |
+| To Mobius | 3 | Note (track-1)*16 + setting: 0-10 preset length, 11/12 Free Start off/on |
 | To device | 16 | CC 102 hold (x20 ms), 103 press %, 104 release % |
 | From FL | - | MIDI clock |
 
@@ -152,6 +148,8 @@ Send master sync on, External clock sync = none.
   MIDI clock from the board back to FL.
 - MSL: don't start a calculation with a number or a bracket (the script fails to load).
 - MSL: after `wait cycle`, `loopFrame` can read as the loop's end, not 0.
+- A large periodic script crashed Mobius. Keep `SimFeedback` free of static
+  variables and maths; do one-off work in the scripts run by a press.
 - `Divide` keeps the piece under the playhead. It and `InstantMultiply` take a
   number, and each makes its own undo layer.
 

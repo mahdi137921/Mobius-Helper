@@ -40,6 +40,8 @@ foreach ($set in $sets) {
   Set-Value $set "externalSyncSource" "internal" "enum" 0   # Mobius transport, not FL
   Set-Value $set "recordUnit" "beat" "enum" 1              # 1 beat = 1/4 bar
   Set-Value $set "masterRequest" "false" "bool"            # the board picks the master
+  Set-Value $set "recordStart" "recordUnit" "enum" 0       # Free Start off
+  Set-Value $set "recordAlign" "pad" "enum" 0
 }
 $free = $session.SelectSingleNode("/Session/Track[@id='8']/ValueSet")
 Set-Value $free "recordUnit" "none" "enum" 0
@@ -80,13 +82,13 @@ Set-Value $options "Overdub.quantize" "session"          # use the track's Quant
 $base = $system.SelectSingleNode("/SystemConfig/BindingSets/BindingSet[@name='Base']")
 # Mobius omits value="0"; add it so note 0 is replaced, not duplicated
 $base.SelectNodes("Binding[@trigger='note'][not(@value)]") | ForEach-Object { $_.SetAttribute("value", "0") }
-function Set-Binding($note, $symbol, $scope) {
-  $b = $base.SelectSingleNode("Binding[@trigger='note'][@value='$note'][@channel='1']")
+function Set-Binding($note, $symbol, $scope, $channel = 1) {
+  $b = $base.SelectSingleNode("Binding[@trigger='note'][@value='$note'][@channel='$channel']")
   if (-not $b) {
     $b = $system.CreateElement("Binding")
     $b.SetAttribute("trigger", "note")
     $b.SetAttribute("value", "$note")
-    $b.SetAttribute("channel", "1")
+    $b.SetAttribute("channel", "$channel")
     [void]$base.AppendChild($b)
   }
   $b.SetAttribute("symbol", $symbol)
@@ -101,6 +103,16 @@ for ($t = 0; $t -lt 8; $t++) {
 }
 Set-Binding 49 "RestartOnce" 7    # one-shot: Up on a recorded loop plays it once
 Set-Binding 58 "P7Mute" 8
+# one-line setting scripts, sent by the board on MIDI channel 3
+$settings = @{}
+for ($n = 0; $n -le 10; $n++) { $settings["P7Len$n"] = "slipTime = $n" }
+$settings["P7Slip0"] = 'recordStart = "recordUnit"'
+$settings["P7Slip1"] = 'recordStart = "immediate"'
+for ($t = 0; $t -lt 8; $t++) {
+  for ($n = 0; $n -le 10; $n++) { Set-Binding ($t * 16 + $n) "P7Len$n" ($t + 1) 3 }
+  Set-Binding ($t * 16 + 11) "P7Slip0" ($t + 1) 3
+  Set-Binding ($t * 16 + 12) "P7Slip1" ($t + 1) 3
+}
 Set-Binding 64 "TransportStop"
 for ($n = 65; $n -le 80; $n++) {   # bindings the board no longer uses
   $old = $base.SelectSingleNode("Binding[@trigger='note'][@value='$n'][@channel='1']")
@@ -139,6 +151,17 @@ foreach ($rel in $sources) {
   }
   if ([IO.Path]::GetFullPath($src) -ne [IO.Path]::GetFullPath($dst)) {
     Copy-Item $src $dst -Force
+  }
+}
+foreach ($name in $settings.Keys) {
+  $dst = Join-Path $Mobius "scripts\$name.msl"
+  [IO.File]::WriteAllText($dst, "#name $name`n$($settings[$name])`n")
+  if (-not $files.SelectSingleNode("File[@name='$name']")) {
+    $entry = $registry.CreateElement("File")
+    $entry.SetAttribute("path", $dst)
+    $entry.SetAttribute("name", $name)
+    $entry.SetAttribute("added", "$([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())")
+    [void]$files.AppendChild($entry)
   }
 }
 $registry.Save($registryPath)

@@ -7,4 +7,5 @@ if mode != "Record" {
   wait last
   // the loop got shorter: first layer of a halve, so redo the second too
   if loopFrames < before { Redo }
+  else if loopFrames > before { MidiOut("control" 15 (trackNumber + 40) 1) }
 }

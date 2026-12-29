@@ -18,7 +18,7 @@ byte pressPct = DEFAULT_PRESS_PCT, releasePct = DEFAULT_RELEASE_PCT;
 // Track states, as sent by mobius/SimFeedback.msl
 const byte M_EMPTY = 0, M_REC = 1, M_DUB = 2, M_MUTE = 3, M_PLAY = 4, M_WAIT = 5;
 byte mode[8], pos[8];
-byte halved[8];    // 0 full, 1 half, 2 quarter, 3 smaller
+byte cycles[8];    // Mobius cycleCount: equal pieces in the loop
 byte redoLeft[8];  // undos that can still be redone; a new action clears it
 const byte ONE_SHOT = 6, HUM = 7;  // tracks 7 and 8, counted from 0
 uint32_t recStart[8];
@@ -48,6 +48,14 @@ byte tempoHi;
 uint16_t sentTempo;        // last tempo passed to FL, and when
 uint32_t tempoAt;
 
+// track config mode and what it sets (saved in EEPROM 4-12)
+const byte LEN_MAX = 10;  // 0 Auto, 1 = 1/8 bar ... 10 = 64 bars
+byte lenSel[8], lenBefore[8];
+bool freeStart, freeBefore, cfgOn;
+byte cfgParam;            // 0 Length, 1 Free Start
+uint32_t recDue[8];       // Record note waiting to be sent
+byte doubled[8];          // how many times each loop was doubled
+
 uint16_t offAt[65];  // 64 = transport stop
 byte potValue[16];
 int potLast[16];
@@ -70,6 +78,18 @@ void releaseNotes() {
   }
 }
 
+void sendTempo() {
+  tempoAt = millis();
+  sendCC(80, sentTempo >> 7);
+  sendCC(81, sentTempo & 127);
+}
+
+void sendSetting(byte n) {  // channel 3: preset length and free start
+  midiOut++;
+  MidiUSB.sendMIDI({0x09, 0x92, n, 127});
+  MidiUSB.sendMIDI({0x08, 0x82, n, 0});
+}
+
 // ---------- MIDI in ----------
 void saveSettings() {
   EEPROM.update(0, 0x4D);
@@ -79,6 +99,8 @@ void saveSettings() {
 }
 
 void loadSettings() {
+  for (byte i = 0; i < 8; i++) if (EEPROM.read(4 + i) <= LEN_MAX) lenSel[i] = EEPROM.read(4 + i);
+  freeStart = EEPROM.read(12) == 1;
   if (EEPROM.read(0) != 0x4D) return;  // 0x4D: ignores the old 90/10 values
   holdMs = EEPROM.read(1) * 20;
   pressPct = EEPROM.read(2);
@@ -90,6 +112,7 @@ void setMode(byte i, byte v) {
   // Mobius keeps the mute itself; the flag only drives the dim blue ring
   if (mode[i] == M_REC && v != M_REC) startMuted[i] = false;
   mode[i] = v;
+  if (v == M_EMPTY) doubled[i] = 0;
 }
 
 void readMidi() {
@@ -113,14 +136,13 @@ void readMidi() {
       byte n = p.byte2, v = p.byte3;
       if (n >= 1 && n <= 8 && v <= M_WAIT) setMode(n - 1, v);
       else if (n >= 11 && n <= 18) pos[n - 11] = v;
-      else if (n >= 31 && n <= 38) halved[n - 31] = v;
-      else if (n == 19) tempoHi = v;
-      else if (n == 20) {  // low half; repeated every 2 s for a restarted FL
-        uint16_t t = tempoHi * 128 + v;
-        if (t != sentTempo || now - tempoAt > 2000) {
-          sentTempo = t; tempoAt = now; sendCC(80, tempoHi); sendCC(81, v);
-        }
+      else if (n >= 31 && n <= 38) cycles[n - 31] = v;
+      else if (n >= 41 && n <= 48) {
+        if (v) doubled[n - 41]++;
+        else if (doubled[n - 41]) doubled[n - 41]--;
       }
+      else if (n == 19) tempoHi = v;
+      else if (n == 20) { sentTempo = tempoHi * 128 + v; sendTempo(); }
       else if (n == 21) sendCC(82, 127);  // loop downbeat: restart FL
       // settings: 102 hold (x20 ms), 103 press %, 104 release %
       else if (n == 102 && v >= 5) { holdMs = v * 20; saveSettings(); }
@@ -186,15 +208,58 @@ void clearTrack(byte i) {
   flash(i, CRGB(255, 0, 0), F_TWICE);
 }
 
+void saveConfig() {
+  for (byte i = 0; i < 8; i++) EEPROM.update(4 + i, lenSel[i]);
+  EEPROM.update(12, freeStart);
+}
+
+void toggleConfig() {
+  cfgOn = !cfgOn;
+  if (cfgOn) {
+    memcpy(lenBefore, lenSel, 8);
+    freeBefore = freeStart;
+    cfgParam = 0;
+  }
+}
+
+// Up/Down: parameter (all tracks). Left/Right: value. Hold Left: default,
+// hold Right: value from before config.
+void configAction(byte i, byte d, bool hold) {
+  if (d == D_UP || d == D_DOWN) {
+    if (hold) return;
+    cfgParam ^= 1;
+    for (byte g = 0; g < 8; g++) flash(g, cfgParam ? CRGB(255, 80, 0) : CRGB(255, 255, 255));
+    return;
+  }
+  bool right = d == D_RIGHT;
+  if (cfgParam == 0) {
+    if (hold) lenSel[i] = right ? lenBefore[i] : 0;
+    else lenSel[i] = (lenSel[i] + (right ? 1 : LEN_MAX)) % (LEN_MAX + 1);
+    sendSetting(i * 16 + lenSel[i]);
+  } else {  // Free Start is one setting for all tracks
+    freeStart = hold ? (right && freeBefore) : right;
+  }
+  saveConfig();
+}
+
 // Lengths and tempo are handled by mobius/scripts/P7Record.msl.
 void trackUp(byte i) {
   bool record = mode[i] == M_EMPTY || mode[i] == M_REC || mode[i] == M_WAIT;
   // on the one-shot track, N_DUB plays the loop once and changes nothing
   if (record || i != ONE_SHOT) redoLeft[i] = 0;
-  tapNote(i * 8 + (record ? N_REC : N_DUB));
+  if (mode[i] == M_EMPTY) {  // settings first, Record 10 ms later
+    sendSetting(i * 16 + lenSel[i]);
+    sendSetting(i * 16 + 11 + freeStart);
+    recDue[i] = millis() + 10;
+  } else tapNote(i * 8 + (record ? N_REC : N_DUB));
 }
 
 void trackAction(byte i, byte d, bool hold) {
+  if (d == D_PUSH && hold) { toggleConfig(); return; }
+  if (cfgOn) {
+    if (d != D_PUSH) configAction(i, d, hold);
+    return;
+  }
   bool empty = mode[i] == M_EMPTY;
   if (d == D_PUSH && !hold) {
     fxSend[i] = !fxSend[i];
@@ -264,7 +329,8 @@ void gesture(byte s) {
     stage[s] = 0;
     if (s < 8 && d == D_UP) {  // track Up fires at once
       stage[s] = 2;
-      trackUp(s);
+      if (cfgOn) configAction(s, D_UP, false);
+      else trackUp(s);
     }
     return;
   }
@@ -276,7 +342,7 @@ void gesture(byte s) {
   } else if (!stage[s] && now - since[s] >= holdMs) {
     stage[s] = 1;
     act(s, d, true);
-  } else if (stage[s] == 1 && s < 8 && d == D_DOWN && now - since[s] >= SUPER_MS) {
+  } else if (stage[s] == 1 && !cfgOn && s < 8 && d == D_DOWN && now - since[s] >= SUPER_MS) {
     stage[s] = 2;
     for (byte i = 0; i < 8; i++) clearTrack(i);  // super hold: clear all
     tapNote(64);  // stop the transport, so the next first loop is free again
@@ -315,16 +381,34 @@ void render() {
     }
     uint32_t len = 4UL * beatMs;
     // halved loops use fewer LEDs: 2 = half, 1 = quarter, 1 blinking = smaller
-    byte h = m == M_REC ? 0 : halved[i];
+    byte pieces = 0;
+    for (byte c = cycles[i]; c > 1; c >>= 1) pieces++;
+    byte h = (m == M_REC || pieces <= doubled[i]) ? 0 : pieces - doubled[i];
     byte used = h == 0 ? 4 : h == 1 ? 2 : 1;
     if (h > 2 && now % 300 < 150) continue;
-    byte step = (m == M_REC ? (now - recStart[i]) % len * 8 / len : pos[i] * 2 * used / 128) + 1;
+    byte at = h ? (uint16_t)pos[i] * cycles[i] % 128 : pos[i];  // place in one piece
+    byte step = (m == M_REC ? (now - recStart[i]) % len * 8 / len : at * 2 * used / 128) + 1;
     CRGB base = m == M_REC ? CRGB(255, 0, 0) : m == M_DUB ? CRGB(255, 190, 0)
               : m == M_MUTE ? CRGB(0, 40, 255) : CRGB(0, 255, 70);
     for (byte j = 0; j < used; j++) {
       byte level = step >= 2 * j + 2 ? 255 : step == 2 * j + 1 ? 100 : 0;
       ring[j] = base;
       ring[j].nscale8(level).nscale8(m == M_MUTE ? 255 : pulse);
+    }
+  }
+
+  if (cfgOn) {  // rings show the value. Length: colour = value, 64 bars blinks white
+    const CRGB COL[LEN_MAX + 1] = {
+      CRGB(255, 255, 255), CRGB(130, 0, 255), CRGB(0, 40, 255), CRGB(0, 200, 255),
+      CRGB(0, 255, 70), CRGB(130, 255, 0), CRGB(255, 190, 0), CRGB(255, 80, 0),
+      CRGB(255, 0, 0), CRGB(255, 0, 110), CRGB(255, 255, 255)};
+    for (byte i = 0; i < 8; i++) {
+      CRGB *ring = leds + i * 4;
+      fill_solid(ring, 4, CRGB::Black);
+      if (cfgParam) {
+        if (freeStart) fill_solid(ring, 4, CRGB(255, 80, 0));
+        else ring[0] = CRGB(255, 80, 0);
+      } else if (lenSel[i] < LEN_MAX || now % 400 < 200) fill_solid(ring, 4, COL[lenSel[i]]);
     }
   }
 
@@ -422,6 +506,16 @@ void loop() {
       idleAnim();
     }
   }
+  bool loops = false;
+  for (byte i = 0; i < 6; i++) loops |= mode[i] != M_EMPTY;
+  if (!loops) sentTempo = 0;
+  else if (sentTempo && millis() - tempoAt > 2000) sendTempo();  // for a restarted FL
+  for (byte i = 0; i < 8; i++) {
+    if (recDue[i] && (int32_t)(millis() - recDue[i]) >= 0) {
+      recDue[i] = 0;
+      tapNote(i * 8 + N_REC);
+    }
+  }
   releaseNotes();
   MidiUSB.flush();
 
@@ -437,7 +531,7 @@ void loop() {
     Serial.print(F(" midiIn=")); Serial.print(midiIn);
     Serial.print(F(" midiOut=")); Serial.print(midiOut);
     Serial.print(F(" worstLoopMs=")); Serial.print(worst);
-    Serial.print(F(" tempoFromMobius=")); Serial.println(tempoAt ? sentTempo / 100 + 60 : 0);
+    Serial.print(F(" tempoFromMobius=")); Serial.println(sentTempo ? sentTempo / 100 + 60 : 0);
     worst = midiIn = midiOut = 0;
   }
 }

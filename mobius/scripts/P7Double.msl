@@ -1,3 +1,7 @@
 #name P7Double
+// tells the board when a loop really doubled, so the halved LEDs stay right
 wait cycle
+var before = loopFrames
 InstantMultiply
+wait last
+if loopFrames > before { MidiOut("control" 15 (trackNumber + 40) 1) }

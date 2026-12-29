@@ -1,5 +1,0 @@
-#name P7Reverse
-// after flipping direction, jump to the mirrored position
-Reverse
-wait last
-Move(loopFrames - loopFrame)

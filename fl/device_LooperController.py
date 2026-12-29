@@ -133,7 +133,7 @@ def restart():
 
 
 def OnMidiMsg(event):
-    if event.midiId in (0x80, 0x90) and event.midiChan == 0:
+    if event.midiId in (0x80, 0x90) and event.midiChan in (0, 2):
         event.handled = True
         return
     if event.midiId != 0xB0 or event.midiChan != 1:

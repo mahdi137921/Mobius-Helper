@@ -42,6 +42,18 @@ Status and open work: `PROJECT.md`.
 - Redo works only straight after undo. Overdub, record, halve, double and clear
   end it. The board tracks this, so actions from the Mobius window are not seen.
 
+## Preset length, Free Start, config mode (7u)
+
+- **Length** (per track): Auto, 1/8, 1/4, 1/2, 1, 2, 4, 8, 16, 32, 64 bars.
+  Auto works as before. Otherwise recording stops by itself. Stored in the
+  track's unused `slipTime` parameter.
+- **Free Start** (all tracks): a follower starts recording at once and is padded
+  back to the beat (`recordStart = immediate`, `recordAlign = pad`). It moves to
+  the track bus later.
+- Config mode is for **all 8 tracks at once**. Choosing a parameter chooses it
+  for every track; changing a value changes only the touched track.
+- Second half of phase 7: the other config parameters from the summary.
+
 ## Effect colours (Q10)
 
 | Item | Delay (effect: purple) | Reverb (effect: blue) |
@@ -65,8 +77,9 @@ Status and open work: `PROJECT.md`.
 | Left / Right | Undo / redo |
 | Hold Left / Right | Halve / double |
 | Push | FX on/off |
+| Hold Push | Config mode on/off (all tracks) |
 
 ## Not built yet
-Track config mode, SuperConfig, move mode, effect presets and parameter colours,
-track bus, Ghost record, one-shot, reverse on a stick, choosing a length before
-recording, per-track auto record, big stick hold actions, visualizer (phase 8).
+The rest of track config mode, SuperConfig, move mode, effect presets and
+parameter colours, track bus, Ghost record, reverse on a stick, per-track auto
+record, big stick hold actions, visualizer (phase 8).

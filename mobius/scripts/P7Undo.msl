@@ -24,5 +24,9 @@ else if waiting != loopFrames {
       if loopFrames == before { Undo }
     }
   }
+  // shorter than before: a double was undone
+  if copies > 1 and loopFrames > 0 and loopFrames < before {
+    MidiOut("control" 15 (trackNumber + 40) 0)
+  }
   waiting = 0
 }
