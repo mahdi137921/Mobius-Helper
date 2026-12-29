@@ -36,7 +36,7 @@ $sets = @($default) + @($session.SelectNodes("/Session/Track/ValueSet"))
 foreach ($set in $sets) {
   Set-Value $set "externalSyncSource" "internal" "enum" 0   # Mobius transport, not FL
   Set-Value $set "recordUnit" "bar" "enum" 2
-  Set-Value $set "masterRequest" "true" "bool"             # first loop sets the tempo
+  Set-Value $set "masterRequest" "false" "bool"            # the board picks the master
 }
 $free = $session.SelectSingleNode("/Session/Track[@id='8']/ValueSet")
 Set-Value $free "recordUnit" "none" "enum" 0
@@ -79,6 +79,15 @@ for ($t = 0; $t -lt 8; $t++) {
   Set-Binding ($t * 8 + 7) "P7Double" ($t + 1)
 }
 Set-Binding 64 "TransportStop"
+function Set-Arguments($note, $text) {
+  $base.SelectSingleNode("Binding[@trigger='note'][@value='$note'][@channel='1']").SetAttribute("arguments", $text)
+}
+for ($t = 0; $t -lt 8; $t++) {
+  Set-Binding (65 + $t) "Record" ($t + 1)            # free length record
+  Set-Arguments (65 + $t) "recordUnit none"
+  Set-Binding (73 + $t) "TransportMaster" ($t + 1)   # this loop sets the tempo
+  Set-Arguments (73 + $t) "$($t + 1)"
+}
 $system.Save($systemPath)
 
 # ---------- scripts ----------

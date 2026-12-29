@@ -19,7 +19,7 @@ byte pressPct = DEFAULT_PRESS_PCT, releasePct = DEFAULT_RELEASE_PCT;
 const byte M_EMPTY = 0, M_REC = 1, M_DUB = 2, M_MUTE = 3, M_PLAY = 4, M_WAIT = 5;
 byte mode[8], pos[8];
 uint32_t recStart[8];
-bool fxSend[8], startMuted[8];
+bool fxSend[8], startMuted[8], firstRec[8];
 byte fxChan[2];
 bool fxConfig[2];
 
@@ -41,7 +41,7 @@ uint32_t beatAt, lastTick;
 uint16_t beatMs = 600;
 byte ticks;
 
-uint16_t offAt[65];  // 64 = transport stop
+uint16_t offAt[81];  // 64 transport stop, 65-72 first record, 73-80 make master
 byte potValue[16];
 int potLast[16];
 
@@ -54,7 +54,7 @@ void tapNote(byte n) {  // channel 1, note off 50 ms later
 }
 
 void releaseNotes() {
-  for (byte n = 0; n < 65; n++) {
+  for (byte n = 0; n < 81; n++) {
     if (offAt[n] && (int16_t)((uint16_t)millis() - offAt[n]) >= 0) {
       MidiUSB.sendMIDI({0x08, 0x80, n, 0});
       offAt[n] = 0;
@@ -80,7 +80,12 @@ void loadSettings() {
 void setMode(byte i, byte v) {
   if (v == M_REC && mode[i] != M_REC) recStart[i] = millis();
   // Mobius keeps the mute itself; the flag only drives the dim blue ring
-  if (mode[i] == M_REC && v != M_REC) startMuted[i] = false;
+  if (mode[i] == M_REC && v != M_REC) {
+    startMuted[i] = false;
+    // the first loop has ended: its length becomes the tempo
+    if (firstRec[i] && v != M_EMPTY) tapNote(73 + i);
+    firstRec[i] = false;
+  }
   mode[i] = v;
 }
 
@@ -89,6 +94,12 @@ void readMidi() {
     midiEventPacket_t p = MidiUSB.read();
     if (!p.header) return;
     uint32_t now = millis();
+    // pass Mobius clock, start, continue and stop on to FL
+    // (FL must NOT send master sync to this board, or the clock loops)
+    if (p.byte1 == 0xF8 || (p.byte1 >= 0xFA && p.byte1 <= 0xFC)) {
+      MidiUSB.sendMIDI({0x0F, p.byte1, 0, 0});
+      MidiUSB.flush();
+    }
     if (p.byte1 == 0xFA) ticks = 0;
     else if (p.byte1 == 0xF8) {
       if (now - lastTick < 5) continue;  // duplicate tick
@@ -164,12 +175,22 @@ void flash(byte group, CRGB color, byte kind = F_ONCE) {
 void clearTrack(byte i) {
   tapNote(i * 8 + N_RESET);
   startMuted[i] = false;
+  firstRec[i] = false;
   flash(i, CRGB(255, 0, 0), F_TWICE);
 }
 
 void trackUp(byte i) {
   bool record = mode[i] == M_EMPTY || mode[i] == M_REC || mode[i] == M_WAIT;
-  tapNote(i * 8 + (record ? N_REC : N_DUB));
+  if (!record) {
+    tapNote(i * 8 + N_DUB);
+    return;
+  }
+  if (mode[i] == M_EMPTY) {  // first loop = tracks 1-7 hold nothing else
+    firstRec[i] = i < 7;
+    for (byte t = 0; t < 7; t++)
+      if (t != i && mode[t] != M_EMPTY) firstRec[i] = false;
+  }
+  tapNote(firstRec[i] ? 65 + i : i * 8 + N_REC);
 }
 
 void trackAction(byte i, byte d, bool hold) {

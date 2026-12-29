@@ -1,16 +1,13 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <ScriptRegistry>
   <Machine name="Crysys-PC">
     <Files>
-      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\SimFeedback.msl"
-            name="SimFeedback" added="1798067284518"/>
-      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Double.msl"
-            name="P7Double" added="1798435272906"/>
-      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Halve.msl"
-            name="P7Halve" added="1798435272906"/>
-      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Reverse.msl"
-            name="P7Reverse" added="1798435272907"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\SimFeedback.msl" name="SimFeedback" added="1798067284518" />
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Double.msl" name="P7Double" added="1798435272906" />
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Halve.msl" name="P7Halve" added="1798435272906" />
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Reverse.msl" name="P7Reverse" added="1798435272907" />
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Undo.msl" name="P7Undo" added="1798440850290" />
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Redo.msl" name="P7Redo" added="1798440850294" />
     </Files>
   </Machine>
 </ScriptRegistry>

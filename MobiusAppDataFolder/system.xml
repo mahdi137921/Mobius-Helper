@@ -1,110 +1,120 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <SystemConfig>
-  <ValueSet/>
+  <ValueSet />
   <SymbolOptions>
     <ValueSet>
-      <Value name="Overdub.quantize" value="session"/>
-      <Value name="RealignStartPoint.quantize" value="session"/>
+      <Value name="Overdub.quantize" value="session" />
+      <Value name="RealignStartPoint.quantize" value="session" />
+      <Value name="Mute.quantize" value="off" />
+      <Value name="RestartOnce.quantize" value="off" />
     </ValueSet>
   </SymbolOptions>
   <BindingSets>
     <BindingSet name="Base">
-      <Binding symbol="Record" trigger="note" channel="1" scope="1"/>
-      <Binding symbol="Overdub" trigger="note" value="1" channel="1" scope="1"/>
-      <Binding symbol="Mute" trigger="note" value="2" channel="1" scope="1"/>
-      <Binding symbol="Reset" trigger="note" value="3" channel="1" scope="1"/>
-      <Binding symbol="Undo" trigger="note" value="4" channel="1" scope="1"/>
-      <Binding symbol="Redo" trigger="note" value="5" channel="1" scope="1"/>
-      <Binding symbol="Record" trigger="note" value="8" channel="1" scope="2"/>
-      <Binding symbol="Overdub" trigger="note" value="9" channel="1" scope="2"/>
-      <Binding symbol="Mute" trigger="note" value="10" channel="1" scope="2"/>
-      <Binding symbol="Reset" trigger="note" value="11" channel="1" scope="2"/>
-      <Binding symbol="Undo" trigger="note" value="12" channel="1" scope="2"/>
-      <Binding symbol="Redo" trigger="note" value="13" channel="1" scope="2"/>
-      <Binding symbol="Record" trigger="note" value="16" channel="1" scope="3"/>
-      <Binding symbol="Overdub" trigger="note" value="17" channel="1" scope="3"/>
-      <Binding symbol="Mute" trigger="note" value="18" channel="1" scope="3"/>
-      <Binding symbol="Reset" trigger="note" value="19" channel="1" scope="3"/>
-      <Binding symbol="Undo" trigger="note" value="20" channel="1" scope="3"/>
-      <Binding symbol="Redo" trigger="note" value="21" channel="1" scope="3"/>
-      <Binding symbol="Record" trigger="note" value="24" channel="1" scope="4"/>
-      <Binding symbol="Overdub" trigger="note" value="25" channel="1" scope="4"/>
-      <Binding symbol="Mute" trigger="note" value="26" channel="1" scope="4"/>
-      <Binding symbol="Reset" trigger="note" value="27" channel="1" scope="4"/>
-      <Binding symbol="Undo" trigger="note" value="28" channel="1" scope="4"/>
-      <Binding symbol="Redo" trigger="note" value="29" channel="1" scope="4"/>
-      <Binding symbol="Record" trigger="note" value="32" channel="1" scope="5"/>
-      <Binding symbol="Overdub" trigger="note" value="33" channel="1" scope="5"/>
-      <Binding symbol="Mute" trigger="note" value="34" channel="1" scope="5"/>
-      <Binding symbol="Reset" trigger="note" value="35" channel="1" scope="5"/>
-      <Binding symbol="Undo" trigger="note" value="36" channel="1" scope="5"/>
-      <Binding symbol="Redo" trigger="note" value="37" channel="1" scope="5"/>
-      <Binding symbol="Record" trigger="note" value="40" channel="1" scope="6"/>
-      <Binding symbol="Overdub" trigger="note" value="41" channel="1" scope="6"/>
-      <Binding symbol="Mute" trigger="note" value="42" channel="1" scope="6"/>
-      <Binding symbol="Reset" trigger="note" value="43" channel="1" scope="6"/>
-      <Binding symbol="Undo" trigger="note" value="44" channel="1" scope="6"/>
-      <Binding symbol="Redo" trigger="note" value="45" channel="1" scope="6"/>
-      <Binding symbol="Record" trigger="note" value="48" channel="1" scope="7"/>
-      <Binding symbol="Overdub" trigger="note" value="49" channel="1" scope="7"/>
-      <Binding symbol="Mute" trigger="note" value="50" channel="1" scope="7"/>
-      <Binding symbol="Reset" trigger="note" value="51" channel="1" scope="7"/>
-      <Binding symbol="Undo" trigger="note" value="52" channel="1" scope="7"/>
-      <Binding symbol="Redo" trigger="note" value="53" channel="1" scope="7"/>
-      <Binding symbol="Record" trigger="note" value="56" channel="1" scope="8"/>
-      <Binding symbol="Overdub" trigger="note" value="57" channel="1" scope="8"/>
-      <Binding symbol="Mute" trigger="note" value="58" channel="1" scope="8"/>
-      <Binding symbol="Reset" trigger="note" value="59" channel="1" scope="8"/>
-      <Binding symbol="Undo" trigger="note" value="60" channel="1" scope="8"/>
-      <Binding symbol="Redo" trigger="note" value="61" channel="1" scope="8"/>
-      <Binding symbol="Record" trigger="key" value="82"/>
-      <Binding symbol="NextTrack" trigger="key" value="65575"/>
-      <Binding symbol="PrevTrack" trigger="key" value="65573"/>
-      <Binding symbol="SelectTrack" trigger="key" value="49" arguments="1"/>
-      <Binding symbol="SelectTrack" trigger="key" value="50" arguments="2"/>
-      <Binding symbol="SelectTrack" trigger="key" value="51" arguments="3"/>
-      <Binding symbol="SelectTrack" trigger="key" value="52" arguments="4"/>
-      <Binding symbol="SelectTrack" trigger="key" value="53" arguments="5"/>
-      <Binding symbol="SelectTrack" trigger="key" value="54" arguments="6"/>
-      <Binding symbol="SelectTrack" trigger="key" value="55" arguments="7"/>
-      <Binding symbol="SelectTrack" trigger="key" value="56" arguments="8"/>
-      <Binding symbol="Divide" trigger="note" value="6" channel="1" scope="1"/>
-      <Binding symbol="InstantMultiply" trigger="note" value="7" channel="1"
-               scope="1"/>
-      <Binding symbol="Divide" trigger="note" value="14" channel="1" scope="2"/>
-      <Binding symbol="InstantMultiply" trigger="note" value="15" channel="1"
-               scope="2"/>
-      <Binding symbol="Divide" trigger="note" value="22" channel="1" scope="3"/>
-      <Binding symbol="InstantMultiply" trigger="note" value="23" channel="1"
-               scope="3"/>
-      <Binding symbol="Divide" trigger="note" value="30" channel="1" scope="4"/>
-      <Binding symbol="InstantMultiply" trigger="note" value="31" channel="1"
-               scope="4"/>
-      <Binding symbol="Divide" trigger="note" value="38" channel="1" scope="5"/>
-      <Binding symbol="InstantMultiply" trigger="note" value="39" channel="1"
-               scope="5"/>
-      <Binding symbol="Divide" trigger="note" value="46" channel="1" scope="6"/>
-      <Binding symbol="InstantMultiply" trigger="note" value="47" channel="1"
-               scope="6"/>
-      <Binding symbol="Divide" trigger="note" value="54" channel="1" scope="7"/>
-      <Binding symbol="InstantMultiply" trigger="note" value="55" channel="1"
-               scope="7"/>
-      <Binding symbol="Divide" trigger="note" value="62" channel="1" scope="8"/>
-      <Binding symbol="InstantMultiply" trigger="note" value="63" channel="1"
-               scope="8"/>
-      <Binding symbol="P7Reverse" trigger="key" value="81"/>
-      <Binding symbol="P7Double" trigger="key" value="87"/>
-      <Binding symbol="P7Halve" trigger="key" value="69"/>
-      <Binding symbol="RestartOnce" trigger="key" value="84"/>
+      <Binding symbol="Record" trigger="note" channel="1" scope="1" />
+      <Binding symbol="Overdub" trigger="note" value="1" channel="1" scope="1" />
+      <Binding symbol="Mute" trigger="note" value="2" channel="1" scope="1" />
+      <Binding symbol="Reset" trigger="note" value="3" channel="1" scope="1" />
+      <Binding symbol="P7Undo" trigger="note" value="4" channel="1" scope="1" />
+      <Binding symbol="P7Redo" trigger="note" value="5" channel="1" scope="1" />
+      <Binding symbol="Record" trigger="note" value="8" channel="1" scope="2" />
+      <Binding symbol="Overdub" trigger="note" value="9" channel="1" scope="2" />
+      <Binding symbol="Mute" trigger="note" value="10" channel="1" scope="2" />
+      <Binding symbol="Reset" trigger="note" value="11" channel="1" scope="2" />
+      <Binding symbol="P7Undo" trigger="note" value="12" channel="1" scope="2" />
+      <Binding symbol="P7Redo" trigger="note" value="13" channel="1" scope="2" />
+      <Binding symbol="Record" trigger="note" value="16" channel="1" scope="3" />
+      <Binding symbol="Overdub" trigger="note" value="17" channel="1" scope="3" />
+      <Binding symbol="Mute" trigger="note" value="18" channel="1" scope="3" />
+      <Binding symbol="Reset" trigger="note" value="19" channel="1" scope="3" />
+      <Binding symbol="P7Undo" trigger="note" value="20" channel="1" scope="3" />
+      <Binding symbol="P7Redo" trigger="note" value="21" channel="1" scope="3" />
+      <Binding symbol="Record" trigger="note" value="24" channel="1" scope="4" />
+      <Binding symbol="Overdub" trigger="note" value="25" channel="1" scope="4" />
+      <Binding symbol="Mute" trigger="note" value="26" channel="1" scope="4" />
+      <Binding symbol="Reset" trigger="note" value="27" channel="1" scope="4" />
+      <Binding symbol="P7Undo" trigger="note" value="28" channel="1" scope="4" />
+      <Binding symbol="P7Redo" trigger="note" value="29" channel="1" scope="4" />
+      <Binding symbol="Record" trigger="note" value="32" channel="1" scope="5" />
+      <Binding symbol="Overdub" trigger="note" value="33" channel="1" scope="5" />
+      <Binding symbol="Mute" trigger="note" value="34" channel="1" scope="5" />
+      <Binding symbol="Reset" trigger="note" value="35" channel="1" scope="5" />
+      <Binding symbol="P7Undo" trigger="note" value="36" channel="1" scope="5" />
+      <Binding symbol="P7Redo" trigger="note" value="37" channel="1" scope="5" />
+      <Binding symbol="Record" trigger="note" value="40" channel="1" scope="6" />
+      <Binding symbol="Overdub" trigger="note" value="41" channel="1" scope="6" />
+      <Binding symbol="Mute" trigger="note" value="42" channel="1" scope="6" />
+      <Binding symbol="Reset" trigger="note" value="43" channel="1" scope="6" />
+      <Binding symbol="P7Undo" trigger="note" value="44" channel="1" scope="6" />
+      <Binding symbol="P7Redo" trigger="note" value="45" channel="1" scope="6" />
+      <Binding symbol="Record" trigger="note" value="48" channel="1" scope="7" />
+      <Binding symbol="Overdub" trigger="note" value="49" channel="1" scope="7" />
+      <Binding symbol="Mute" trigger="note" value="50" channel="1" scope="7" />
+      <Binding symbol="Reset" trigger="note" value="51" channel="1" scope="7" />
+      <Binding symbol="P7Undo" trigger="note" value="52" channel="1" scope="7" />
+      <Binding symbol="P7Redo" trigger="note" value="53" channel="1" scope="7" />
+      <Binding symbol="Record" trigger="note" value="56" channel="1" scope="8" />
+      <Binding symbol="Overdub" trigger="note" value="57" channel="1" scope="8" />
+      <Binding symbol="Mute" trigger="note" value="58" channel="1" scope="8" />
+      <Binding symbol="Reset" trigger="note" value="59" channel="1" scope="8" />
+      <Binding symbol="P7Undo" trigger="note" value="60" channel="1" scope="8" />
+      <Binding symbol="P7Redo" trigger="note" value="61" channel="1" scope="8" />
+      <Binding symbol="Record" trigger="key" value="82" />
+      <Binding symbol="NextTrack" trigger="key" value="65575" />
+      <Binding symbol="PrevTrack" trigger="key" value="65573" />
+      <Binding symbol="SelectTrack" trigger="key" value="49" arguments="1" />
+      <Binding symbol="SelectTrack" trigger="key" value="50" arguments="2" />
+      <Binding symbol="SelectTrack" trigger="key" value="51" arguments="3" />
+      <Binding symbol="SelectTrack" trigger="key" value="52" arguments="4" />
+      <Binding symbol="SelectTrack" trigger="key" value="53" arguments="5" />
+      <Binding symbol="SelectTrack" trigger="key" value="54" arguments="6" />
+      <Binding symbol="SelectTrack" trigger="key" value="55" arguments="7" />
+      <Binding symbol="SelectTrack" trigger="key" value="56" arguments="8" />
+      <Binding symbol="P7Halve" trigger="note" value="6" channel="1" scope="1" />
+      <Binding symbol="P7Double" trigger="note" value="7" channel="1" scope="1" />
+      <Binding symbol="P7Halve" trigger="note" value="14" channel="1" scope="2" />
+      <Binding symbol="P7Double" trigger="note" value="15" channel="1" scope="2" />
+      <Binding symbol="P7Halve" trigger="note" value="22" channel="1" scope="3" />
+      <Binding symbol="P7Double" trigger="note" value="23" channel="1" scope="3" />
+      <Binding symbol="P7Halve" trigger="note" value="30" channel="1" scope="4" />
+      <Binding symbol="P7Double" trigger="note" value="31" channel="1" scope="4" />
+      <Binding symbol="P7Halve" trigger="note" value="38" channel="1" scope="5" />
+      <Binding symbol="P7Double" trigger="note" value="39" channel="1" scope="5" />
+      <Binding symbol="P7Halve" trigger="note" value="46" channel="1" scope="6" />
+      <Binding symbol="P7Double" trigger="note" value="47" channel="1" scope="6" />
+      <Binding symbol="P7Halve" trigger="note" value="54" channel="1" scope="7" />
+      <Binding symbol="P7Double" trigger="note" value="55" channel="1" scope="7" />
+      <Binding symbol="P7Halve" trigger="note" value="62" channel="1" scope="8" />
+      <Binding symbol="P7Double" trigger="note" value="63" channel="1" scope="8" />
+      <Binding symbol="P7Reverse" trigger="key" value="81" />
+      <Binding symbol="P7Double" trigger="key" value="87" />
+      <Binding symbol="P7Halve" trigger="key" value="69" />
+      <Binding symbol="RestartOnce" trigger="key" value="84" />
+      <Binding trigger="note" value="64" channel="1" symbol="TransportStop" />
+      <Binding trigger="note" value="65" channel="1" symbol="Record" scope="1" arguments="recordUnit none" />
+      <Binding trigger="note" value="73" channel="1" symbol="TransportMaster" scope="1" arguments="1" />
+      <Binding trigger="note" value="66" channel="1" symbol="Record" scope="2" arguments="recordUnit none" />
+      <Binding trigger="note" value="74" channel="1" symbol="TransportMaster" scope="2" arguments="2" />
+      <Binding trigger="note" value="67" channel="1" symbol="Record" scope="3" arguments="recordUnit none" />
+      <Binding trigger="note" value="75" channel="1" symbol="TransportMaster" scope="3" arguments="3" />
+      <Binding trigger="note" value="68" channel="1" symbol="Record" scope="4" arguments="recordUnit none" />
+      <Binding trigger="note" value="76" channel="1" symbol="TransportMaster" scope="4" arguments="4" />
+      <Binding trigger="note" value="69" channel="1" symbol="Record" scope="5" arguments="recordUnit none" />
+      <Binding trigger="note" value="77" channel="1" symbol="TransportMaster" scope="5" arguments="5" />
+      <Binding trigger="note" value="70" channel="1" symbol="Record" scope="6" arguments="recordUnit none" />
+      <Binding trigger="note" value="78" channel="1" symbol="TransportMaster" scope="6" arguments="6" />
+      <Binding trigger="note" value="71" channel="1" symbol="Record" scope="7" arguments="recordUnit none" />
+      <Binding trigger="note" value="79" channel="1" symbol="TransportMaster" scope="7" arguments="7" />
+      <Binding trigger="note" value="72" channel="1" symbol="Record" scope="8" arguments="recordUnit none" />
+      <Binding trigger="note" value="80" channel="1" symbol="TransportMaster" scope="8" arguments="8" />
     </BindingSet>
   </BindingSets>
   <GroupDefinitions>
-    <GroupDefinition name="A"/>
-    <GroupDefinition name="B"/>
+    <GroupDefinition name="A" />
+    <GroupDefinition name="B" />
   </GroupDefinitions>
   <SampleConfig>
-    <Sample file="$INSTALL/test/samples/gcloop.wav" button="true"/>
+    <Sample file="$INSTALL/test/samples/gcloop.wav" button="true" />
   </SampleConfig>
-  <Buses/>
+  <Buses />
 </SystemConfig>

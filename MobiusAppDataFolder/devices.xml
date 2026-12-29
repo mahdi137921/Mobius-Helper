@@ -4,7 +4,6 @@
   <Machine hostName="Crysys-PC" inputPorts="1" outputPorts="1" audioDeviceType=""
            audioInput="" inputChannels="" audioOutput="" outputChannels=""
            sampleRate="0" blockSize="0" pluginMidiInput="Arduino Leonardo"
-           pluginMidiOutput="Arduino Leonardo" pluginMidiExport="Arduino Leonardo"
-           userLibrary="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius"/>
+           pluginMidiOutput="Arduino Leonardo" userLibrary="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius"/>
   <PluginConfig defaultAuxInputs="2" defaultAuxOutputs="7"/>
 </DeviceConfig>

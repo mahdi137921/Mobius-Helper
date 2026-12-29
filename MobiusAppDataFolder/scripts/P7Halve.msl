@@ -1,3 +1,8 @@
 #name P7Halve
+// at the next cycle end, keep the FIRST half
 wait cycle
+if loopFrame >= loopFrames / 2 {
+  Move(loopFrame - loopFrames / 2)
+  wait last
+}
 Divide

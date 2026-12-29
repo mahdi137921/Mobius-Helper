@@ -12,7 +12,7 @@
     <Element name="AudioMeterElement" x="456" y="259"/>
     <Element name="LayerElement" x="436" y="288"/>
     <Element name="AlertElement" x="365" y="431"/>
-    <Element name="MinorModesElement" x="437" y="57"/>
+    <Element name="MinorModesElement" x="437" y="44" height="37"/>
     <Element name="TempoElement" x="440" y="28"/>
     <Element name="LoopWindowElement" x="452" y="343"/>
     <Strip name="Docked">

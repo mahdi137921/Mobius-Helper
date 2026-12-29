@@ -1,8 +1,6 @@
-  stacks: 0 0 0 0
-  sessions: 0 0 0 0
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
-*** 28 Dec 2026 9:50:06am ***
+*** 29 Dec 2026 4:34:10am ***
 Supervisor: Beginning Plugin Initialization
 Supervisor: Host FruityLoops
 Supervisor: Plugin type VST3
@@ -21,7 +19,7 @@ Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\mo
 Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\parameters.xml
 Supervisor: Loaded startup session Default
 Supervisor: meter Initialize symbols elapsed 13
-Supervisor: meter MainWindow elapsed 1
+Supervisor: meter MainWindow elapsed 0
 MobiusShell::initialize
 MobiusKernel::initialize
 Mobius: object sizes
@@ -39,7 +37,7 @@ Transport: Starting clocks
 MidiRealizer: Starting clock thread
 Transport: Starting clocks during session load
 MobiusShell::installScripts
-Supervisor: meter Mobius elapsed 22
+Supervisor: meter Mobius elapsed 21
 Supervisor: meter Maintenance Thread elapsed 0
 Supervisor: meter Devices elapsed 0
 Supervisor: meter Display Update elapsed 0
@@ -49,21 +47,43 @@ MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Do
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Ha
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Re
-Supervisor: meter Parameters elapsed 8
-Supervisor: Total startup time 46
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Un
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Re
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+Supervisor: meter Parameters elapsed 9
+Supervisor: Total startup time 45
 TaskMaster: Task ran to completion without suspending SnapshotStartup
 Supervisor::start finished
 Plugin busses at construction
 AudioStream: prepareToPlayPlugin first call
 AudioStream: prepareToPlayPlugin samplesPerBlock 256 sampleRate 44100
+MobiusPluginAudioProcessorEditor: Constructing
+Supervisor::getPluginEditorComponent
+MobiusPluginAudioProcessor::reset
+MobiusPluginAudioProcessor::reset
 AudioStream: releaseResources
 AudioStream: prepareToPlayPlugin
 AudioStream: prepareToPlayPlugin samplesPerBlock 256 sampleRate 44100
 Plugin busses at first block
 MobiusKernel: Changing block size from 0 to 256
 HostAnalyzer: Time signature 4 / 4
-HostAnalyzer: New host tempo 120.000000
-HostAnalyzer: Changing unit length 22050
+HostAnalyzer: New host tempo 140.000000
+HostAnalyzer: Changing unit length 18900
 Transport: Sending Stop but leaving clocks
 Transport: Optimizing for same tempo
 Transport: Starting clocks during session load
@@ -77,9 +97,54 @@ MidiAnalyzer: Unlocking on globalReset
 701 0: Track::reset
 801 0: Track::reset
 NotifierScript: Script resolved SimFeedback interval 100
-MobiusPluginAudioProcessorEditor: Constructing
-Supervisor::getPluginEditorComponent
 ERROR: MidiRealizer: pulseWait overflow!
+Supervisor: Mobius is late on a refresh request
+line 102-612: Supervisor: Mobius is late on a refresh request (just deleted the repoeated lines)
+Supervisor: Mobius is late on a refresh request
+101 -256: Function Record down
+101 -256: EventManager: Add event Record(Record) 0
+101 -256: Loop: Set mode play
+ERROR: SyncRecorder: Potential startPad anomoly
+ERROR: SyncRecorder: Unusual startPad adjustment
+101 -8: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+101 46592: Function Record down
+101 46592: Sync: Added pulsed RecordStop
+101 46592: EventManager: Add pending event RecordStop(Record) 117600
+101 117600: Sync: Stopping after 1 goal units reached
+101 117600: Loop: prepareLoop: loop frames 117600 remaining 0
+101 117600: Sync: Activating RecordStop at 117600 frames
+101 117600: E: RecordStop(Record) 117600
+101 117600: Loop: shift: playing 0, new record layer 1
+101 0: Loop: Set mode play
+101 0: Layer: Applying fade out before frame 117600
+101 123: Layer: Starting play fade in at 512
+101 65952: Function Reset down
+101 65952: Layer: Capture fade tail, 128 frames at 66464
+101 65952: Loop: Set mode reset
+101 -256: Function Record down
+101 -256: EventManager: Add event Record(Record) 0
+101 -256: Loop: Set mode play
+ERROR: SyncRecorder: Potential startPad anomoly
+ERROR: SyncRecorder: Unusual startPad adjustment
+101 -164: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+101 202496: Function Record down
+101 202496: Sync: Added pulsed RecordStop
+101 202496: EventManager: Add pending event RecordStop(Record) 235200
+101 235200: Sync: Stopping after 2 goal units reached
+101 235200: Loop: prepareLoop: loop frames 235200 remaining 0
+101 235200: Sync: Activating RecordStop at 235200 frames
+101 235200: E: RecordStop(Record) 235200
+101 235200: Loop: shift: playing 2, new record layer 3
+101 0: Loop: Set mode play
+101 0: Layer: Applying fade out before frame 235200
+101 64: Layer: Starting play fade in at 512
+101 45632: Function Reset down
+101 45632: Layer: Capture fade tail, 128 frames at 46144
+101 45632: Loop: Set mode reset
 MobiusPluginAudioProcessorEditor: Destructing
 Supervisor::closePluginEditor
 MobiusPluginAudioProcessor::reset
@@ -96,10 +161,10 @@ MidiRealizer: Stopping clock thread
 MidiClockThread: destructing
 Supervisor: Stopping Mobius engine
 MobiusShell: Destructing
-AudioPool: 0 buffers allocated, 0 in the pool, 0 in use
+AudioPool: 5 buffers allocated, 5 in the pool, 0 in use
 MobiusKernel: Destructing
 Mobius: Destructing
-EventPool: 0 allocated, 0 in the pool, 0 in use
+EventPool: 1 allocated, 1 in the pool, 0 in use
 EventPool: Destructing
 ObjectPool TrackEvent: Created 20 Pool 20 Min 20 Extensions 0 Size 160
 ObjectPool MidiFragment: Created 20 Pool 20 Min 20 Extensions 0 Size 152
@@ -109,14 +174,14 @@ ObjectPool MidiSequence: Created 20 Pool 20 Min 20 Extensions 0 Size 96
 ObjectPool MidiEvent: Created 20 Pool 20 Min 20 Extensions 0 Size 104
 ObjectPool Notification: Created 20 Pool 20 Min 20 Extensions 0 Size 64
 ObjectPool ActionArgument: Created 20 Pool 20 Min 20 Extensions 0 Size 368
-ObjectPool UIAction: Created 20 Pool 20 Min 19 Extensions 0 Size 728
+ObjectPool UIAction: Created 20 Pool 20 Min 18 Extensions 0 Size 728
 AudioPool: Destructing
 KernelCommunicator: statistics
   Created 20 available 0
   min pool 17
   max shell 0
   max kernel 3
-Total shell sends 3
+Total shell sends 13
 Total kernel sends 0
 Supervisor: Shutdown finished
 MslEnvironment: destructing
@@ -131,17 +196,11 @@ MslPools: object sizes
   MslStack: 152
   MslSession: 288
 MslPools: created/requested/returned/deleted/pooled
-  values: 24 1494691 1494691 24
+  values: 24 258092 258092 24
   errors: 0 0 0 0
   results: 0 0 0 0
-  bindings: 3 135881 135881 3
-  stacks: 9 2525788 2525788 9
-  sessions: 1 7993 7993 1
-MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
-MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
-  results: 0 0 0 0
-  bindings: 3 1309 1309 3
-  stacks: 9 24332 24332 9
-  sessions: 1 77 77 1
+  bindings: 3 17374 17374 3
+  stacks: 15 390935 390935 15
+  sessions: 1 1022 1022 1
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
