@@ -40,7 +40,10 @@ byte flashKind[10];
 uint32_t beatAt, lastTick;
 uint16_t beatMs = 600;
 byte ticks;
-byte sentTempo = 255;  // last tempo passed to FL
+// loop lengths allowed: 1, 2, 4, 8 ... beats (1/4, 1/2, 1, 2 ... 64 bars)
+uint32_t loopBeat;      // Mobius beat in ms, learned from the first loop (0 = unknown)
+uint32_t pressedAt[8];  // when the recording was started
+uint32_t stopAt[8];     // when to send a delayed stop (0 = nothing pending)
 
 uint16_t offAt[81];  // 64 transport stop, 65-72 first record, 73-80 make master
 byte potValue[16];
@@ -86,6 +89,7 @@ void setMode(byte i, byte v) {
     // the first loop has ended: its length becomes the tempo
     if (firstRec[i] && v != M_EMPTY) tapNote(73 + i);
     firstRec[i] = false;
+    stopAt[i] = 0;  // recording ended some other way (mute, reset)
   }
   mode[i] = v;
 }
@@ -110,7 +114,6 @@ void readMidi() {
       byte n = p.byte2, v = p.byte3;
       if (n >= 1 && n <= 8 && v <= M_WAIT) setMode(n - 1, v);
       else if (n >= 11 && n <= 18) pos[n - 11] = v;
-      else if (n == 19 && v != sentTempo) { sentTempo = v; sendCC(80, v); }
       // settings: 102 hold (x20 ms), 103 press %, 104 release %
       else if (n == 102 && v >= 5) { holdMs = v * 20; saveSettings(); }
       else if (n == 103 && v >= 30 && v <= 100) { pressPct = v; saveSettings(); }
@@ -172,7 +175,19 @@ void clearTrack(byte i) {
   tapNote(i * 8 + N_RESET);
   startMuted[i] = false;
   firstRec[i] = false;
+  stopAt[i] = 0;
   flash(i, CRGB(255, 0, 0), F_TWICE);
+}
+
+// Mobius ends a recording on the first whole beat (counted from its start)
+// after the stop note, so a late enough stop note picks the length.
+void stopPending() {
+  for (byte i = 0; i < 8; i++) {
+    if (stopAt[i] && (int32_t)(millis() - stopAt[i]) >= 0) {
+      stopAt[i] = 0;
+      tapNote(i * 8 + N_REC);
+    }
+  }
 }
 
 void trackUp(byte i) {
@@ -181,12 +196,31 @@ void trackUp(byte i) {
     tapNote(i * 8 + N_DUB);
     return;
   }
-  if (mode[i] == M_EMPTY) {  // first loop = tracks 1-7 hold nothing else
+  uint32_t now = millis();
+  if (mode[i] == M_EMPTY) {  // start; first loop = tracks 1-7 hold nothing else
     firstRec[i] = i < 7;
     for (byte t = 0; t < 7; t++)
       if (t != i && mode[t] != M_EMPTY) firstRec[i] = false;
+    pressedAt[i] = now;
+    stopAt[i] = 0;
+    tapNote(firstRec[i] ? 65 + i : i * 8 + N_REC);
+    return;
   }
-  tapNote(firstRec[i] ? 65 + i : i * 8 + N_REC);
+  if (stopAt[i]) return;  // already waiting for the right length
+  uint32_t elapsed = now - pressedAt[i];
+  if (firstRec[i]) {  // learn the beat, same 80-160 BPM range as Mobius
+    uint32_t beat = elapsed;
+    while (beat > 750) beat /= 2;
+    while (beat && beat < 375) beat *= 2;
+    loopBeat = beat;
+    tapNote(65 + i);
+  } else if (i < 7 && loopBeat && pressedAt[i]) {
+    uint32_t n = 1;
+    while (n * loopBeat < elapsed) n *= 2;  // round up: 3 -> 4, 7 -> 8
+    stopAt[i] = pressedAt[i] + n * loopBeat - loopBeat / 2;
+  } else {
+    tapNote(i * 8 + N_REC);  // track 8 is free length
+  }
 }
 
 void trackAction(byte i, byte d, bool hold) {
@@ -408,6 +442,7 @@ void loop() {
       idleAnim();
     }
   }
+  stopPending();
   releaseNotes();
   MidiUSB.flush();
 }
