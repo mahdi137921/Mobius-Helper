@@ -19,7 +19,7 @@ byte pressPct = DEFAULT_PRESS_PCT, releasePct = DEFAULT_RELEASE_PCT;
 const byte M_EMPTY = 0, M_REC = 1, M_DUB = 2, M_MUTE = 3, M_PLAY = 4, M_WAIT = 5;
 byte mode[8], pos[8];
 uint32_t recStart[8];
-bool fxSend[8], startMuted[8], firstRec[8];
+bool fxSend[8], startMuted[8];
 byte fxChan[2];
 bool fxConfig[2];
 
@@ -41,10 +41,11 @@ uint32_t beatAt, lastTick;
 uint16_t beatMs = 600;
 byte ticks;
 uint16_t midiIn, midiOut;  // counted for the health log
-byte sentTempo;            // last tempo passed to FL, and when
+byte tempoHi;
+uint16_t sentTempo;        // last tempo passed to FL, and when
 uint32_t tempoAt;
 
-uint16_t offAt[81];  // 64 transport stop, 65-72 first record, 73-80 make master
+uint16_t offAt[65];  // 64 = transport stop
 byte potValue[16];
 int potLast[16];
 
@@ -58,7 +59,7 @@ void tapNote(byte n) {  // channel 1, note off 50 ms later
 }
 
 void releaseNotes() {
-  for (byte n = 0; n < 81; n++) {
+  for (byte n = 0; n < 65; n++) {
     if (offAt[n] && (int16_t)((uint16_t)millis() - offAt[n]) >= 0) {
       MidiUSB.sendMIDI({0x08, 0x80, n, 0});
       offAt[n] = 0;
@@ -84,12 +85,7 @@ void loadSettings() {
 void setMode(byte i, byte v) {
   if (v == M_REC && mode[i] != M_REC) recStart[i] = millis();
   // Mobius keeps the mute itself; the flag only drives the dim blue ring
-  if (mode[i] == M_REC && v != M_REC) {
-    startMuted[i] = false;
-    // the first loop has ended: its length becomes the tempo
-    if (firstRec[i] && v != M_EMPTY) tapNote(73 + i);
-    firstRec[i] = false;
-  }
+  if (mode[i] == M_REC && v != M_REC) startMuted[i] = false;
   mode[i] = v;
 }
 
@@ -114,10 +110,14 @@ void readMidi() {
       byte n = p.byte2, v = p.byte3;
       if (n >= 1 && n <= 8 && v <= M_WAIT) setMode(n - 1, v);
       else if (n >= 11 && n <= 18) pos[n - 11] = v;
-      // repeated every 2 s, so a restarted FL gets it too
-      else if (n == 19 && (v != sentTempo || now - tempoAt > 2000)) {
-        sentTempo = v; tempoAt = now; sendCC(80, v);
+      else if (n == 19) tempoHi = v;
+      else if (n == 20) {  // low half; repeated every 2 s for a restarted FL
+        uint16_t t = tempoHi * 128 + v;
+        if (t != sentTempo || now - tempoAt > 2000) {
+          sentTempo = t; tempoAt = now; sendCC(80, tempoHi); sendCC(81, v);
+        }
       }
+      else if (n == 21) sendCC(82, 127);  // loop downbeat: restart FL
       // settings: 102 hold (x20 ms), 103 press %, 104 release %
       else if (n == 102 && v >= 5) { holdMs = v * 20; saveSettings(); }
       else if (n == 103 && v >= 30 && v <= 100) { pressPct = v; saveSettings(); }
@@ -178,19 +178,13 @@ void flash(byte group, CRGB color, byte kind = F_ONCE) {
 void clearTrack(byte i) {
   tapNote(i * 8 + N_RESET);
   startMuted[i] = false;
-  firstRec[i] = false;
   flash(i, CRGB(255, 0, 0), F_TWICE);
 }
 
-// Loop lengths are Mobius's job; the board only says which button was used.
+// Lengths and tempo are handled by mobius/scripts/P7Record.msl.
 void trackUp(byte i) {
-  if (mode[i] == M_EMPTY) {  // first loop = tracks 1-7 hold nothing else
-    firstRec[i] = i < 7;
-    for (byte t = 0; t < 7; t++)
-      if (t != i && mode[t] != M_EMPTY) firstRec[i] = false;
-  }
   bool record = mode[i] == M_EMPTY || mode[i] == M_REC || mode[i] == M_WAIT;
-  tapNote(!record ? i * 8 + N_DUB : firstRec[i] ? 65 + i : i * 8 + N_REC);
+  tapNote(i * 8 + (record ? N_REC : N_DUB));
 }
 
 void trackAction(byte i, byte d, bool hold) {
@@ -427,7 +421,7 @@ void loop() {
     Serial.print(F(" midiIn=")); Serial.print(midiIn);
     Serial.print(F(" midiOut=")); Serial.print(midiOut);
     Serial.print(F(" worstLoopMs=")); Serial.print(worst);
-    Serial.print(F(" tempoFromMobius=")); Serial.println(tempoAt ? sentTempo + 60 : 0);
+    Serial.print(F(" tempoFromMobius=")); Serial.println(tempoAt ? sentTempo / 100 + 60 : 0);
     worst = midiIn = midiOut = 0;
   }
 }

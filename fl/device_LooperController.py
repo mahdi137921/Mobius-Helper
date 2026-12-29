@@ -5,6 +5,7 @@ import general
 import midi
 import mixer
 import plugins
+import transport
 import ui
 
 TRACKS = ((18, 19, 20), (12, 13, 14))  # side 0 = mic, side 1 = track
@@ -111,17 +112,23 @@ def knob(side, value):
     show(side)
 
 
+tempo_hi = 0
 last_tempo = None
 
 
-def set_tempo(bpm):
+def set_tempo(millibpm):
     global last_tempo
-    if bpm == last_tempo:
+    if millibpm == last_tempo:
         return
-    last_tempo = bpm
-    print("set tempo", bpm)
-    general.processRECEvent(midi.REC_Tempo, bpm * 1000,
+    last_tempo = millibpm
+    general.processRECEvent(midi.REC_Tempo, millibpm,
                             midi.REC_Control | midi.REC_UpdateControl)
+
+
+def restart():
+    # start FL from the top, on the loop's downbeat
+    transport.stop()
+    transport.start()
 
 
 def OnMidiMsg(event):
@@ -130,11 +137,17 @@ def OnMidiMsg(event):
         return
     if event.midiId != 0xB0 or event.midiChan != 1:
         return
+    global tempo_hi
     n = event.data1
-    print("cc", n, event.data2)
-    if n == 80:  # Mobius tempo minus 60
+    if n == 80:  # (tempo - 60) * 100, high 7 bits
         event.handled = True
-        set_tempo(event.data2 + 60)
+        tempo_hi = event.data2
+    elif n == 81:  # low 7 bits
+        event.handled = True
+        set_tempo(60000 + (tempo_hi * 128 + event.data2) * 10)
+    elif n == 82:
+        event.handled = True
+        restart()
     elif n in (20, 21):
         event.handled = True
         knob(n - 20, event.data2)

@@ -1,79 +1,10 @@
-6:43:26 AM Waiting for FL Studio
-6:45:58 AM Connected: input COM9, LED board COM5
-# up=485 midiIn=0 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:45:59 AM inputBytes=2921 slowestWrite=0 ms
-# up=486 midiIn=128 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:00 AM inputBytes=2868 slowestWrite=0 ms
-# up=487 midiIn=288 midiOut=0 w
-orstLoopMs=6 tempoFromMobius=0
-6:46:01 AM inputBytes=2912 slowestWrite=0 ms
-# up=488 midiIn=272 midiOut=1 worstLoopMs=6 tempoFromMobius=0
-6:46:02 AM inputBytes=2905 slowestWrite=0 ms
-# up=489 midiIn=288 midiOut=2 worstLoopMs=6 tempoFromMobius=0
-6:46:03 AM inputBytes=2870 slowestWrite=0 ms
-# up=490 midiIn=279 midiOut=0 worstLoopMs=7 tempoFromMobius=0
-6:46:04 AM inputBytes=2917 slowestWrite=0 ms
-# up=491 midiIn=281 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-stick 1 dir 2 hold
-6:46:05 AM inputBytes=2867 slowestWrite=0 ms
-# up=492 midiIn=272 midiOut=1
-worstLoopMs=7 tempoFromMobius=0
-6:46:06 AM inputBytes=2917 slowestWrite=0 ms
-# up=493 midiIn=288 midiOut=1 worstLoopMs=6 tempoFromMobius=0
-6:46:07 AM inputBytes=2882 slowestWrite=0 ms
-# up=494 midiIn=288 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:08 AM inputBytes=2893 slowestWrite=0 ms
-# up=495 midiIn=272 midiOut=2 worstLoopMs=6 tempoFromMobius=0
-6:46:09 AM inputBytes=2900 slowestWrite=0 ms
-# up=496 midiIn=288 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:10 AM inputBytes=2875 slowestWrite=0 ms
-# up=497 midiIn=272 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:11 AM inputBytes=2926 slowestWrite=0 ms
-# up=498 midiIn=288 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:12 AM inputBytes=2895 slowestWrite=0 ms
-# up=499 midiIn=272 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:13 AM inputBytes=2881 slowestWrite=0 ms
-# up=500 midiIn=288 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:14 AM inputBytes=2925 slowestWrite=0 ms
-# up=501 midiIn=272 midiOut=0 worstLoopMs=6
- tempoFromMobius=0
-6:46:15 AM inputBytes=2920 slowestWrite=0 ms
-# up=502 midiIn=288 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:16 AM inputBytes=2891 slowestWrite=0 ms
-# up=503 midiIn=272 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:17 AM inputBytes=2890 slowestWrite=0 ms
-# up=504 midiIn=288 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:18 AM inputBytes=2909 slowestWrite=0 ms
-# up=505 midiIn=272 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:19 AM inputBytes=2897 slowestWrite=0 ms
-# up=506 midiIn=288 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:20 AM inputBytes=2895 slowestWrite=0 ms
-# up=507 midiIn=272 midiOut=0 worstLoopMs=7 tempoFromMobius=0
-6:46:21 AM inputBytes=2915 slowestWrite=0 ms
-# up=508 midiIn=288 midiOut=1 worstLoopMs=6 tempoFromMobius=0
-6:46:22 AM inputBytes=2860 slowestWrite=0 ms
-# up=509 midiIn=272 midiOut=0 worstLoopMs=7 tempoFromMobius=0
-6:46:23 AM inputBytes=2926 slowestWrite=0 ms
-# up=510 midiIn=288 midiOut=2 worstLoopMs=6 tempoFromMobius=0
-6:46:24 AM inputBytes=2916 slowestWrite=0 ms
-# up=511 midiIn=272 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:25 AM inputBytes=2936 slowestWrite=0 ms
-# up=512 midiIn=288 midiOut=0 worstLoopMs=7 tempoFromMobius=0
-6:46:26 AM inputBytes=2926 slowestWrite=0 ms
-# up=513 midiIn=272 midiOut=0 worstLoopMs=7 tempoFromMobius=0
-# up=514 midiIn=288 midiOut=0 worstLoopMs=5 tempoFromMobius=0
-6:46:27 AM inputBytes=2895 slowestWrite=0 ms
-# up=515 midiIn=272 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:28 AM inputBytes=2891 slowestWrite=0 ms
-# up=516 midiIn=288 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:29 AM inputBytes=2915 slowestWrite=0 ms
-# up=517 midiIn=288 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:30 AM inputBytes=2902 slowestWrite=0 ms
-# up=518 m
-idiIn=272 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:31 AM inputBytes=2885 slowestWrite=0 ms
-# up=519 midiIn=176 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:32 AM inputBytes=2914 slowestWrite=0 ms
-# up=520 midiIn=0 midiOut=0 worstLoopMs=6 tempoFromMobius=0
-6:46:33 AM inputBytes=2909 slowestWrite=0 ms
-6:46:35 AM Waiting for FL Studio
+started 12/29/2026 07:25:40
+7:25:40 AM Waiting for FL Studio
+7:25:53 AM Connected: input COM9, LED board COM5
+7:28:05 AM Waiting for FL Studio
+7:28:08 AM Connected: input COM9, LED board COM5
+7:29:23 AM Waiting for FL Studio
+7:29:44 AM Connected: input COM9, LED board COM5
+7:30:16 AM Waiting for FL Studio
+7:30:43 AM Connected: input COM9, LED board COM5
+7:32:02 AM Waiting for FL Studio

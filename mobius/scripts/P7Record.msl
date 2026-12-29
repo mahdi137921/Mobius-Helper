@@ -1,0 +1,50 @@
+#name P7Record
+// Record for the sticks, the UI button and the R key.
+// Allowed lengths: 1/8, 1/4, 1/2, 1, 2 ... 64 bars. Sample rate 44100.
+var me = trackNumber
+var others = 0
+in all { if trackNumber != me and trackNumber < 8 and loopFrames > 0 { others = 1 } }
+
+if me == 8 {
+  Record(recordUnit=:none)
+}
+else if others == 0 {
+  // first loop: free length, sets the tempo, then restarts FL on its downbeat
+  var stopping = mode == "Record"
+  Record(recordUnit=:none)
+  if stopping {
+    wait last
+    TransportMaster(me)
+    wait loop
+    MidiOut("control" 15 21 127)
+  }
+}
+else if mode != "Record" {
+  Record
+}
+else {
+  var beat = 2646000 / transportTempo
+  var len = beat / 2
+  if loopFrame > len { len = len * 2 }
+  if loopFrame > len { len = len * 2 }
+  if loopFrame > len { len = len * 2 }
+  if loopFrame > len { len = len * 2 }
+  if loopFrame > len { len = len * 2 }
+  if loopFrame > len { len = len * 2 }
+  if loopFrame > len { len = len * 2 }
+  if loopFrame > len { len = len * 2 }
+  if loopFrame > len { len = len * 2 }
+
+  if len < beat {
+    // 1/8 bar: record one beat, then halve it
+    Record
+    wait last
+    Divide
+  }
+  else {
+    // stop half a beat early; Mobius then ends exactly on the beat
+    var ms = (len - beat / 2 - loopFrame) * 1000 / 44100
+    if ms > 0 { wait msec ms }
+    if mode == "Record" { Record }
+  }
+}

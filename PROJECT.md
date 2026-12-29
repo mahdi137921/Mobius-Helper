@@ -1,25 +1,27 @@
 # DIY RC-505-style looper controller
 
-State as of 28 December 2026. Read this whole file before changing anything.
+State as of 29 December 2026. Read this whole file before changing anything.
 
 ## 1. Goal
 A home-built hardware controller for live looping, like a BOSS RC-505:
 Mobius 3 (VST in FL Studio) with 8 tracks, mic and track effects in FL Studio,
-and 42 RGB LEDs showing state.
+and 42 RGB LEDs showing state. **Mobius leads the tempo, FL follows.**
 
 ## 2. How to work with me
-- Explain menu steps in depth, from the beginning. Say where each menu is.
+- Explain menu steps from the beginning. Say where each menu is.
 - Don't guess menu names, APIs or parameter names. Check the docs, or say it is unverified.
 - Do what I asked. I want 8 separate FL mixer tracks, not a shared-output workaround.
 - Test one thing at a time, with a clear check for each step.
 - Say whether code has been tested.
+- Don't spend tokens on things that aren't needed.
+- Loop length rules belong in Mobius scripts, not on the board.
 
 ## 3. Architecture
 ```
 controls -> Pro Micro #1 --serial adapter--> PC bridge --USB serial--> Pro Micro #2
-                                           Pro Micro #2 --USB MIDI--> FL Studio + Mobius
-                                           Pro Micro #2 <--USB MIDI-- Mobius state, FL clock
-                                           Pro Micro #2 --pin 6-----> 42 LEDs
+Pro Micro #2 --USB MIDI--> FL Studio + Mobius
+Pro Micro #2 <--USB MIDI-- Mobius state and tempo, FL clock (LED beat pulse)
+Pro Micro #2 --pin 6-----> 42 LEDs
 ```
 One MIDI device shared by two apps (Windows MIDI Services, Windows 11 24H2 or later).
 
@@ -29,26 +31,36 @@ One MIDI device shared by two apps (Windows MIDI Services, Windows 11 24H2 or la
 | `firmware/looper_brain/` | Pro Micro #2: USB MIDI, gestures, LEDs. `config.h` = calibration |
 | `firmware/input_board/` | Pro Micro #1: scans controls |
 | `bridge/` | Temporary: passes #1 data to #2 while FL runs; installer |
-| `fl/device_LooperController.py` | Notes filter, track FX routing, big sticks and knobs |
-| `mobius/` | State feedback script, `phase7.mcl`, test scripts |
+| `fl/device_LooperController.py` | Notes filter, tempo, FL restart, track FX, big sticks and knobs |
+| `mobius/SimFeedback.msl` | Reports track state and tempo every 0.1 s |
+| `mobius/scripts/` | Record (lengths, tempo), halve, double, undo, redo, reverse |
+| `mobius/apply_settings.ps1` | Writes settings, bindings, buttons and scripts into Mobius |
 | `MobiusAppDataFolder/` | Mobius configuration and logs |
-| `docs/phase7.md` | Decisions, setup, checks, tests |
-| `docs/phase7_summary_v2.md` | Full phase 7 design |
+| `docs/` | `phase7.md` (decisions), `phase7_summary_v2.md` (full design) |
 | `arduino/`, `install_board.ps1`, `flash_serial.ps1`, `bootloader/` | Upload to #1 |
 | `programmer/`, `flash_isp.ps1`, `dump/` | ISP recovery and original firmware of #1 |
+
+Live Mobius folder: `%LOCALAPPDATA%\Circular Labs\Mobius`.
 
 ## 5. Status
 ### Confirmed working
 - LED strip and LED board; upload to #1; all controls read and calibrated.
-- 8 tracks on separate FL inserts. Phase 5 bridge, firmwares and controls.
+- 8 tracks on separate FL inserts.
+- Input from the box reaches FL and Mobius.
+- FL follows the Mobius transport tempo (whole BPM).
 
-### Untested
-- Phase 6: big sticks/knobs in FL, LED animations, bridge autostart.
-- Phase 7 stage A (see `docs/phase7.md`).
-- Arduino IDE upload to #1, tempo sync, fader and knob links.
+### Added in phase 7k, not tested
+- Tempo with decimals.
+- FL restarts on the first loop's downbeat.
+- `P7Record`: allowed lengths and first-loop tempo for sticks, UI button and R key.
 
-### Not built
-See `docs/phase7.md` section 4.
+### Next
+1. SuperConfig and Patcher.
+2. The rest of phase 7 (`docs/phase7.md`).
+
+### Not confirmed
+- Whether the lag after recording is gone.
+- Big sticks/knobs driving FL effects, muted record, halve/double timing.
 
 ## 6. Hardware
 - 2 big knobs, 6 small knobs, 8 sliders, 10 4-way joysticks with push, 42 LEDs.
@@ -64,7 +76,7 @@ See `docs/phase7.md` section 4.
 Ring order: lower left, top left, top right, lower right.
 - #1: ATmega32U4, USB port ripped off. Mux select pins 2-5. A0: track stick axes.
   A2: big stick axes. A1: knobs and sliders. Pin 6: stick pushes (0 = pressed).
-- #2: LED data on pin 6, strip powered from its own 5 V, 2 A jack.
+- #2: LED data on pin 6, strip powered from its own 5 V, 2 A jack (limit 1800 mA).
 - #1 is powered only by the serial adapter's 5 V. Never add a second 5 V source.
 - The box is glued shut. Keep `checkBoot()` on #1. A crashing sketch on #2 may need
   the box opened.
@@ -73,17 +85,24 @@ Ring order: lower left, top left, top right, lower right.
 | Direction | Channel | Message |
 |---|---|---|
 | To Mobius | 1 | Note (track-1)*8 + action: 0 Record, 1 Overdub, 2 Mute, 3 Reset, 4 Undo, 5 Redo, 6 Halve, 7 Double |
+| To Mobius | 1 | Note 64 transport stop |
 | To FL | 2 | CC 20-21 big knobs, 22-24 mic sends, 25-27 track sends, 28-35 faders |
 | To FL | 2 | CC 50-57 track FX on/off; 60-65 mic stick; 70-75 track stick (value = 8 + config*4 + bank) |
+| To FL | 2 | CC 80/81 tempo (high/low), 82 restart on downbeat |
 | From Mobius | 16 | CC 1-8 state (0 empty, 1 rec, 2 dub, 3 mute, 4 play, 5 waiting), 11-18 position |
+| From Mobius | 16 | CC 19/20 (bpm-60)*100 high/low, 21 first loop downbeat |
 | To device | 16 | CC 102 hold (x20 ms), 103 press %, 104 release % |
 | From FL | - | MIDI clock |
 
 Big stick CC order: Up, Down, Left, Right, Push, Push hold.
 
+FL (F10): Arduino Leonardo input = controller type Looper Controller, output has
+Send master sync on, External clock sync = none.
+
 ## 8. Serial protocols
 - #1 to #2: `A5 5A`, 36 x uint16, uint16 push bits, sum byte. #1 sends at 57600.
   #2 also takes `i` (replies `LOOPER`) and `r` (raw values).
+- #2 to PC: stick events, and a health line once a second (`# up=...`).
 - Bootloader: `S` sync, `P` + address + 128 data + checksum, `X` run; replies `K`/`E`.
   A running sketch reboots into it on `BOOT!`.
 
@@ -101,13 +120,27 @@ Big stick CC order: Up, Down, Left, Right, Push, Push hold.
 | 18-20 | Mic FX 1-3 (series) | next one, 20 to 21 |
 | 21 | Mic Out | Master, Mobius |
 
-## 10. References
+## 10. Applying changes (FL closed)
+| Changed | Run |
+|---|---|
+| `looper_brain` | Upload from Arduino IDE (board: Arduino Leonardo) |
+| `bridge/` or `fl/` | `powershell -ExecutionPolicy Bypass -File .\bridge\install_bridge.ps1` |
+| `mobius/` | `powershell -ExecutionPolicy Bypass -File .\mobius\apply_settings.ps1` |
+
+## 11. Debugging
+- Bridge log: `%LOCALAPPDATA%\LooperBridge.log` (connect and error messages).
+- Live board output: close FL, then `.\bridge\looper_bridge.ps1 -Test`.
+- FL script errors: View > Script output.
+- Mobius errors: `tracelog.txt` in the live Mobius folder.
+- Learned: scripts cannot read `syncTempo` (use `transportTempo`). Don't forward
+  MIDI clock from the board back to FL.
+
+## 12. References
 - Mobius: https://mobius-looper.github.io/doc-main/
 - MSL: https://mobius-looper.github.io/doc-script/
-- MCL: https://mobius-looper.github.io/doc-main/advanced/mcl/index.html
 - FL mixer API: https://il-group.github.io/FL-Studio-API-Stubs/midi_controller_scripting/mixer/tracks/
 
-## 11. Final phase: open the box (later)
+## 13. Final phase: open the box (later)
 1. Commit, and check that everything works with the bridge first.
 2. Unplug the hub, open the box.
 3. Wire #1 TXO to #2 RXI (pin 0), and GND to GND. Do not join VCC.

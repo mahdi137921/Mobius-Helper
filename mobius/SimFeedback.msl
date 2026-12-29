@@ -21,9 +21,19 @@ in all {
   MidiOut("control" 15 trackNumber code)
   MidiOut("control" 15 (trackNumber + 10) pos)
 
-  // tempo for FL, offset by 60 to fit in 0-127
+  // tempo for FL as (bpm - 60) * 100, split into two 7-bit values
   if trackNumber == 1 and transportTempo >= 60 and transportTempo <= 187 {
-    MidiOut("control" 15 19 (transportTempo - 60))
+    var t = transportTempo * 100 - 6000
+    var hi = 0
+    if t >= 8192 { t = t - 8192 hi = hi + 64 }
+    if t >= 4096 { t = t - 4096 hi = hi + 32 }
+    if t >= 2048 { t = t - 2048 hi = hi + 16 }
+    if t >= 1024 { t = t - 1024 hi = hi + 8 }
+    if t >= 512 { t = t - 512 hi = hi + 4 }
+    if t >= 256 { t = t - 256 hi = hi + 2 }
+    if t >= 128 { t = t - 128 hi = hi + 1 }
+    MidiOut("control" 15 19 hi)
+    MidiOut("control" 15 20 t)
   }
 
 }
