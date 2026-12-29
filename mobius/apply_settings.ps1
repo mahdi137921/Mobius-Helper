@@ -2,7 +2,8 @@
 # A backup of every file it changes is made in that folder.
 # -NoFeedback turns SimFeedback off, to test whether it causes the crash
 param([string]$Mobius = (Join-Path $env:LOCALAPPDATA "Circular Labs\Mobius"),
-      [switch]$NoFeedback)
+      [switch]$NoFeedback,
+      [switch]$PlainRecord)
 $ErrorActionPreference = "Stop"
 if (Get-Process FL64 -ErrorAction SilentlyContinue) { throw "Close FL Studio first" }
 
@@ -120,6 +121,15 @@ for ($n = 65; $n -le 80; $n++) {   # bindings the board no longer uses
 }
 $key = $base.SelectSingleNode("Binding[@trigger='key'][@value='82']")
 if ($key) { $key.SetAttribute("symbol", "P7Record") }
+if ($PlainRecord) {   # crash test: no script that waits
+  for ($t = 0; $t -lt 8; $t++) {
+    Set-Binding ($t * 8) "Record" ($t + 1)
+    Set-Binding ($t * 8 + 4) "Undo" ($t + 1)
+    Set-Binding ($t * 8 + 5) "Redo" ($t + 1)
+    Set-Binding ($t * 8 + 6) "Divide" ($t + 1)
+    Set-Binding ($t * 8 + 7) "InstantMultiply" ($t + 1)
+  }
+}
 $system.Save($systemPath)
 
 # ---------- UI: the Record button runs the script too ----------
