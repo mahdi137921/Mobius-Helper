@@ -1,9 +1,18 @@
 #name SimFeedback
-#meta periodic 1
+#meta periodic 2
 
-// every 0.1 s, report each track on MIDI channel 16 (15 counting from 0)
+// every 0.2 s, report each track on MIDI channel 16 (15 counting from 0)
 // CC 1-8 = state, CC 11-18 = loop position, CC 19/20 = tempo
+// CC 31-38 = how far halved: 0 full, 1 half, 2 quarter, 3 smaller
 // state: 0 empty, 1 record, 2 overdub, 3 mute, 4 play, 5 waiting
+static variable orig1 = 0
+static variable orig2 = 0
+static variable orig3 = 0
+static variable orig4 = 0
+static variable orig5 = 0
+static variable orig6 = 0
+static variable orig7 = 0
+static variable orig8 = 0
 var f = 0
 in all {
   var code = 4
@@ -16,14 +25,75 @@ in all {
   // an empty track that was muted in advance is still empty
   if loopFrames == 0 and mode == "Mute" { code = 0 }
 
+  // orig = this loop's length while it was still in one piece
+  var orig = 0
+  if trackNumber == 1 {
+    if mode == "Reset" { orig1 = 0 }
+    else if cycleCount == 1 and mode != "Record" { orig1 = loopFrames }
+    orig = orig1
+  }
+  if trackNumber == 2 {
+    if mode == "Reset" { orig2 = 0 }
+    else if cycleCount == 1 and mode != "Record" { orig2 = loopFrames }
+    orig = orig2
+  }
+  if trackNumber == 3 {
+    if mode == "Reset" { orig3 = 0 }
+    else if cycleCount == 1 and mode != "Record" { orig3 = loopFrames }
+    orig = orig3
+  }
+  if trackNumber == 4 {
+    if mode == "Reset" { orig4 = 0 }
+    else if cycleCount == 1 and mode != "Record" { orig4 = loopFrames }
+    orig = orig4
+  }
+  if trackNumber == 5 {
+    if mode == "Reset" { orig5 = 0 }
+    else if cycleCount == 1 and mode != "Record" { orig5 = loopFrames }
+    orig = orig5
+  }
+  if trackNumber == 6 {
+    if mode == "Reset" { orig6 = 0 }
+    else if cycleCount == 1 and mode != "Record" { orig6 = loopFrames }
+    orig = orig6
+  }
+  if trackNumber == 7 {
+    if mode == "Reset" { orig7 = 0 }
+    else if cycleCount == 1 and mode != "Record" { orig7 = loopFrames }
+    orig = orig7
+  }
+  if trackNumber == 8 {
+    if mode == "Reset" { orig8 = 0 }
+    else if cycleCount == 1 and mode != "Record" { orig8 = loopFrames }
+    orig = orig8
+  }
+
+  var halved = 0
+  if orig > 0 and loopFrames > 0 and mode != "Record" {
+    // length of the repeating piece, not counting doubles
+    var shown = loopFrames / orig
+    shown = shown * cycleFrames
+    var x = shown * 3
+    x = x / 2
+    if x < orig { halved = 1 }
+    x = shown * 3
+    if x < orig { halved = 2 }
+    x = shown * 6
+    if x < orig { halved = 3 }
+  }
+
   var pos = 0
-  if loopFrames > 0 { pos = ScaleRange(loopFrame loopFrames 127) }
+  if loopFrames > 0 {
+    if halved > 0 { pos = ScaleRange(cycleFrame cycleFrames 127) }
+    else { pos = ScaleRange(loopFrame loopFrames 127) }
+  }
 
   MidiOut("control" 15 trackNumber code)
   MidiOut("control" 15 (trackNumber + 10) pos)
+  MidiOut("control" 15 (trackNumber + 30) halved)
 
-  // shortest finished loop on tracks 1-7 (track 8 has its own timing)
-  if trackNumber < 8 and loopFrames > 0 and mode != "Record" {
+  // shortest finished loop on tracks 1-6 (7 and 8 have their own timing)
+  if trackNumber < 7 and loopFrames > 0 and mode != "Record" {
     if f == 0 or loopFrames < f { f = loopFrames }
   }
 }

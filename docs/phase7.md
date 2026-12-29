@@ -32,6 +32,16 @@ Status and open work: `PROJECT.md`.
 - Undo and redo ignore a second press until the first has happened.
 - Mobius `Realign` is not used: the length never changes, so nothing needs moving.
 
+## One-shot, overdub quantize, redo (7t)
+
+- Track 7 is one-shot for now (config mode comes later). Free length, never leads.
+  Up: record, stop (goes quiet), then play once from the start. Down: stop.
+- Track 8 overdub waits for its own loop start. This is Mobius's own track
+  `Quantize = loop` with `Overdub.quantize = session`; no separate parameter yet.
+- Halved LEDs: 2 LEDs = half, 1 = quarter, 1 blinking = 1/8 or smaller.
+- Redo works only straight after undo. Overdub, record, halve, double and clear
+  end it. The board tracks this, so actions from the Mobius window are not seen.
+
 ## Effect colours (Q10)
 
 | Item | Delay (effect: purple) | Reverb (effect: blue) |

@@ -1,6 +1,8 @@
 # Writes the looper settings into the real Mobius folder. Close FL first.
 # A backup of every file it changes is made in that folder.
-param([string]$Mobius = (Join-Path $env:LOCALAPPDATA "Circular Labs\Mobius"))
+# -NoFeedback turns SimFeedback off, to test whether it causes the crash
+param([string]$Mobius = (Join-Path $env:LOCALAPPDATA "Circular Labs\Mobius"),
+      [switch]$NoFeedback)
 $ErrorActionPreference = "Stop"
 if (Get-Process FL64 -ErrorAction SilentlyContinue) { throw "Close FL Studio first" }
 
@@ -44,6 +46,17 @@ Set-Value $free "recordUnit" "none" "enum" 0
 Set-Value $free "masterRequest" "false" "bool"
 Set-Value $free "masterAcceptance" "never" "enum" 4
 Set-Value $free "leaderAcceptance" "never" "enum" 4
+Set-Value $free "quantize" "loop" "enum" 3               # Overdub waits for its own loop start
+
+$shot = $session.SelectSingleNode("/Session/Track[7]/ValueSet")   # one-shot
+Set-Value $shot "recordUnit" "none" "enum" 0
+Set-Value $shot "masterRequest" "false" "bool"
+Set-Value $shot "masterAcceptance" "never" "enum" 4
+Set-Value $shot "leaderAcceptance" "never" "enum" 4
+Set-Value $shot "quantize" "off" "enum" 0
+
+$feedback = if ($NoFeedback) { "" } else { "SimFeedback" }
+Set-Value $default "periodicScriptHigh" $feedback
 
 Set-Value $default "recordThreshold" "0" "enum" 0
 Set-Value $default "syncStoppedRecord" "ignore" "enum" 1
@@ -62,6 +75,7 @@ $system = Read-Xml $systemPath
 $options = $system.SelectSingleNode("/SystemConfig/SymbolOptions/ValueSet")
 Set-Value $options "Mute.quantize" "off"
 Set-Value $options "RestartOnce.quantize" "off"
+Set-Value $options "Overdub.quantize" "session"          # use the track's Quantize
 
 $base = $system.SelectSingleNode("/SystemConfig/BindingSets/BindingSet[@name='Base']")
 # Mobius omits value="0"; add it so note 0 is replaced, not duplicated
@@ -85,6 +99,8 @@ for ($t = 0; $t -lt 8; $t++) {
   Set-Binding ($t * 8 + 6) "P7Halve" ($t + 1)
   Set-Binding ($t * 8 + 7) "P7Double" ($t + 1)
 }
+Set-Binding 49 "RestartOnce" 7    # one-shot: Up on a recorded loop plays it once
+Set-Binding 58 "P7Mute" 8
 Set-Binding 64 "TransportStop"
 for ($n = 65; $n -le 80; $n++) {   # bindings the board no longer uses
   $old = $base.SelectSingleNode("Binding[@trigger='note'][@value='$n'][@channel='1']")
@@ -106,7 +122,7 @@ $registry = Read-Xml $registryPath
 $files = $registry.SelectSingleNode("/ScriptRegistry/Machine/Files")
 $sources = "SimFeedback.msl", "scripts\P7Record.msl", "scripts\P7Halve.msl",
            "scripts\P7Double.msl", "scripts\P7Undo.msl", "scripts\P7Redo.msl",
-           "scripts\P7Reverse.msl"
+           "scripts\P7Reverse.msl", "scripts\P7Mute.msl"
 foreach ($rel in $sources) {
   $src = Join-Path $PSScriptRoot $rel
   $name = [IO.Path]::GetFileNameWithoutExtension($src)

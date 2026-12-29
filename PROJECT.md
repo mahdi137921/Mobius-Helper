@@ -57,18 +57,21 @@ Live Mobius folder: `%LOCALAPPDATA%\Circular Labs\Mobius`.
 - FL restarts on the first loop's downbeat (7k).
 - Allowed lengths and first-loop tempo in `P7Record` (7k).
 - Halve, undo and redo that keep time (7s).
+- LEDs show how far a loop is halved; redo is cleared by a new action (7t).
+- Track 7 one-shot; track 8 overdub waits for its own loop start (7t).
 
 ### Known problems
-- The Mobius plugin crashes now and then, not only on undo; FL has crashed once.
-  Cause unknown. `crash_tracelog.txt` ends shortly after
-  `Reference to unresolved symbol me`: `P7Record` reads `me` inside `in all`.
-  This is a lead, not a proven cause.
+- Crash (FL error in `ilbridge.exe`, read of 0x88). Both saved logs show Mobius's
+  script engine breaking first: `Lingering child result in pooled stack`, then
+  `unresolved symbol` for a variable that exists (`me`, then `tenths` in
+  `SimFeedback`). Likely a Mobius bug; not proven. 7t lightens the load; test with
+  `apply_settings.ps1 -NoFeedback`.
 - Halving the tempo master makes Mobius recalculate the tempo from the shorter
   cycle (`Refreshing tempo due to cycle length change`). Check after 7s.
 
 ### Next
-1. Test 7s.
-2. The crash, starting with `me` in `P7Record`.
+1. Test 7t.
+2. The crash: `-NoFeedback` test, then Mobius build 47 or later.
 3. SuperConfig and Patcher.
 4. The rest of phase 7 (`docs/phase7.md`).
 
@@ -103,7 +106,7 @@ Ring order: lower left, top left, top right, lower right.
 | To FL | 2 | CC 50-57 track FX on/off; 60-65 mic stick; 70-75 track stick (value = 8 + config*4 + bank) |
 | To FL | 2 | CC 80/81 tempo (high/low), 82 restart on downbeat |
 | From Mobius | 16 | CC 1-8 state (0 empty, 1 rec, 2 dub, 3 mute, 4 play, 5 waiting), 11-18 position |
-| From Mobius | 16 | CC 19/20 (bpm-60)*100 high/low, 21 first loop downbeat |
+| From Mobius | 16 | CC 19/20 (bpm-60)*100 high/low, 21 first loop downbeat, 31-38 halved (0-3) |
 | To device | 16 | CC 102 hold (x20 ms), 103 press %, 104 release % |
 | From FL | - | MIDI clock |
 

@@ -18,6 +18,9 @@ byte pressPct = DEFAULT_PRESS_PCT, releasePct = DEFAULT_RELEASE_PCT;
 // Track states, as sent by mobius/SimFeedback.msl
 const byte M_EMPTY = 0, M_REC = 1, M_DUB = 2, M_MUTE = 3, M_PLAY = 4, M_WAIT = 5;
 byte mode[8], pos[8];
+byte halved[8];    // 0 full, 1 half, 2 quarter, 3 smaller
+byte redoLeft[8];  // undos that can still be redone; a new action clears it
+const byte ONE_SHOT = 6, HUM = 7;  // tracks 7 and 8, counted from 0
 uint32_t recStart[8];
 bool fxSend[8], startMuted[8];
 byte fxChan[2];
@@ -110,6 +113,7 @@ void readMidi() {
       byte n = p.byte2, v = p.byte3;
       if (n >= 1 && n <= 8 && v <= M_WAIT) setMode(n - 1, v);
       else if (n >= 11 && n <= 18) pos[n - 11] = v;
+      else if (n >= 31 && n <= 38) halved[n - 31] = v;
       else if (n == 19) tempoHi = v;
       else if (n == 20) {  // low half; repeated every 2 s for a restarted FL
         uint16_t t = tempoHi * 128 + v;
@@ -178,12 +182,15 @@ void flash(byte group, CRGB color, byte kind = F_ONCE) {
 void clearTrack(byte i) {
   tapNote(i * 8 + N_RESET);
   startMuted[i] = false;
+  redoLeft[i] = 0;
   flash(i, CRGB(255, 0, 0), F_TWICE);
 }
 
 // Lengths and tempo are handled by mobius/scripts/P7Record.msl.
 void trackUp(byte i) {
   bool record = mode[i] == M_EMPTY || mode[i] == M_REC || mode[i] == M_WAIT;
+  // on the one-shot track, N_DUB plays the loop once and changes nothing
+  if (record || i != ONE_SHOT) redoLeft[i] = 0;
   tapNote(i * 8 + (record ? N_REC : N_DUB));
 }
 
@@ -195,16 +202,21 @@ void trackAction(byte i, byte d, bool hold) {
     flash(i, fxSend[i] ? CRGB(255, 80, 0) : CRGB(255, 255, 255));
   } else if (d == D_DOWN) {
     if (hold) clearTrack(i);
-    else {
+    else if (i != ONE_SHOT || mode[i] != M_MUTE) {  // one-shot Down only stops
       if (empty) startMuted[i] = !startMuted[i];
-      if (mode[i] == M_DUB) tapNote(i * 8 + N_DUB);  // stop overdub before muting
+      // stop overdub before muting (on track 8, P7Mute does it, without waiting)
+      if (mode[i] == M_DUB && i != HUM) tapNote(i * 8 + N_DUB);
       tapNote(i * 8 + N_MUTE);
     }
   } else if (d == D_LEFT && !empty) {
     tapNote(i * 8 + (hold ? N_HALVE : N_UNDO));
+    if (hold) redoLeft[i] = 0;
+    else if (redoLeft[i] < 16) redoLeft[i]++;
     if (hold) flash(i, CRGB::Black, F_HALVE);
     else flash(i, CRGB(130, 0, 255), F_TWICE);
-  } else if (d == D_RIGHT && !empty) {
+  } else if (d == D_RIGHT && !empty && (hold || redoLeft[i])) {
+    if (hold) redoLeft[i] = 0;
+    else redoLeft[i]--;
     tapNote(i * 8 + (hold ? N_DOUBLE : N_REDO));
     if (hold) flash(i, CRGB::Black, F_DOUBLE);
     else flash(i, CRGB(0, 200, 255), F_TWICE);
@@ -302,10 +314,14 @@ void render() {
       continue;
     }
     uint32_t len = 4UL * beatMs;
-    byte step = (m == M_REC ? (now - recStart[i]) % len * 8 / len : pos[i] / 16) + 1;
+    // halved loops use fewer LEDs: 2 = half, 1 = quarter, 1 blinking = smaller
+    byte h = m == M_REC ? 0 : halved[i];
+    byte used = h == 0 ? 4 : h == 1 ? 2 : 1;
+    if (h > 2 && now % 300 < 150) continue;
+    byte step = (m == M_REC ? (now - recStart[i]) % len * 8 / len : pos[i] * 2 * used / 128) + 1;
     CRGB base = m == M_REC ? CRGB(255, 0, 0) : m == M_DUB ? CRGB(255, 190, 0)
               : m == M_MUTE ? CRGB(0, 40, 255) : CRGB(0, 255, 70);
-    for (byte j = 0; j < 4; j++) {
+    for (byte j = 0; j < used; j++) {
       byte level = step >= 2 * j + 2 ? 255 : step == 2 * j + 1 ? 100 : 0;
       ring[j] = base;
       ring[j].nscale8(level).nscale8(m == M_MUTE ? 255 : pulse);
