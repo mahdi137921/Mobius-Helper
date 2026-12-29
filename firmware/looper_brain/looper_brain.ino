@@ -40,6 +40,7 @@ byte flashKind[10];
 uint32_t beatAt, lastTick;
 uint16_t beatMs = 600;
 byte ticks;
+byte sentTempo = 255;  // last tempo passed to FL
 
 uint16_t offAt[81];  // 64 transport stop, 65-72 first record, 73-80 make master
 byte potValue[16];
@@ -109,6 +110,7 @@ void readMidi() {
       byte n = p.byte2, v = p.byte3;
       if (n >= 1 && n <= 8 && v <= M_WAIT) setMode(n - 1, v);
       else if (n >= 11 && n <= 18) pos[n - 11] = v;
+      else if (n == 19 && v != sentTempo) { sentTempo = v; sendCC(80, v); }
       // settings: 102 hold (x20 ms), 103 press %, 104 release %
       else if (n == 102 && v >= 5) { holdMs = v * 20; saveSettings(); }
       else if (n == 103 && v >= 30 && v <= 100) { pressPct = v; saveSettings(); }

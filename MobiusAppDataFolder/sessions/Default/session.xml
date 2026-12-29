@@ -16,7 +16,7 @@
       <Value name="pluginInputPort" value="0" type="int" />
       <Value name="pluginOutputPort" value="0" type="int" />
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0" />
-      <Value name="recordUnit" value="bar" type="enum" ordinal="2" />
+      <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
     </ValueSet>
   </Track>
   <Track id="2" type="audio" name="2">
@@ -35,7 +35,7 @@
       <Value name="pluginInputPort" value="0" type="int" />
       <Value name="pluginOutputPort" value="1" type="int" />
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0" />
-      <Value name="recordUnit" value="bar" type="enum" ordinal="2" />
+      <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
     </ValueSet>
   </Track>
   <Track id="3" type="audio" name="3">
@@ -54,7 +54,7 @@
       <Value name="pluginInputPort" value="0" type="int" />
       <Value name="pluginOutputPort" value="2" type="int" />
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0" />
-      <Value name="recordUnit" value="bar" type="enum" ordinal="2" />
+      <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
     </ValueSet>
   </Track>
   <Track id="4" type="audio" name="4">
@@ -73,7 +73,7 @@
       <Value name="pluginInputPort" value="0" type="int" />
       <Value name="pluginOutputPort" value="3" type="int" />
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0" />
-      <Value name="recordUnit" value="bar" type="enum" ordinal="2" />
+      <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
     </ValueSet>
   </Track>
   <Track id="5" type="audio" name="5">
@@ -92,7 +92,7 @@
       <Value name="pluginInputPort" value="0" type="int" />
       <Value name="pluginOutputPort" value="4" type="int" />
       <Value name="recordStart" value="recordUnit" />
-      <Value name="recordUnit" value="bar" type="enum" ordinal="2" />
+      <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
     </ValueSet>
   </Track>
   <Track id="7" type="audio" name="6">
@@ -111,7 +111,7 @@
       <Value name="pluginInputPort" value="0" type="int" />
       <Value name="pluginOutputPort" value="5" type="int" />
       <Value name="recordStart" value="recordUnit" />
-      <Value name="recordUnit" value="bar" type="enum" ordinal="2" />
+      <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
     </ValueSet>
   </Track>
   <Track id="6" type="audio" name="7">
@@ -130,7 +130,7 @@
       <Value name="pluginInputPort" value="0" type="int" />
       <Value name="pluginOutputPort" value="6" type="int" />
       <Value name="recordStart" value="recordUnit" />
-      <Value name="recordUnit" value="bar" type="enum" ordinal="2" />
+      <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
     </ValueSet>
   </Track>
   <Track id="8" type="audio" name="8">
@@ -241,7 +241,7 @@
     <Value name="recordThreshold" value="0" type="enum" ordinal="0" />
     <Value name="recordThresholdEnable" value="true" type="bool" />
     <Value name="recordTransfer" value="off" type="enum" ordinal="0" />
-    <Value name="recordUnit" value="bar" type="enum" ordinal="2" />
+    <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
     <Value name="recordUnitFallback" value="none" type="enum" ordinal="0" />
     <Value name="resetMode" value="content" type="enum" ordinal="1" />
     <Value name="returnLocation" value="follow" type="enum" ordinal="0" />
@@ -275,13 +275,14 @@
     <Value name="transportClocks" value="false" type="bool" />
     <Value name="transportManualStart" value="true" type="bool" />
     <Value name="transportManualStop" value="true" type="bool" />
-    <Value name="transportMaxTempo" value="300" type="int" />
+    <Value name="transportMaxTempo" value="160" type="int" />
     <Value name="transportMidi" value="false" type="bool" />
-    <Value name="transportMinTempo" value="30" type="int" />
+    <Value name="transportMinTempo" value="80" type="int" />
     <Value name="transportRealignQuantize" value="cycle" type="enum" ordinal="1" />
     <Value name="transportStartQuantize" value="cycle" type="enum" ordinal="1" />
     <Value name="transportStopQuantize" value="cycle" type="enum" ordinal="1" />
     <Value name="transportStopQuantizeFallback" value="start" type="enum" ordinal="1" />
+    <Value name="transportTempo" value="90" />
     <Value name="unmuteQuantize" value="off" type="enum" ordinal="0" />
     <Value name="upgraded" value="true" type="bool" />
     <Value name="windowEdgeAmount" value="1" type="int" />

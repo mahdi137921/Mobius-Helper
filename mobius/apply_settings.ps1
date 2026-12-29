@@ -35,7 +35,7 @@ $default = $session.SelectSingleNode("/Session/ValueSet")
 $sets = @($default) + @($session.SelectNodes("/Session/Track/ValueSet"))
 foreach ($set in $sets) {
   Set-Value $set "externalSyncSource" "internal" "enum" 0   # Mobius transport, not FL
-  Set-Value $set "recordUnit" "bar" "enum" 2
+  Set-Value $set "recordUnit" "beat" "enum" 1              # 1 beat = 1/4 bar
   Set-Value $set "masterRequest" "false" "bool"            # the board picks the master
 }
 $free = $session.SelectSingleNode("/Session/Track[@id='8']/ValueSet")
@@ -51,6 +51,8 @@ Set-Value $default "resetMode" "content" "enum" 1
 Set-Value $default "loopCount" "1" "int"
 Set-Value $default "transportMidi" "false" "bool"
 Set-Value $default "transportClocks" "false" "bool"
+Set-Value $default "transportMinTempo" "80" "int"        # one octave, so the guess
+Set-Value $default "transportMaxTempo" "160" "int"       # cannot be half or double
 $session.Save($sessionPath)
 
 # ---------- system: instant mute, stick bindings ----------

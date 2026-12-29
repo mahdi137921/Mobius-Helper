@@ -118,7 +118,11 @@ def OnMidiMsg(event):
     if event.midiId != 0xB0 or event.midiChan != 1:
         return
     n = event.data1
-    if n in (20, 21):
+    if n == 80:  # Mobius tempo minus 60
+        event.handled = True
+        general.processRECEvent(midi.REC_Tempo, (event.data2 + 60) * 1000,
+                                midi.REC_Control | midi.REC_UpdateControl)
+    elif n in (20, 21):
         event.handled = True
         knob(n - 20, event.data2)
     elif 50 <= n <= 57:

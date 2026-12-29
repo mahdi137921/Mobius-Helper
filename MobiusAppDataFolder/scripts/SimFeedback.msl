@@ -20,4 +20,9 @@ in all {
 
   MidiOut("control" 15 trackNumber code)
   MidiOut("control" 15 (trackNumber + 10) pos)
+
+  // tempo for FL, sent once per run, offset by 60 to fit in 0-127
+  if trackNumber == 1 and syncTempo >= 60 and syncTempo <= 187 {
+    MidiOut("control" 15 19 (syncTempo - 60))
+  }
 }
