@@ -121,6 +121,7 @@ def set_tempo(millibpm):
     if millibpm == last_tempo:
         return
     last_tempo = millibpm
+    print("tempo received", millibpm / 1000)
     general.processRECEvent(midi.REC_Tempo, millibpm,
                             midi.REC_Control | midi.REC_UpdateControl)
 

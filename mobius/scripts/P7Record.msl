@@ -26,7 +26,8 @@ else if mode != "Record" {
   Record
 }
 else {
-  var beat = 2646000 / transportTempo
+  var minute = 2646000
+  var beat = minute / transportTempo
   var len = beat / 2
   if loopFrame > len { len = len * 2 }
   if loopFrame > len { len = len * 2 }
@@ -46,7 +47,11 @@ else {
   }
   else {
     // stop half a beat early; Mobius then ends exactly on the beat
-    var ms = (len - beat / 2 - loopFrame) * 1000 / 44100
+    var half = beat / 2
+    var remain = len - half
+    remain = remain - loopFrame
+    var ms = remain * 1000
+    ms = ms / 44100
     if ms > 0 { wait msec ms }
     if mode == "Record" { Record }
   }
