@@ -21,6 +21,17 @@ Status and open work: `PROJECT.md`.
 | 13 | Super hold Down on any of the 8 track sticks clears all. |
 | 14 | Reverse stays. Overdubbing in reverse is allowed. |
 
+## Halve, undo, redo (7s)
+
+- Halve keeps the **first** piece and repeats it to fill the loop. The loop length
+  never changes, so undo comes back in time. This replaces "keep the half you are
+  in" in `phase7_summary_v2.md`.
+- Halve, undo and redo happen at the next **loop start**, not the next beat.
+- Halve holds made while one is waiting add up (1/4, 1/8 ...) and undo as one step.
+- Smallest piece: about 1000 samples (23 ms), and at most six holds at once.
+- Undo and redo ignore a second press until the first has happened.
+- Mobius `Realign` is not used: the length never changes, so nothing needs moving.
+
 ## Effect colours (Q10)
 
 | Item | Delay (effect: purple) | Reverb (effect: blue) |

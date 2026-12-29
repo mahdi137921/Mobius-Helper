@@ -1,3 +1,28 @@
 #name P7Undo
-if mode != "Record" { wait cycle }
-Undo
+// Undo at the loop start. One halve is two layers (Divide, InstantMultiply).
+track variable waiting = 0
+
+if mode == "Record" {
+  Undo
+}
+else if waiting != loopFrames {
+  waiting = loopFrames
+  wait loop
+  wait msec 5
+  var before = loopFrames
+  var copies = cycleCount
+  Undo
+  wait last
+  // the loop got shorter: that was the top layer of a halve or a double
+  if copies > 1 and loopFrames < before {
+    Undo
+    wait last
+    // a halve is now back to full length. Anything else was a double.
+    if loopFrames != before {
+      Redo
+      wait last
+      if loopFrames == before { Undo }
+    }
+  }
+  waiting = 0
+}

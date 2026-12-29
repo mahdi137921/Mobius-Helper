@@ -34,6 +34,8 @@ One MIDI device shared by two apps (Windows MIDI Services, Windows 11 24H2 or la
 | `fl/device_LooperController.py` | Notes filter, tempo, FL restart, track FX, big sticks and knobs |
 | `mobius/SimFeedback.msl` | Reports track state and tempo every 0.1 s |
 | `mobius/scripts/` | Record (lengths, tempo), halve, double, undo, redo, reverse |
+| `patches/` | Latest patch for `.apply.py`; older ones are in git history |
+| `crash_tracelog.txt` | Mobius log from a crash, kept until the crash is fixed |
 | `mobius/apply_settings.ps1` | Writes settings, bindings, buttons and scripts into Mobius |
 | `MobiusAppDataFolder/` | Mobius configuration and logs |
 | `docs/` | `phase7.md` (decisions), `phase7_summary_v2.md` (full design) |
@@ -48,19 +50,30 @@ Live Mobius folder: `%LOCALAPPDATA%\Circular Labs\Mobius`.
 - 8 tracks on separate FL inserts.
 - Input from the box reaches FL and Mobius.
 - FL follows the Mobius transport tempo (whole BPM).
+- The lag after recording is gone. Recording with `P7Record` works.
 
-### Added in phase 7k, not tested
-- Tempo with decimals.
-- FL restarts on the first loop's downbeat.
-- `P7Record`: allowed lengths and first-loop tempo for sticks, UI button and R key.
+### Added, not tested
+- Tempo with decimals (7k, 7r).
+- FL restarts on the first loop's downbeat (7k).
+- Allowed lengths and first-loop tempo in `P7Record` (7k).
+- Halve, undo and redo that keep time (7s).
+
+### Known problems
+- The Mobius plugin crashes now and then, not only on undo; FL has crashed once.
+  Cause unknown. `crash_tracelog.txt` ends shortly after
+  `Reference to unresolved symbol me`: `P7Record` reads `me` inside `in all`.
+  This is a lead, not a proven cause.
+- Halving the tempo master makes Mobius recalculate the tempo from the shorter
+  cycle (`Refreshing tempo due to cycle length change`). Check after 7s.
 
 ### Next
-1. SuperConfig and Patcher.
-2. The rest of phase 7 (`docs/phase7.md`).
+1. Test 7s.
+2. The crash, starting with `me` in `P7Record`.
+3. SuperConfig and Patcher.
+4. The rest of phase 7 (`docs/phase7.md`).
 
 ### Not confirmed
-- Whether the lag after recording is gone.
-- Big sticks/knobs driving FL effects, muted record, halve/double timing.
+- Big sticks/knobs driving FL effects, muted record, double timing.
 
 ## 6. Hardware
 - 2 big knobs, 6 small knobs, 8 sliders, 10 4-way joysticks with push, 42 LEDs.
@@ -134,6 +147,10 @@ Send master sync on, External clock sync = none.
 - Mobius errors: `tracelog.txt` in the live Mobius folder.
 - Learned: scripts cannot read `syncTempo` (use `transportTempo`). Don't forward
   MIDI clock from the board back to FL.
+- MSL: don't start a calculation with a number or a bracket (the script fails to load).
+- MSL: after `wait cycle`, `loopFrame` can read as the loop's end, not 0.
+- `Divide` keeps the piece under the playhead. It and `InstantMultiply` take a
+  number, and each makes its own undo layer.
 
 ## 12. References
 - Mobius: https://mobius-looper.github.io/doc-main/

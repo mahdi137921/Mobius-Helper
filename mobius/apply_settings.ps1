@@ -50,6 +50,7 @@ Set-Value $default "syncStoppedRecord" "ignore" "enum" 1
 Set-Value $default "unmuteQuantize" "off" "enum" 0
 Set-Value $default "resetMode" "content" "enum" 1
 Set-Value $default "loopCount" "1" "int"
+Set-Value $default "maxRedo" "16" "int"                  # one halve takes two
 Set-Value $default "transportMidi" "false" "bool"
 Set-Value $default "transportClocks" "false" "bool"
 Set-Value $default "transportMinTempo" "80" "int"        # one octave, so the guess
