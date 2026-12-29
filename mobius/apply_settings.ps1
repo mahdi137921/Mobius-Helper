@@ -49,8 +49,8 @@ Set-Value $default "syncStoppedRecord" "ignore" "enum" 1
 Set-Value $default "unmuteQuantize" "off" "enum" 0
 Set-Value $default "resetMode" "content" "enum" 1
 Set-Value $default "loopCount" "1" "int"
-Set-Value $default "transportMidi" "true" "bool"
-Set-Value $default "transportClocks" "true" "bool"
+Set-Value $default "transportMidi" "false" "bool"
+Set-Value $default "transportClocks" "false" "bool"
 $session.Save($sessionPath)
 
 # ---------- system: instant mute, stick bindings ----------

@@ -94,12 +94,6 @@ void readMidi() {
     midiEventPacket_t p = MidiUSB.read();
     if (!p.header) return;
     uint32_t now = millis();
-    // pass Mobius clock, start, continue and stop on to FL
-    // (FL must NOT send master sync to this board, or the clock loops)
-    if (p.byte1 == 0xF8 || (p.byte1 >= 0xFA && p.byte1 <= 0xFC)) {
-      MidiUSB.sendMIDI({0x0F, p.byte1, 0, 0});
-      MidiUSB.flush();
-    }
     if (p.byte1 == 0xFA) ticks = 0;
     else if (p.byte1 == 0xF8) {
       if (now - lastTick < 5) continue;  // duplicate tick

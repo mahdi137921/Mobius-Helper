@@ -1,0 +1,271 @@
+*** 29 Dec 2026 5:26:35am ***
+Supervisor: Beginning Plugin Initialization
+Supervisor: Host FruityLoops
+Supervisor: Plugin type VST3
+Supervisor: Root path C:\Users\Crysys\AppData\Local\Circular Labs\Mobius
+Supervisor: OS Computer name Crysys-PC
+Supervisor: Simplfied Computer name Crysys-PC
+Supervisor: meter Start elapsed 2
+Symbolizer: Reading symbol file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\symbols.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\system.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\uiconfig.xml
+SymbolTable: 167 functions 222 parameters 0 scripts 0 objects
+Symboliszer: There are 164 parameters
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\static.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\devices.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\mobius.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\parameters.xml
+Supervisor: Loaded startup session Default
+Supervisor: meter Initialize symbols elapsed 12
+Supervisor: meter MainWindow elapsed 1
+MobiusShell::initialize
+MobiusKernel::initialize
+Mobius: object sizes
+  Layer: 256
+  Loop: 184
+  Track: 1448
+  Action: 632
+Mobius::initialize
+Mobius: MOS scriptOnly function overlap MidiOut
+Mobius::configureTracks Reconfiguring tracks
+Transport: Changing clock tempo
+Transport: Optimizing for same tempo
+Transport: Changing clock tempo
+Transport: Sending Stop during session load
+MobiusShell::installScripts
+Supervisor: meter Mobius elapsed 23
+Supervisor: meter Maintenance Thread elapsed 0
+Supervisor: meter Devices elapsed 0
+Supervisor: meter Display Update elapsed 0
+Parametizer::initialize
+Parametizer::install
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\SimF
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Do
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Ha
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Re
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Un
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Re
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+ERROR: BindingArgumentCompiler: Parameter override without matching symbol recordSyncThreshold
+Supervisor: meter Parameters elapsed 10
+Supervisor: Total startup time 48
+TaskMaster: Task ran to completion without suspending SnapshotStartup
+Supervisor::start finished
+Plugin busses at construction
+AudioStream: prepareToPlayPlugin first call
+AudioStream: prepareToPlayPlugin samplesPerBlock 256 sampleRate 44100
+AudioStream: releaseResources
+AudioStream: prepareToPlayPlugin
+AudioStream: prepareToPlayPlugin samplesPerBlock 256 sampleRate 44100
+MobiusPluginAudioProcessor::reset
+Supervisor: Mobius is late on a refresh request
+MobiusPluginAudioProcessorEditor: Constructing
+Supervisor::getPluginEditorComponent
+Supervisor: Mobius is late on a refresh request
+Plugin busses at first block
+Supervisor: Mobius is late on a refresh request
+MobiusKernel: Changing block size from 0 to 256
+HostAnalyzer: Time signature 4 / 4
+HostAnalyzer: New host tempo 90.000000
+HostAnalyzer: Changing unit length 29400
+Transport: Optimizing for same tempo
+Transport: Sending Stop during session load
+MidiAnalyzer: Unlocking on globalReset
+101 0: Track::reset
+201 0: Track::reset
+301 0: Track::reset
+401 0: Track::reset
+501 0: Track::reset
+601 0: Track::reset
+701 0: Track::reset
+801 0: Track::reset
+NotifierScript: Script resolved SimFeedback interval 100
+MobiusPluginAudioProcessor::reset
+Supervisor: Mobius is late on a refresh request
+MobiusPluginAudioProcessorEditor: Destructing
+Supervisor::closePluginEditor
+MobiusPluginAudioProcessorEditor: Constructing
+Supervisor::getPluginEditorComponent
+HostAnalyzer: Start
+ERROR: HostAnalyzer: Possible host loop of 1 beat or less
+SyncMaster: Host drift 10
+ERROR: HostAnalyzer: Transport loop detected
+101 -256: Function Record down
+101 -256: EventManager: Add event Record(Record) 0
+101 -256: Loop: Set mode play
+101 -256: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+SyncMaster: Host drift -16
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -112
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 10
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -48
+101 468992: Function Record down
+101 468992: Loop: prepareLoop: loop frames 469248 remaining 256
+101 468992: Layer: pending frames 256
+101 468992: Sync: Scheduled RecordStop at 469248
+101 468992: EventManager: Add event RecordStop(Record) 469248
+101 469216: Layer: Starting play fade in at 256
+ERROR: HostAnalyzer: Transport loop detected
+101 469216: E: RecordStop(Record) 469248
+101 469248: Loop: shift: playing 0, new record layer 1
+101 0: Loop: Set mode play
+101 0: Layer: Applying fade out before frame 469248
+Transport: Connecting to 1
+Transport: Changing clock tempo
+SyncMaster: Host drift 10
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 10
+201 -256: Function Record down
+201 -256: EventManager: Add event Record(Record) 0
+201 -256: Loop: Set mode play
+ERROR: SyncRecorder: Potential startPad anomoly
+ERROR: SyncRecorder: Unusual startPad adjustment
+ERROR: HostAnalyzer: Transport loop detected
+201 -96: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+201 114432: Function Record down
+201 114432: Sync: Added pulsed RecordStop
+201 114432: EventManager: Add pending event RecordStop(Record) 117312
+SyncMaster: Host drift -80
+201 117312: Sync: Stopping after 1 goal units reached
+201 117312: Loop: prepareLoop: loop frames 117312 remaining 0
+201 117312: Sync: Activating RecordStop at 117312 frames
+201 117312: E: RecordStop(Record) 117312
+201 117312: Loop: shift: playing 2, new record layer 3
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 117312
+201 192: Layer: Starting play fade in at 512
+ERROR: HostAnalyzer: Transport loop detected
+301 -256: Function Record down
+301 -256: EventManager: Add event Record(Record) 0
+301 -256: Loop: Set mode play
+ERROR: SyncRecorder: Potential startPad anomoly
+ERROR: SyncRecorder: Unusual startPad adjustment
+301 -256: E: Record(Record) 0
+301 0: Loop: Set mode record
+301 0: Layer: Starting record fade in
+301 25856: Function Record down
+301 25856: Sync: Added pulsed RecordStop
+301 25856: EventManager: Add pending event RecordStop(Record) 117312
+SyncMaster: Host drift 10
+ERROR: HostAnalyzer: Transport loop detected
+301 117312: Sync: Stopping after 1 goal units reached
+301 117312: Loop: prepareLoop: loop frames 117312 remaining 0
+301 117312: Sync: Activating RecordStop at 117312 frames
+301 117312: E: RecordStop(Record) 117312
+301 117312: Loop: shift: playing 4, new record layer 5
+301 0: Loop: Set mode play
+301 0: Layer: Applying fade out before frame 117312
+301 12: Layer: Starting play fade in at 512
+SyncMaster: Host drift -16
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -112
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 10
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -48
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 10
+ERROR: HostAnalyzer: Transport loop detected
+101 165376: Function SelectTrack down
+SyncMaster: Host drift 10
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -80
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 10
+ERROR: HostAnalyzer: Transport loop detected
+HostAnalyzer: Stop
+Transport: Changing clock tempo
+Transport: Sending Stop during session load
+MidiAnalyzer: Unlocking on globalReset
+101 99584: Track::reset
+101 99584: Layer: Capture fade tail, 128 frames at 100096
+101 99584: Loop: Set mode reset
+Transport: Disconnecting from 1
+201 98944: Track::reset
+201 98944: Layer: Capture fade tail, 128 frames at 99456
+201 98944: Loop: Set mode reset
+301 42432: Track::reset
+301 42432: Layer: Capture fade tail, 128 frames at 42944
+301 42432: Loop: Set mode reset
+401 -256: Track::reset
+501 -256: Track::reset
+601 -256: Track::reset
+701 -256: Track::reset
+801 -256: Track::reset
+MobiusPluginAudioProcessorEditor: Destructing
+Supervisor::closePluginEditor
+MobiusPluginAudioProcessor::reset
+MobiusPluginAudioProcessor::reset
+AudioStream: releaseResources
+AudioStream: releaseResources
+Supervisor::shutdown
+Supervisor: Stopping maintenance thread
+AudioStream: Ending audio callback statistics:
+  prepareToPlay 2
+  getNextAudioBlock 0
+  releaseResources 3
+Supervisor: Stopping Mobius engine
+MobiusShell: Destructing
+AudioPool: 23 buffers allocated, 23 in the pool, 0 in use
+MobiusKernel: Destructing
+Mobius: Destructing
+EventPool: 1 allocated, 1 in the pool, 0 in use
+EventPool: Destructing
+ObjectPool TrackEvent: Created 20 Pool 20 Min 20 Extensions 0 Size 160
+ObjectPool MidiFragment: Created 20 Pool 20 Min 20 Extensions 0 Size 152
+ObjectPool MidiSegment: Created 20 Pool 20 Min 20 Extensions 0 Size 168
+ObjectPool MidiLayer: Created 20 Pool 20 Min 20 Extensions 0 Size 112
+ObjectPool MidiSequence: Created 20 Pool 20 Min 20 Extensions 0 Size 96
+ObjectPool MidiEvent: Created 20 Pool 20 Min 20 Extensions 0 Size 104
+ObjectPool Notification: Created 20 Pool 20 Min 20 Extensions 0 Size 64
+ObjectPool ActionArgument: Created 20 Pool 20 Min 18 Extensions 0 Size 368
+ObjectPool UIAction: Created 20 Pool 20 Min 18 Extensions 0 Size 728
+AudioPool: Destructing
+KernelCommunicator: statistics
+  Created 20 available 0
+  min pool 17
+  max shell 0
+  max kernel 3
+Total shell sends 18
+Total kernel sends 0
+Supervisor: Shutdown finished
+MslEnvironment: destructing
+MslObjectPool MslProcess: Created 20 Pool 20 Min 20 Extensions 0 Size 136
+MslObjectPool MslMessage: Created 20 Pool 20 Min 20 Extensions 0 Size 144
+MslPools: destructing
+MslPools: object sizes
+  MslValue: 288
+  MslError: 216
+  MslResult: 104
+  MslBinding: 160
+  MslStack: 152
+  MslSession: 288
+MslPools: created/requested/returned/deleted/pooled
+  values: 24 320259 320259 24
+  errors: 0 0 0 0
+  results: 0 0 0 0
+  bindings: 3 19771 19771 3
+  stacks: 15 488218 488218 15
+  sessions: 1 1163 1163 1
+MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
+MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48

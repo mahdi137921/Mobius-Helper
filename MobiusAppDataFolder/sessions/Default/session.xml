@@ -272,11 +272,11 @@
     <Value name="trackName" value="Loop" />
     <Value name="transportBarsPerLoop" value="1" type="int" />
     <Value name="transportBeatsPerBar" value="4" type="int" />
-    <Value name="transportClocks" value="true" type="bool" />
+    <Value name="transportClocks" value="false" type="bool" />
     <Value name="transportManualStart" value="true" type="bool" />
     <Value name="transportManualStop" value="true" type="bool" />
     <Value name="transportMaxTempo" value="300" type="int" />
-    <Value name="transportMidi" value="true" type="bool" />
+    <Value name="transportMidi" value="false" type="bool" />
     <Value name="transportMinTempo" value="30" type="int" />
     <Value name="transportRealignQuantize" value="cycle" type="enum" ordinal="1" />
     <Value name="transportStartQuantize" value="cycle" type="enum" ordinal="1" />
