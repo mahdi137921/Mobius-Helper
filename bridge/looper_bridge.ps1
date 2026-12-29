@@ -10,12 +10,15 @@ if (-not $Test) {
   Set-Content $log "started $(Get-Date)"
 }
 
+# a failed log write must never break the connection
+function Write-Log($line) { try { Add-Content $log $line } catch {} }
+
 $script:lastSaid = ""
 function Say($text) {
   if ($text -eq $script:lastSaid) { return }
   $script:lastSaid = $text
   Write-Host $text
-  if (-not $Test) { Add-Content $log "$(Get-Date -Format T) $text" }
+  if (-not $Test) { Write-Log "$(Get-Date -Format T) $text" }
 }
 
 function Test-Wanted { $Test -or [bool](Get-Process -Name FL64 -ErrorAction SilentlyContinue) }
@@ -98,12 +101,12 @@ while ($true) {
       if ($out.BytesToRead) {
         $text = $out.ReadExisting()
         if ($Test) { Write-Host -NoNewline $text }
-        else { Add-Content $log $text.TrimEnd() }
+        else { Write-Log $text.TrimEnd() }
       }
       if ($Test -and [Console]::KeyAvailable -and [Console]::ReadKey($true).KeyChar -eq 'r') { $out.Write("r") }
       if (($now - $checked).TotalSeconds -gt 1) {
         $checked = $now
-        if (-not $Test) { Add-Content $log "$(Get-Date -Format T) inputBytes=$rx slowestWrite=$slow ms" }
+        if (-not $Test) { Write-Log "$(Get-Date -Format T) inputBytes=$rx slowestWrite=$slow ms" }
         $rx = 0; $slow = 0
         if (-not (Test-Wanted)) { break }
       }

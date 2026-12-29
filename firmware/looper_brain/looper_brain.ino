@@ -426,7 +426,8 @@ void loop() {
     Serial.print(F("# up=")); Serial.print(now / 1000);
     Serial.print(F(" midiIn=")); Serial.print(midiIn);
     Serial.print(F(" midiOut=")); Serial.print(midiOut);
-    Serial.print(F(" worstLoopMs=")); Serial.println(worst);
+    Serial.print(F(" worstLoopMs=")); Serial.print(worst);
+    Serial.print(F(" tempoFromMobius=")); Serial.println(tempoAt ? sentTempo + 60 : 0);
     worst = midiIn = midiOut = 0;
   }
 }

@@ -119,6 +119,7 @@ def set_tempo(bpm):
     if bpm == last_tempo:
         return
     last_tempo = bpm
+    print("set tempo", bpm)
     general.processRECEvent(midi.REC_Tempo, bpm * 1000,
                             midi.REC_Control | midi.REC_UpdateControl)
 
@@ -130,6 +131,7 @@ def OnMidiMsg(event):
     if event.midiId != 0xB0 or event.midiChan != 1:
         return
     n = event.data1
+    print("cc", n, event.data2)
     if n == 80:  # Mobius tempo minus 60
         event.handled = True
         set_tempo(event.data2 + 60)
