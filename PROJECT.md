@@ -89,7 +89,7 @@ Live Mobius folder: `%LOCALAPPDATA%\Circular Labs\Mobius`.
 - FL gets its tempo from the first loop only.
 
 ### Next
-1. Test 7ah, then config mode. The crash is parked until section 13.
+1. Test 7ai, then config mode. The crash is parked until section 13.
 2. Second half of phase 7: full config mode, then SuperConfig and track bus.
 
 ### Not confirmed

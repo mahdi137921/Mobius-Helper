@@ -7,10 +7,32 @@ if mode == "Record" {
 }
 else if waiting != loopFrames {
   waiting = loopFrames
-  wait loop
-  wait msec 5
+  // wait for the end of the current piece (the board sets how many there are)
+  var piece = loopFrames / windowEdgeAmount
+  var past = 0
+  var t = piece * 64
+  if t <= loopFrame { past = t }
+  t = past + piece * 32
+  if t <= loopFrame { past = t }
+  t = past + piece * 16
+  if t <= loopFrame { past = t }
+  t = past + piece * 8
+  if t <= loopFrame { past = t }
+  t = past + piece * 4
+  if t <= loopFrame { past = t }
+  t = past + piece * 2
+  if t <= loopFrame { past = t }
+  t = past + piece
+  if t <= loopFrame { past = t }
+  var gap = past + piece
+  gap = gap - loopFrame
+  var ms = gap / 441
+  ms = ms * 10
+  ms = ms + 10
+  wait msec ms
   var before = loopFrames
   var copies = cycleCount
+  var here = loopFrame
   Undo
   wait last
   var told = 0
@@ -30,6 +52,7 @@ else if waiting != loopFrames {
   if copies > 1 and loopFrames > 0 and loopFrames < before {
     MidiOut("control" 15 (trackNumber + 40) 0)
   }
+  if told == 100 { Move(here) }
   MidiOut("control" 15 (trackNumber + 70) told)
   waiting = 0
 }

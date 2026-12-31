@@ -26,7 +26,9 @@ Status and open work: `PROJECT.md`.
 - Halve keeps the **first** piece and repeats it to fill the loop. The loop length
   never changes, so undo comes back in time. This replaces "keep the half you are
   in" in `phase7_summary_v2.md`.
-- Halve, undo and redo happen at the next **loop start**, not the next beat.
+- Halve, undo and redo happen at the end of the current **piece** (7ai): the whole
+  loop when not halved, half of it after one halve, and so on. Timed by our
+  scripts, so no `wait loop`. After halve then double, it is the audio's repeat.
 - Halve holds made while one is waiting add up (1/4, 1/8 ...) and undo as one step.
 - Smallest piece: about 1000 samples (23 ms), and at most six holds at once.
 - Undo and redo ignore a second press until the first has happened.
@@ -101,6 +103,15 @@ record, big stick hold actions, visualizer (phase 8).
 - Up again while a record stop is rounding up swaps the target: overdub, play,
   overdub ...
 - Ring ease is not built yet (SuperConfig).
+
+## Rules for the rest of phase 7
+
+- Everything that waits for a grid point uses the same ring blink as undo/halve.
+- Action grid with **Bar**: Mobius's Quantize has no bar, so time it in our
+  scripts, like the piece wait.
+- Fallback if our timing is ever dropped: Mobius only offers loop, cycle (one
+  beat = 1/4 bar on synced loops) and subcycle (quarter beat = 1/16 bar). 1/2 bar
+  and 1/8 bar waits would be lost; use 1 beat.
 
 ## Notes for the track bus
 

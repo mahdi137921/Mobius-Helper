@@ -12,9 +12,29 @@ if mode != "Record" and loopFrames > 0 {
   else {
     waiting = loopFrames
     presses = 1
-    wait loop
-    // step just past the loop point, so Divide takes the first piece
-    wait msec 5
+    // wait for the end of the current piece (the board sets how many there are)
+    var piece = loopFrames / windowEdgeAmount
+    var past = 0
+    var t = piece * 64
+    if t <= loopFrame { past = t }
+    t = past + piece * 32
+    if t <= loopFrame { past = t }
+    t = past + piece * 16
+    if t <= loopFrame { past = t }
+    t = past + piece * 8
+    if t <= loopFrame { past = t }
+    t = past + piece * 4
+    if t <= loopFrame { past = t }
+    t = past + piece * 2
+    if t <= loopFrame { past = t }
+    t = past + piece
+    if t <= loopFrame { past = t }
+    var gap = past + piece
+    gap = gap - loopFrame
+    var ms = gap / 441
+    ms = ms * 10
+    ms = ms + 10
+    wait msec ms
     if loopFrames > 0 {
       var cut = 2
       if presses >= 2 { cut = cut * 2 }
@@ -28,10 +48,12 @@ if mode != "Record" and loopFrames > 0 {
       // do not cut below 1000 samples (about 23 ms)
       var told = 0
       if size > 1000 {
+        var here = loopFrame
         Divide(copies)
         wait last
         InstantMultiply(copies)
         wait last
+        Move(here)
         told = presses
         if told > 6 { told = 6 }
       }

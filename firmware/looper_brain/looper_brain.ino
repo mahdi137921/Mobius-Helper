@@ -57,7 +57,8 @@ byte dubQ = 3;            // overdub waits for: 0 nothing, 1 subcycle, 2 cycle, 
 uint32_t recDue[8];       // Record note waiting to be sent
 byte doubled[8];          // how many times each loop was doubled
 byte halves[8][17], halfAt[8];  // halve history: halves[i][halfAt[i]] = halved now
-uint32_t halveDue[8];
+uint32_t actDue[8];             // halve, undo or redo waiting to be sent
+byte actNote[8];
 uint32_t pendAt[8];             // action Mobius has not done yet (0 = none)
 CRGB pendColor[8];              // the ring blinks with this meanwhile
 bool pendMode[8];               // true: a state change ends the wait
@@ -128,6 +129,13 @@ void actionDone(byte i, byte v) {
   else if (v == 101 && halfAt[i] < 16) halfAt[i]++;
 }
 
+// tell Mobius how many pieces the loop has, then send the action 10 ms later
+void queueAct(byte i, byte action, byte h) {
+  sendNote(6, i * 8 + (h ? min(h + doubled[i], 7) : 0));
+  actNote[i] = action;
+  actDue[i] = millis() + 10;
+}
+
 // ---------- MIDI in ----------
 void saveSettings() {
   EEPROM.update(0, 0x4D);
@@ -158,7 +166,8 @@ void setMode(byte i, byte v) {
   }
   mode[i] = v;
   if (v == M_EMPTY) {
-    doubled[i] = halfAt[i] = halves[i][0] = 0;
+    doubled[i] = halfAt[i] = 0;
+    memset(halves[i], 0, sizeof(halves[i]));
     pendAt[i] = 0;
   }
 }
@@ -345,18 +354,21 @@ void trackAction(byte i, byte d, bool hold) {
   } else if (d == D_LEFT && !empty) {
     if (hold) {
       redoLeft[i] = 0;
-      byte h = halves[i][halfAt[i]];
-      sendNote(6, i * 8 + (h ? min(h + doubled[i], 7) : 0));  // pieces in the loop now
-      halveDue[i] = millis() + 10;
+      queueAct(i, N_HALVE, halves[i][halfAt[i]]);
     } else {
-      tapNote(i * 8 + N_UNDO);
+      queueAct(i, N_UNDO, halves[i][halfAt[i]]);
       if (redoLeft[i] < 16) redoLeft[i]++;
     }
     if (mode[i] != M_REC) pend(i, hold ? CRGB(255, 255, 255) : CRGB(130, 0, 255), false);
   } else if (d == D_RIGHT && !empty && (hold || redoLeft[i])) {
     if (hold) redoLeft[i] = 0;
     else redoLeft[i]--;
-    tapNote(i * 8 + (hold ? N_DOUBLE : N_REDO));
+    if (hold) tapNote(i * 8 + N_DOUBLE);
+    else {  // redoing a halve waits on the halved piece
+      byte h = halves[i][halfAt[i]];
+      if (halfAt[i] < 16) h = max(h, halves[i][halfAt[i] + 1]);
+      queueAct(i, N_REDO, h);
+    }
     if (mode[i] != M_REC) pend(i, hold ? CRGB(255, 255, 255) : CRGB(0, 200, 255), false);
   }
 }
@@ -596,9 +608,9 @@ void loop() {
       recDue[i] = 0;
       tapNote(i * 8 + N_REC);
     }
-    if (halveDue[i] && (int32_t)(millis() - halveDue[i]) >= 0) {
-      halveDue[i] = 0;
-      tapNote(i * 8 + N_HALVE);
+    if (actDue[i] && (int32_t)(millis() - actDue[i]) >= 0) {
+      actDue[i] = 0;
+      tapNote(i * 8 + actNote[i]);
     }
   }
   releaseNotes();
