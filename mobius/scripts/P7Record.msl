@@ -52,8 +52,8 @@ var ending = 0
 if mode != "Record" and mode != "Synchronize" {
   take = take + 1
   var mytake = take
-  if loose == 1 { recordUnit = "none" }
-  else { recordUnit = "beat" }
+  if loose == 1 { syncSource = "none" }
+  else { syncSource = "transport" }
   Record
 
   // preset length: stop by itself
@@ -111,7 +111,7 @@ if ending == 2 {
 }
 else if ending == 1 {
   if trackNumber >= 7 {
-    recordUnit = "none"
+    syncSource = "none"
     Record
     // one-shot: stay quiet until it is played
     if trackNumber == 7 {
@@ -121,10 +121,11 @@ else if ending == 1 {
   }
   else if lead == 1 {
     // first loop: sets the tempo, then restarts FL on its downbeat
-    recordUnit = "none"
+    syncSource = "none"
     Record
     wait last
-    TransportMaster(trackNumber)
+    SyncMasterTransport(trackNumber)
+    SyncMasterTrack(trackNumber)
     // wait until just after the next loop start, timed instead of "wait loop",
     // which is where Mobius hung in both traces
     var gap = loopFrames - loopFrame

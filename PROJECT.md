@@ -71,6 +71,7 @@ Live Mobius folder: `%LOCALAPPDATA%\Circular Labs\Mobius`.
 - No features are to be removed to work around it.
 - 29 Dec, two traces: Mobius hung right as `P7Record` resumed from `wait loop`
   after the first loop. 7x times that wait with `wait msec` instead. Not proven.
+- Trying Mobius build 45 (7ab): old sync settings, no padded recording.
 - FL gets its tempo from the first loop only.
 
 ### Next

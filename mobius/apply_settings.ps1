@@ -42,6 +42,10 @@ foreach ($set in $sets) {
   Set-Value $set "masterRequest" "false" "bool"            # the board picks the master
   Set-Value $set "recordStart" "recordUnit" "enum" 0       # Free Start off
   Set-Value $set "recordAlign" "pad" "enum" 0
+  Set-Value $set "syncSource" "transport" "enum" 1     # build 45: follow the Mobius transport
+  Set-Value $set "syncUnit" "beat" "enum" 0            # on beats
+  Set-Value $set "trackSyncUnit" "loop" "enum" 2
+  Set-Value $set "switchQuantize" "off" "enum" 0       # 45 has no "beat" here
   Set-Value $set "quantize" "loop" "enum" 3                # Overdub waits for the loop (default)
 }
 $free = $session.SelectSingleNode("/Session/Track[@id='8']/ValueSet")
@@ -113,8 +117,8 @@ foreach ($t in 0..5) { Set-Binding ($t * 8 + 2) "P7Mute" ($t + 1) }
 # one-line setting scripts, sent by the board on MIDI channel 3
 $settings = @{}
 for ($n = 0; $n -le 10; $n++) { $settings["P7Len$n"] = "slipTime = $n" }
-$settings["P7Slip0"] = 'recordStart = "recordUnit"'
-$settings["P7Slip1"] = 'recordStart = "leaderSubcycle"'
+$settings["P7Slip0"] = 'trackSyncUnit = "loop"'       # Free Start off
+$settings["P7Slip1"] = 'trackSyncUnit = "subcycle"'   # Free Start on
 $q = 0   # what overdub waits for
 foreach ($v in "off", "subcycle", "cycle", "loop") { $settings["P7Q$q"] = "quantize = `"$v`""; $q++ }
 for ($t = 0; $t -lt 8; $t++) {
