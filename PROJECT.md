@@ -38,8 +38,8 @@ One MIDI device shared by two apps (Windows MIDI Services, Windows 11 24H2 or la
 | `firmware/looper_brain/` | Pro Micro #2: USB MIDI, gestures, LEDs. `config.h` = calibration |
 | `firmware/input_board/` | Pro Micro #1: scans controls |
 | `bridge/` | Temporary: passes #1 data to #2 while FL runs; installer |
-| `fl/device_LooperController.py` | Notes filter, tempo, FL restart, track FX, big sticks and knobs |
-| `mobius/SimFeedback.msl` | Reports state, position, cycle count every 0.1 s. Keep it tiny |
+| `fl/device_LooperController.py` | Notes filter, tempo, FL restart, track FX, big sticks and knobs, SimFeedback trigger |
+| `mobius/SimFeedback.msl` | Reports state, position, cycle count when the FL script asks (0.1 s). Keep it tiny |
 | `mobius/scripts/` | Record (lengths, tempo), halve, double, undo, redo, reverse |
 | `patches/` | Latest patch for `.apply.py`; older ones in `Patches_Backup/` (not in git) |
 | `Developer.Message.md` | Crash report to send to the Mobius developer |
@@ -80,6 +80,7 @@ Live Mobius folder: `%LOCALAPPDATA%\Circular Labs\Mobius`.
 - 31 Dec: record did nothing because the live `symbols.xml` had no `recordUnit`.
   Fix: reinstall build 47. `apply_settings.ps1` now checks for this.
 - FL sees only Bypass as a Mobius plugin parameter.
+- 7ad: SimFeedback is run by the FL script, not `#meta periodic`. Being tested.
 - FL gets its tempo from the first loop only.
 
 ### Next
@@ -122,6 +123,7 @@ Ring order: lower left, top left, top right, lower right.
 | To Mobius | 4 | Note (track-1)*4 + overdub quantize: off, subcycle, cycle, loop |
 | To device | 16 | CC 102 hold (x20 ms), 103 press %, 104 release % |
 | From FL | - | MIDI clock |
+| FL to Mobius | 5 | Note 60 every 0.1 s runs SimFeedback. MIDI Out channel "Mobius Trigger", port 10, same as the Mobius wrapper input port |
 
 Big stick CC order: Up, Down, Left, Right, Push, Push hold.
 

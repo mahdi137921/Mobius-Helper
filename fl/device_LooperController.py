@@ -1,6 +1,9 @@
 # name=Looper Controller
 # Keeps FL from playing the looper notes, switches each track between its dry
 # and FX route, and drives the effects from the two big sticks and big knobs.
+import time
+
+import channels
 import general
 import midi
 import mixer
@@ -130,6 +133,25 @@ def restart():
     # start FL from the top, on the loop's downbeat
     transport.stop()
     transport.start()
+
+
+TRIGGER_NAME = "Mobius Trigger"  # a MIDI Out channel in the Channel rack
+TRIGGER_NOTE = 60
+last_report = 0.0
+
+
+def OnIdle():
+    # ask Mobius for the LED data every 0.1 s
+    global last_report
+    now = time.time()
+    if now - last_report < 0.1:
+        return
+    last_report = now
+    for i in range(channels.channelCount(True)):
+        if channels.getChannelName(i, True) == TRIGGER_NAME:
+            channels.midiNoteOn(i, TRIGGER_NOTE, 0)    # end the last note
+            channels.midiNoteOn(i, TRIGGER_NOTE, 100)
+            return
 
 
 def OnMidiMsg(event):

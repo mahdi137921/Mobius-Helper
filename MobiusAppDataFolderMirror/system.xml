@@ -230,6 +230,7 @@
       <Binding trigger="note" value="29" channel="4" symbol="P7Q1" scope="8" />
       <Binding trigger="note" value="30" channel="4" symbol="P7Q2" scope="8" />
       <Binding trigger="note" value="31" channel="4" symbol="P7Q3" scope="8" />
+      <Binding trigger="note" value="60" channel="5" symbol="SimFeedback" />
     </BindingSet>
   </BindingSets>
   <GroupDefinitions>

@@ -18,6 +18,9 @@ MslSession: Reference to unresolved symbol lead    (lead is declared)
 MslSession: Missing operand
 MidiOut: Invalid status 15
 Freeing event still on a list
+MslSession: Missing arguments
+MslPools: Lingering bindings in pooled stack
+MslPools: Lingering inList in pooled stack
 ```
 
 It still happens after removing all variables from the periodic script, and after

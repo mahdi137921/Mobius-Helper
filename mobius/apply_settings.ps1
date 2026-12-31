@@ -64,8 +64,7 @@ Set-Value $shot "masterAcceptance" "never" "enum" 4
 Set-Value $shot "leaderAcceptance" "never" "enum" 4
 Set-Value $shot "quantize" "off" "enum" 0
 
-$feedback = if ($NoFeedback) { "" } else { "SimFeedback" }
-Set-Value $default "periodicScriptHigh" $feedback
+Set-Value $default "periodicScriptHigh" ""   # the FL script triggers SimFeedback
 
 Set-Value $default "recordThreshold" "0" "enum" 0
 Set-Value $default "syncStoppedRecord" "ignore" "enum" 1
@@ -136,6 +135,10 @@ for ($n = 65; $n -le 80; $n++) {   # bindings the board no longer uses
 }
 $key = $base.SelectSingleNode("Binding[@trigger='key'][@value='82']")
 if ($key) { $key.SetAttribute("symbol", "P7Record") }
+Set-Binding 60 "SimFeedback" 0 5   # sent by the FL script
+if ($NoFeedback) {
+  foreach ($b in @($base.SelectNodes("Binding[@channel='5'][@value='60']"))) { [void]$base.RemoveChild($b) }
+}
 # left over from 7z
 foreach ($b in @($base.SelectNodes("Binding[@symbol='P7Report']"))) { [void]$base.RemoveChild($b) }
 $system.Save($systemPath)

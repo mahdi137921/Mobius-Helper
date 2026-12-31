@@ -1,7 +1,7 @@
 #name SimFeedback
-#meta periodic 1
 
-// every 0.1 s, report each track on MIDI channel 16 (15 counting from 0)
+// run every 0.1 s by a note from the FL script (channel 5, note 60)
+// reports each track on MIDI channel 16 (15 counting from 0)
 // CC 1-8 = state, CC 11-18 = loop position, CC 31-38 = cycle count
 // state: 0 empty, 1 record, 2 overdub, 3 mute, 4 play, 5 waiting
 // NO VARIABLES here: the trace showed Mobius losing "pos" just before a hang.
