@@ -1,0 +1,4 @@
+#name P7Mute
+// Track 8 only: stop overdubbing at once, then mute or unmute.
+OverdubOff
+Mute

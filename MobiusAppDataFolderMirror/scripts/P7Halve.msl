@@ -1,0 +1,38 @@
+#name P7Halve
+// At the next loop start: keep the FIRST piece and repeat it to fill the loop.
+// The loop length never changes, so the position cannot slip.
+// Holds made while waiting add up: 1/4, 1/8 ...
+track variable waiting = 0
+track variable presses = 0
+
+if mode != "Record" and loopFrames > 0 {
+  if waiting == loopFrames {
+    presses = presses + 1
+  }
+  else {
+    waiting = loopFrames
+    presses = 1
+    wait loop
+    // step just past the loop point, so Divide takes the first piece
+    wait msec 5
+    if loopFrames > 0 {
+      var cut = 2
+      if presses >= 2 { cut = cut * 2 }
+      if presses >= 3 { cut = cut * 2 }
+      if presses >= 4 { cut = cut * 2 }
+      if presses >= 5 { cut = cut * 2 }
+      if presses >= 6 { cut = cut * 2 }
+      // cycleCount = how many copies an earlier halve left in the loop
+      var copies = cycleCount * cut
+      var size = loopFrames / copies
+      // do not cut below 1000 samples (about 23 ms)
+      if size > 1000 {
+        Divide(copies)
+        wait last
+        InstantMultiply(copies)
+        wait last
+      }
+    }
+    waiting = 0
+  }
+}

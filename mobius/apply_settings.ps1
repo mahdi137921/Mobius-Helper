@@ -1,5 +1,5 @@
 # Writes the looper settings into the real Mobius folder. Close FL first.
-# A backup of every file it changes is made in that folder.
+# A backup of every file it changes is made in the Backups subfolder.
 # -NoFeedback turns SimFeedback off, to test whether it causes the crash
 param([string]$Mobius = (Join-Path $env:LOCALAPPDATA "Circular Labs\Mobius"),
       [switch]$NoFeedback)
@@ -10,7 +10,10 @@ $sessionPath = Join-Path $Mobius "sessions\Default\session.xml"
 $systemPath = Join-Path $Mobius "system.xml"
 $registryPath = Join-Path $Mobius "scripts.xml"
 $uiPath = Join-Path $Mobius "uiconfig.xml"
-$backup = Join-Path $Mobius ("backup_" + (Get-Date -Format yyyyMMdd_HHmmss))
+
+$backupDir = Join-Path $Mobius "Backups"
+$backup = Join-Path $backupDir ("backup_" + (Get-Date -Format yyyyMMdd_HHmmss))
+New-Item -ItemType Directory -Force $backupDir | Out-Null
 New-Item -ItemType Directory $backup | Out-Null
 Copy-Item $sessionPath, $systemPath, $registryPath, $uiPath $backup
 
@@ -175,5 +178,7 @@ foreach ($name in $settings.Keys) {
   }
 }
 $registry.Save($registryPath)
+
+& (Join-Path $PSScriptRoot "mirror_appdata.ps1") -Mobius $Mobius
 
 "Done. Backup: $backup"

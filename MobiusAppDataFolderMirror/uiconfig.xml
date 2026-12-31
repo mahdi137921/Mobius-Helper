@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<UIConfig windowWidth="1200" windowHeight="842" activeButtonSet="Default"
+<UIConfig windowWidth="1008" windowHeight="800" activeButtonSet="Default"
           activeLayout="Default">
   <Layout name="Default">
     <Element name="ModeElement" x="688" y="182"/>
     <Element name="BeatersElement" x="514" y="132"/>
     <Element name="LoopMeterElement" x="454" y="179"/>
     <Element name="CounterElement" x="456" y="90"/>
-    <Element name="FloatingStripElement" x="1095" y="23"/>
+    <Element name="FloatingStripElement" x="19" y="211"/>
     <Element name="ParametersElement" x="12" y="34"/>
     <Element name="AudioMeterElement" x="456" y="259"/>
     <Element name="LayerElement" x="436" y="288"/>
@@ -36,7 +36,7 @@
   <ButtonSet name="Default">
     <Button action="GlobalReset"/>
     <Button action="Reset"/>
-    <Button action="Record"/>
+    <Button action="P7Record"/>
     <Button action="AutoRecord"/>
     <Button action="Overdub"/>
     <Button action="Undo"/>
@@ -46,7 +46,7 @@
     <Button action="Reverse"/>
   </ButtonSet>
   <Properties>
-    <Property name="mainWindow" value="0,0,1200,842"/>
+    <Property name="mainWindow" value="0,0,1008,800"/>
     <Property name="scriptWindow" value="20,40,400,800"/>
   </Properties>
 </UIConfig>

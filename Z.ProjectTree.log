@@ -25,23 +25,45 @@ Mobius-Helper/
 │       └── looper_brain.ino
 ├── fl/
 │   └── device_LooperController.py
-├── led_receiver/
 ├── mobius/
-│   ├── tests/
-│   │   ├── P7Double.msl
-│   │   ├── P7Halve.msl
-│   │   ├── P7Redo.msl
-│   │   ├── P7Reverse.msl
-│   │   └── P7Undo.msl
-│   ├── apply_settings.ps1
-│   ├── phase7.mcl
-│   └── SimFeedback.msl
-├── MobiusAppDataFolder/
 │   ├── scripts/
 │   │   ├── P7Double.msl
 │   │   ├── P7Halve.msl
+│   │   ├── P7Mute.msl
+│   │   ├── P7Record.msl
 │   │   ├── P7Redo.msl
 │   │   ├── P7Reverse.msl
+│   │   └── P7Undo.msl
+│   ├── tests/
+│   ├── apply_settings.ps1
+│   ├── mirror_appdata.ps1
+│   └── SimFeedback.msl
+├── MobiusAppDataFolderMirror/
+│   ├── scripts/
+│   │   ├── P7Double.msl
+│   │   ├── P7Halve.msl
+│   │   ├── P7Len0.msl
+│   │   ├── P7Len1.msl
+│   │   ├── P7Len10.msl
+│   │   ├── P7Len2.msl
+│   │   ├── P7Len3.msl
+│   │   ├── P7Len4.msl
+│   │   ├── P7Len5.msl
+│   │   ├── P7Len6.msl
+│   │   ├── P7Len7.msl
+│   │   ├── P7Len8.msl
+│   │   ├── P7Len9.msl
+│   │   ├── P7Mute.msl
+│   │   ├── P7Q0.msl
+│   │   ├── P7Q1.msl
+│   │   ├── P7Q2.msl
+│   │   ├── P7Q3.msl
+│   │   ├── P7Record.msl
+│   │   ├── P7Redo.msl
+│   │   ├── P7Report.msl
+│   │   ├── P7Reverse.msl
+│   │   ├── P7Slip0.msl
+│   │   ├── P7Slip1.msl
 │   │   ├── P7Undo.msl
 │   │   └── SimFeedback.msl
 │   ├── sessions/
@@ -62,7 +84,19 @@ Mobius-Helper/
 │   ├── tracelog.txt
 │   └── uiconfig.xml
 ├── patches/
+│   ├── phase7w.md
+│   ├── phase7x.md
+│   └── phase7y.md
+├── Patches_Backup/
+│   ├── phase1.md
+│   ├── phase2.md
+│   ├── phase3.md
+│   ├── phase3_fix.md
+│   ├── phase5.md
+│   ├── phase6.md
 │   ├── phase7.md
+│   ├── phase7aa.md
+│   ├── phase7ab.md
 │   ├── phase7b.md
 │   ├── phase7c.md
 │   ├── phase7d.md
@@ -71,17 +105,33 @@ Mobius-Helper/
 │   ├── phase7g.md
 │   ├── phase7h.md
 │   ├── phase7i.md
-│   └── phase7j.md
+│   ├── phase7j.md
+│   ├── phase7k.md
+│   ├── phase7l.md
+│   ├── phase7m.md
+│   ├── phase7n.md
+│   ├── phase7o.md
+│   ├── phase7p.md
+│   ├── phase7q.md
+│   ├── phase7r.md
+│   ├── phase7s.md
+│   ├── phase7t.md
+│   ├── phase7u.md
+│   ├── phase7v.md
+│   ├── phase7w.md
+│   ├── phase7x.md
+│   ├── phase7y.md
+│   └── phase7z.md
 ├── programmer/
 │   └── programmer.ino
 ├── .apply.py
 ├── .apply.py.ReadMe.md
 ├── .gitignore
-├── FL-Log.log
+├── crash_tracelog.txt
+├── Developer.Message.md
 ├── flash_isp.ps1
 ├── flash_serial.ps1
 ├── install_board.ps1
 ├── Mobius Saved Preset.vstpreset
 ├── PROJECT.md
-├── Z.ProjectTree.log
 └── Z.ProjectTree.py

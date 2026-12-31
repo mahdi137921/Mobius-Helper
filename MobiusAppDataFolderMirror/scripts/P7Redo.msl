@@ -1,0 +1,11 @@
+#name P7Redo
+if mode != "Record" {
+  wait loop
+  wait msec 5
+  var before = loopFrames
+  Redo
+  wait last
+  // the loop got shorter: first layer of a halve, so redo the second too
+  if loopFrames < before { Redo }
+  else if loopFrames > before { MidiOut("control" 15 (trackNumber + 40) 1) }
+}

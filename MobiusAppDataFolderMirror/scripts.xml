@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ScriptRegistry>
+  <Machine name="Crysys-PC">
+    <Files>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Double.msl"
+            name="P7Double" added="1798435272906"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Halve.msl"
+            name="P7Halve" added="1798435272906"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Reverse.msl"
+            name="P7Reverse" added="1798435272907"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Undo.msl"
+            name="P7Undo" added="1798440850290"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Redo.msl"
+            name="P7Redo" added="1798440850294"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Record.msl"
+            name="P7Record" added="1798515471360"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Mute.msl"
+            name="P7Mute" added="1798539365719"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Len0.msl"
+            name="P7Len0" added="1798546082303"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Len6.msl"
+            name="P7Len6" added="1798546082307"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Len4.msl"
+            name="P7Len4" added="1798546082307"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Len10.msl"
+            name="P7Len10" added="1798546082307"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Len7.msl"
+            name="P7Len7" added="1798546082308"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Len5.msl"
+            name="P7Len5" added="1798546082308"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Slip0.msl"
+            name="P7Slip0" added="1798546082309"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Len8.msl"
+            name="P7Len8" added="1798546082309"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Len2.msl"
+            name="P7Len2" added="1798546082309"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Slip1.msl"
+            name="P7Slip1" added="1798546082310"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Len9.msl"
+            name="P7Len9" added="1798546082310"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Len3.msl"
+            name="P7Len3" added="1798546082310"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Len1.msl"
+            name="P7Len1" added="1798546082311"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q3.msl"
+            name="P7Q3" added="1798551637683"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q1.msl"
+            name="P7Q1" added="1798551637686"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q2.msl"
+            name="P7Q2" added="1798551637688"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q0.msl"
+            name="P7Q0" added="1798551637689"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Report.msl"
+            name="P7Report" added="1798685521677"/>
+      <File path="C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\SimFeedback.msl"
+            name="SimFeedback" added="1798694332511"/>
+    </Files>
+  </Machine>
+</ScriptRegistry>
