@@ -32,7 +32,7 @@ One MIDI device shared by two apps (Windows MIDI Services, Windows 11 24H2 or la
 | `firmware/input_board/` | Pro Micro #1: scans controls |
 | `bridge/` | Temporary: passes #1 data to #2 while FL runs; installer |
 | `fl/device_LooperController.py` | Notes filter, tempo, FL restart, track FX, big sticks and knobs |
-| `mobius/scripts/P7Report.msl` | One track's LED data, when the board asks. No repeating script |
+| `mobius/SimFeedback.msl` | Reports state, position, cycle count every 0.1 s. Keep it tiny |
 | `mobius/scripts/` | Record (lengths, tempo), halve, double, undo, redo, reverse |
 | `patches/` | Latest patch for `.apply.py`; older ones are in git history |
 | `Developer.Message.md` | Crash report to send to the Mobius developer |
@@ -113,8 +113,6 @@ Ring order: lower left, top left, top right, lower right.
 | To Mobius | 4 | Note (track-1)*4 + overdub quantize: off, subcycle, cycle, loop |
 | To device | 16 | CC 102 hold (x20 ms), 103 press %, 104 release % |
 | From FL | - | MIDI clock |
-| To Mobius | 3 | Note (track-1)*16+13: report this track (7z) |
-| From Mobius | 16 | CC 51-58 / 61-68 loop length high/low, in 20 ms steps (7z) |
 
 Big stick CC order: Up, Down, Left, Right, Push, Push hold.
 

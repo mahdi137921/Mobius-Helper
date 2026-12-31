@@ -15,7 +15,7 @@ uint16_t pushBits;
 uint16_t holdMs = DEFAULT_HOLD_MS;
 byte pressPct = DEFAULT_PRESS_PCT, releasePct = DEFAULT_RELEASE_PCT;
 
-// Track states, as sent by mobius/scripts/P7Report.msl
+// Track states, as sent by mobius/SimFeedback.msl
 const byte M_EMPTY = 0, M_REC = 1, M_DUB = 2, M_MUTE = 3, M_PLAY = 4, M_WAIT = 5;
 byte mode[8], pos[8];
 byte cycles[8];    // Mobius cycleCount: equal pieces in the loop
@@ -53,10 +53,6 @@ const byte LEN_MAX = 10;  // 0 Auto, 1 = 1/8 bar ... 10 = 64 bars
 byte lenSel[8], lenBefore[8];
 bool freeStart, freeBefore, cfgOn;
 byte cfgParam;            // 0 Length, 1 Free Start
-// reports: when to ask next, and where each loop was at the last answer
-uint32_t askAt[8], posAt[8], loopMs[8], roundAt;
-byte posRep[8], lenHi, roundTrack;
-bool askMore[8];
 byte dubQ = 3;            // overdub waits for: 0 nothing, 1 subcycle, 2 cycle, 3 loop
 uint32_t recDue[8];       // Record note waiting to be sent
 byte doubled[8];          // how many times each loop was doubled
@@ -72,10 +68,6 @@ void tapNote(byte n) {  // channel 1, note off 50 ms later
   midiOut++;
   MidiUSB.sendMIDI({0x09, 0x90, n, 127});
   offAt[n] = (uint16_t)(millis() + 50) | 1;
-  if (n < 64) {  // a track was changed: ask about it shortly
-    askAt[n / 8] = (millis() + 120) | 1;
-    askMore[n / 8] = true;
-  }
 }
 
 void releaseNotes() {
@@ -104,37 +96,6 @@ void sendDubQ(byte i) {  // channel 4: overdub quantize of one track
   byte n = i * 4 + dubQ;
   MidiUSB.sendMIDI({0x09, 0x93, n, 127});
   MidiUSB.sendMIDI({0x08, 0x83, n, 0});
-}
-
-// ---------- reports ----------
-void planReport(byte i) {
-  uint32_t wait = 0;
-  byte m = mode[i];
-  if (askMore[i]) { askMore[i] = false; wait = 600; }
-  else if (m == M_REC || m == M_DUB || m == M_WAIT) wait = 400;
-  else if (m != M_EMPTY && loopMs[i]) {  // shortly after the next loop start
-    wait = loopMs[i] - (uint32_t)posRep[i] * loopMs[i] / 128 + 300;
-    if (wait < 500) wait += loopMs[i];
-  }
-  askAt[i] = wait ? (millis() + wait) | 1 : 0;
-}
-
-void updateReports() {
-  uint32_t now = millis();
-  for (byte i = 0; i < 8; i++) {
-    if (askAt[i] && (int32_t)(now - askAt[i]) >= 0) {
-      askAt[i] = 0;
-      sendSetting(i * 16 + 13);
-    }
-    // move the position between answers
-    if (mode[i] >= M_DUB && mode[i] <= M_PLAY && loopMs[i])
-      pos[i] = (posRep[i] + (now - posAt[i]) % loopMs[i] * 128 / loopMs[i]) % 128;
-  }
-  if (now - roundAt >= 2000) {  // slow round, catches clicks in the Mobius window
-    roundAt = now;
-    sendSetting(roundTrack * 16 + 13);
-    roundTrack = (roundTrack + 1) % 8;
-  }
 }
 
 // ---------- MIDI in ----------
@@ -183,15 +144,8 @@ void readMidi() {
     } else if (p.byte1 == 0xBF) {  // channel 16
       byte n = p.byte2, v = p.byte3;
       if (n >= 1 && n <= 8 && v <= M_WAIT) setMode(n - 1, v);
-      else if (n >= 11 && n <= 18) {
-        byte i = n - 11;
-        pos[i] = posRep[i] = v;
-        posAt[i] = now;
-        planReport(i);
-      }
+      else if (n >= 11 && n <= 18) pos[n - 11] = v;
       else if (n >= 31 && n <= 38) cycles[n - 31] = v;
-      else if (n >= 51 && n <= 58) lenHi = v;
-      else if (n >= 61 && n <= 68) loopMs[n - 61] = (lenHi * 128UL + v) * 20;
       else if (n >= 41 && n <= 48) {
         if (v) doubled[n - 41]++;
         else if (doubled[n - 41]) doubled[n - 41]--;
@@ -582,7 +536,6 @@ void loop() {
       tapNote(i * 8 + N_REC);
     }
   }
-  updateReports();
   releaseNotes();
   MidiUSB.flush();
 
