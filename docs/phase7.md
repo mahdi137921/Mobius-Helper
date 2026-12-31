@@ -37,7 +37,7 @@ Status and open work: `PROJECT.md`.
 - Track 7 is one-shot for now (config mode comes later). Free length, never leads.
   Up: record, stop (goes quiet), then play once from the start. Down: stop.
 - Track 8 overdub waits for its own loop start. This is Mobius's own track
-  `Quantize = loop` with `Overdub.quantize = session`; no separate parameter yet.
+  `Quantize = loop` with `Overdub.quantize = session`. 7w made it selectable.
 - Halved LEDs: 2 LEDs = half, 1 = quarter, 1 blinking = 1/8 or smaller.
 - Redo works only straight after undo. Overdub, record, halve, double and clear
   end it. The board tracks this, so actions from the Mobius window are not seen.
@@ -91,10 +91,43 @@ The rest of track config mode, SuperConfig, move mode, effect presets and
 parameter colours, track bus, Ghost record, reverse on a stick, per-track auto
 record, big stick hold actions, visualizer (phase 8).
 
-## Crash work (7v to 7ab, 31 Dec 2026)
+## Crash work (7v to 7af, 31 Dec 2026)
 
-- State kept: 7y. 7z (reports on request) has no clear test result.
-- 7aa and 7ab were for undoing 7z and trying build 45. Dropped.
-- Decided: stay on build 47. No features removed without asking.
-- 7ad: FL script triggers SimFeedback. Works, but still freezes.
-- 7ae: `-NoWaitForLoopFeature` test switch.
+**Not fixed.** Mobius stops responding ("late on a refresh request"). Decided:
+stay on build 47, and no features are removed without asking.
+
+| Tried | Result |
+|---|---|
+| Sticks without waiting scripts (7v) | No freeze in a short test, features off |
+| `SimFeedback` off | No freeze in short tests. Unusable: the board sees every track as empty |
+| Timed wait after the first loop (7x) | Still froze |
+| `SimFeedback` without variables (7y) | Still froze |
+| LED data through FL plugin parameters | Mobius shows only `Bypass` |
+| Board asks for reports (7z) | No clear result. Rolled back |
+| Mobius build 45 (7ab) | Script errors, heavy CPU. Dropped |
+| FL script triggers `SimFeedback` (7ad) | Works, still froze |
+| Reinstall build 47 (7ac) | Fixed "record does nothing", not the freeze |
+| Track 8 from the UI `P7Record` button | Froze. Track 8 records without waits |
+| `-NoWaitForLoopFeature` (7ae) | No result reported yet |
+
+**Errors in traces:** `Lingering child result / bindings / inList in pooled stack`,
+`Unresolved symbol pos / lead`, `Missing operand`, `Missing arguments`,
+`MidiOut: Invalid status 15`, `Freeing event still on a list`. This looks like a
+fault in Mobius's script engine. Not proven.
+
+**Open theory:** it began with the preset lengths. Since then, Up on an empty
+track runs up to three setting scripts 10 ms before `P7Record`.
+
+**Test switches** (`apply_settings.ps1`; run without switches for normal):
+
+| Switch | Effect |
+|---|---|
+| `-NoSettingScripts` | Length Auto, Free Start and overdub quantize fixed at defaults |
+| `-PlainRecord` | Also uses Mobius's own `Record`. No `P7Record` at all |
+| `-NoWaitForLoopFeature` | Unbinds halve, undo, redo |
+| `-NoFeedback` | No `SimFeedback`; the board stops working properly |
+
+**Idea, not built:** one Mobius event script instead of `SimFeedback`. First log
+which changes fire an event. The board would have to work out ring positions.
+
+**Report for the developer:** `Developer.Message.md`, with traces.

@@ -1,0 +1,584 @@
+  sessions: 1 4 4 1
+MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
+MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
+*** 31 Dec 2026 12:13:50pm ***
+Supervisor: Beginning Plugin Initialization
+Supervisor: Host FruityLoops
+Supervisor: Plugin type VST3
+Supervisor: Root path C:\Users\Crysys\AppData\Local\Circular Labs\Mobius
+Supervisor: OS Computer name Crysys-PC
+Supervisor: Simplfied Computer name Crysys-PC
+Supervisor: meter Start elapsed 3
+Symbolizer: Reading symbol file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\symbols.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\system.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\uiconfig.xml
+SymbolTable: 167 functions 222 parameters 0 scripts 0 objects
+Symboliszer: There are 164 parameters
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\static.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\devices.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\mobius.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\parameters.xml
+Supervisor: Loaded startup session Default
+Supervisor: meter Initialize symbols elapsed 14
+Supervisor: meter MainWindow elapsed 2
+MobiusShell::initialize
+MobiusKernel::initialize
+Mobius: object sizes
+  Layer: 256
+  Loop: 184
+  Track: 1448
+  Action: 632
+Mobius::initialize
+Mobius: MOS scriptOnly function overlap MidiOut
+Mobius::configureTracks Reconfiguring tracks
+Transport: Changing clock tempo
+Transport: Optimizing for same tempo
+Transport: Optimizing for same tempo
+Transport: Sending Stop during session load
+MobiusShell::installScripts
+Supervisor: meter Mobius elapsed 25
+Supervisor: meter Maintenance Thread elapsed 0
+Supervisor: meter Devices elapsed 0
+Supervisor: meter Display Update elapsed 0
+Parametizer::initialize
+Parametizer::install
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Do
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Ha
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Re
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Un
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Re
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Re
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Mu
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Sl
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Sl
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q3
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q1
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q2
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q0
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\SimF
+Supervisor: meter Parameters elapsed 22
+Supervisor: Total startup time 66
+TaskMaster: Task ran to completion without suspending SnapshotStartup
+Supervisor::start finished
+Plugin busses at construction
+AudioStream: prepareToPlayPlugin first call
+AudioStream: prepareToPlayPlugin samplesPerBlock 256 sampleRate 44100
+MobiusPluginAudioProcessor::reset
+MobiusPluginAudioProcessor::reset
+AudioStream: releaseResources
+AudioStream: prepareToPlayPlugin
+AudioStream: prepareToPlayPlugin samplesPerBlock 256 sampleRate 44100
+MobiusPluginAudioProcessorEditor: Constructing
+Supervisor::getPluginEditorComponent
+Plugin busses at first block
+MobiusKernel: Changing block size from 0 to 256
+HostAnalyzer: Time signature 4 / 4
+HostAnalyzer: New host tempo 137.800003
+HostAnalyzer: Changing unit length 19202
+Transport: Optimizing for same tempo
+Transport: Sending Stop during session load
+MidiAnalyzer: Unlocking on globalReset
+101 0: Track::reset
+201 0: Track::reset
+301 0: Track::reset
+401 0: Track::reset
+501 0: Track::reset
+601 0: Track::reset
+701 0: Track::reset
+801 0: Track::reset
+MobiusPluginAudioProcessor::reset
+MobiusPluginAudioProcessor::reset
+801 -256: Function Record down
+801 -256: EventManager: Add event Record(Record) 0
+801 -256: Loop: Set mode play
+801 -165: E: Record(Record) 0
+801 0: Loop: Set mode record
+801 0: Layer: Starting record fade in
+801 31744: Function Record down
+801 31744: Loop: prepareLoop: loop frames 32000 remaining 256
+801 31744: Layer: pending frames 256
+801 31744: Sync: Scheduled RecordStop at 32000
+801 31744: EventManager: Add event RecordStop(Record) 32000
+801 31838: Layer: Starting play fade in at 256
+801 31838: E: RecordStop(Record) 32000
+801 32000: Loop: shift: playing 0, new record layer 1
+801 0: Loop: Set mode play
+801 0: Layer: Applying fade out before frame 32000
+801 21504: Function Reset down
+801 21504: Layer: Capture fade tail, 128 frames at 22016
+801 21504: Loop: Set mode reset
+801 -256: Function Record down
+801 -256: EventManager: Add event Record(Record) 0
+801 -256: Loop: Set mode play
+801 -187: E: Record(Record) 0
+801 0: Loop: Set mode record
+801 0: Layer: Starting record fade in
+801 27648: Function Record down
+801 27648: Loop: prepareLoop: loop frames 27904 remaining 256
+801 27648: Layer: pending frames 256
+801 27648: Sync: Scheduled RecordStop at 27904
+801 27648: EventManager: Add event RecordStop(Record) 27904
+801 27816: Layer: Starting play fade in at 256
+801 27816: E: RecordStop(Record) 27904
+801 27904: Loop: shift: playing 2, new record layer 3
+801 0: Loop: Set mode play
+801 0: Layer: Applying fade out before frame 27904
+801 11264: Function Overdub down
+801 11264: EventManager: Add event Overdub(Overdub) 27904
+801 27711: E: Overdub(Overdub) 27904
+801 27904: Loop: Set mode overdub
+801 0: Layer: Starting record fade in
+801 17408: Function Overdub down
+801 17408: EventManager: Add event Overdub(Overdub) 27904
+801 27810: E: Overdub(Overdub) 27904
+801 27904: Loop: Set mode play
+801 27904: Loop: shift: playing 3, new record layer 5
+801 0: Layer: Applying fade out before frame 27904
+801 13312: Function Reset down
+801 13312: Layer: Capture fade tail, 128 frames at 13824
+801 13312: Loop: Set mode reset
+801 -256: Function Record down
+801 -256: EventManager: Add event Record(Record) 0
+801 -256: Loop: Set mode play
+801 -111: E: Record(Record) 0
+801 0: Loop: Set mode record
+801 0: Layer: Starting record fade in
+801 45568: Function Record down
+801 45568: Loop: prepareLoop: loop frames 45824 remaining 256
+801 45568: Layer: pending frames 256
+801 45568: Sync: Scheduled RecordStop at 45824
+801 45568: EventManager: Add event RecordStop(Record) 45824
+801 45693: Layer: Starting play fade in at 256
+801 45693: E: RecordStop(Record) 45824
+ERROR: Grinder had no results
+801 45824: Loop: shift: playing 6, new record layer 7
+801 0: Loop: Set mode play
+801 0: Layer: Applying fade out before frame 45824
+801 44032: Function Overdub down
+801 44032: EventManager: Add event Overdub(Overdub) 45824
+801 45774: E: Overdub(Overdub) 45824
+801 45824: Loop: Set mode overdub
+801 0: Layer: Starting record fade in
+801 43008: Function Overdub down
+801 43008: EventManager: Add event Overdub(Overdub) 45824
+801 45755: E: Overdub(Overdub) 45824
+801 45824: Loop: Set mode play
+801 45824: Loop: shift: playing 7, new record layer 8
+801 0: Layer: Applying fade out before frame 45824
+801 22784: Function Overdub down
+801 22784: EventManager: Add event Overdub(Overdub) 45824
+801 45716: E: Overdub(Overdub) 45824
+801 45824: Loop: Set mode overdub
+801 0: Layer: Starting record fade in
+801 23552: Function Overdub down
+801 23552: EventManager: Add event Overdub(Overdub) 45824
+801 45697: E: Overdub(Overdub) 45824
+801 45824: Loop: Set mode play
+801 45824: Loop: shift: playing 8, new record layer 9
+801 0: Layer: Applying fade out before frame 45824
+LogicalTrack::mslWait loop
+  amount 0 number 0 repeats 0
+801 11264: EventManager: Add event Script( ) 0
+TrackManager: MslWait scheduled at frame 0
+801 0: E: Script 0
+801 256: Function Undo down
+801 256: EventManager: Add event Undo(Undo) 256
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 256
+801 256: E: Undo(Undo) 256
+801 256: Layer: Capture fade tail, 128 frames at 768
+801 256: Loop: Undo resuming at frame 256 play frame 768
+801 373: Layer: Starting play fade in at 768
+801 24832: Function Overdub down
+801 24832: EventManager: Add event Overdub(Overdub) 45824
+801 45718: E: Overdub(Overdub) 45824
+801 45824: Loop: Set mode overdub
+801 0: Layer: Starting record fade in
+801 45824: Loop: shift: playing 9, new record layer 10
+801 0: Layer: Seamless shift, deferring fade out
+801 0: Layer: Seamless shift, deferring fade in
+801 12032: Function Overdub down
+801 12032: EventManager: Add event Overdub(Overdub) 45824
+801 45678: E: Overdub(Overdub) 45824
+801 45824: Loop: Set mode play
+801 45824: Loop: shift: playing 10, new record layer 11
+801 0: Layer: Applying fade out before frame 45824
+LogicalTrack::mslWait loop
+  amount 0 number 0 repeats 0
+801 24576: EventManager: Add event Script( ) 0
+TrackManager: MslWait scheduled at frame 0
+801 0: E: Script 0
+801 256: Function Undo down
+801 256: EventManager: Add event Undo(Undo) 256
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 256
+801 256: E: Undo(Undo) 256
+801 256: Layer: Capture fade tail, 128 frames at 768
+801 256: Layer: Performing local fade right
+801 256: Loop: Undo resuming at frame 256 play frame 768
+801 434: Layer: Starting play fade in at 768
+LogicalTrack::mslWait loop
+  amount 0 number 0 repeats 0
+801 43776: EventManager: Add event Script( ) 0
+TrackManager: MslWait scheduled at frame 0
+801 0: E: Script 0
+801 256: Function Undo down
+801 256: EventManager: Add event Undo(Undo) 256
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 256
+801 256: E: Undo(Undo) 256
+801 256: Layer: Capture fade tail, 128 frames at 768
+801 256: Loop: Undo resuming at frame 256 play frame 768
+801 415: Layer: Starting play fade in at 768
+MobiusPluginAudioProcessorEditor: Destructing
+Supervisor::closePluginEditor
+MobiusPluginAudioProcessorEditor: Constructing
+Supervisor::getPluginEditorComponent
+MobiusPluginAudioProcessorEditor: Destructing
+Supervisor::closePluginEditor
+MobiusPluginAudioProcessorEditor: Constructing
+Supervisor::getPluginEditorComponent
+801 24064: Function Reset down
+801 24064: Layer: Capture fade tail, 128 frames at 24576
+801 24064: Loop: Set mode reset
+801 -256: Function Record down
+801 -256: EventManager: Add event Record(Record) 0
+801 -256: Loop: Set mode play
+801 -15: E: Record(Record) 0
+801 0: Loop: Set mode record
+801 0: Layer: Starting record fade in
+801 37120: Function Record down
+801 37120: Loop: prepareLoop: loop frames 37376 remaining 256
+801 37120: Layer: pending frames 256
+801 37120: Sync: Scheduled RecordStop at 37376
+801 37120: EventManager: Add event RecordStop(Record) 37376
+801 37189: Layer: Starting play fade in at 256
+801 37189: E: RecordStop(Record) 37376
+ERROR: Grinder had no results
+801 37376: Loop: shift: playing 12, new record layer 13
+801 0: Loop: Set mode play
+801 0: Layer: Applying fade out before frame 37376
+801 5120: Function Reset down
+801 5120: Layer: Capture fade tail, 128 frames at 5632
+801 5120: Loop: Set mode reset
+801 -256: Function Record down
+801 -256: EventManager: Add event Record(Record) 0
+801 -256: Loop: Set mode play
+801 -193: E: Record(Record) 0
+801 0: Loop: Set mode record
+801 0: Layer: Starting record fade in
+801 45312: Function Record down
+801 45312: Loop: prepareLoop: loop frames 45568 remaining 256
+801 45312: Layer: pending frames 256
+801 45312: Sync: Scheduled RecordStop at 45568
+801 45312: EventManager: Add event RecordStop(Record) 45568
+801 45411: Layer: Starting play fade in at 256
+801 45411: E: RecordStop(Record) 45568
+ERROR: Grinder had no results
+801 45568: Loop: shift: playing 14, new record layer 15
+801 0: Loop: Set mode play
+801 0: Layer: Applying fade out before frame 45568
+801 26368: Function Overdub down
+801 26368: EventManager: Add event Overdub(Overdub) 45568
+801 45464: E: Overdub(Overdub) 45568
+801 45568: Loop: Set mode overdub
+801 0: Layer: Starting record fade in
+801 26112: Function Overdub down
+801 26112: EventManager: Add event Overdub(Overdub) 45568
+801 45500: E: Overdub(Overdub) 45568
+801 45568: Loop: Set mode play
+801 45568: Loop: shift: playing 15, new record layer 16
+801 0: Layer: Applying fade out before frame 45568
+801 12288: Function Overdub down
+801 12288: EventManager: Add event Overdub(Overdub) 45568
+801 45409: E: Overdub(Overdub) 45568
+801 45568: Loop: Set mode overdub
+801 0: Layer: Starting record fade in
+801 19968: Function Overdub down
+801 19968: EventManager: Add event Overdub(Overdub) 45568
+801 45445: E: Overdub(Overdub) 45568
+801 45568: Loop: Set mode play
+801 45568: Loop: shift: playing 16, new record layer 17
+801 0: Layer: Applying fade out before frame 45568
+801 9216: Function Overdub down
+801 9216: EventManager: Add event Overdub(Overdub) 45568
+801 45462: E: Overdub(Overdub) 45568
+801 45568: Loop: Set mode overdub
+801 0: Layer: Starting record fade in
+801 11008: Function Overdub down
+801 11008: EventManager: Add event Overdub(Overdub) 45568
+801 45498: E: Overdub(Overdub) 45568
+801 45568: Loop: Set mode play
+801 45568: Loop: shift: playing 17, new record layer 18
+801 0: Layer: Applying fade out before frame 45568
+MobiusPluginAudioProcessorEditor: Destructing
+Supervisor::closePluginEditor
+101 -256: Function Record down
+101 -256: EventManager: Add event Record(Record) 0
+101 -256: Loop: Set mode play
+101 -91: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+101 166144: Function Record down
+101 166144: Loop: prepareLoop: loop frames 166400 remaining 256
+101 166144: Layer: pending frames 256
+101 166144: Sync: Scheduled RecordStop at 166400
+101 166144: EventManager: Add event RecordStop(Record) 166400
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 166400
+101 166324: Layer: Starting play fade in at 256
+101 166324: E: RecordStop(Record) 166400
+101 166400: Loop: shift: playing 19, new record layer 20
+101 0: Loop: Set mode play
+Transport: Connecting to 1
+Transport: Changing clock tempo
+101 0: Layer: Applying fade out before frame 166400
+MobiusPluginAudioProcessor::reset
+HostAnalyzer: Start
+HostAnalyzer: New host tempo 127.199997
+HostAnalyzer: Changing unit length 20802
+ERROR: HostAnalyzer: Possible host loop of 1 beat or less
+SyncMaster: Host drift 26
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+101 93440: Function Reset down
+101 93440: Layer: Capture fade tail, 128 frames at 93952
+101 93440: Loop: Set mode reset
+Transport: Disconnecting from 1
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -191
+101 -256: Function Record down
+101 -256: EventManager: Add event Record(Record) 0
+101 -256: Loop: Set mode play
+101 -161: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -191
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -192
+101 164864: Function Record down
+101 164864: Loop: prepareLoop: loop frames 165120 remaining 256
+101 164864: Layer: pending frames 256
+101 164864: Sync: Scheduled RecordStop at 165120
+101 164864: EventManager: Add event RecordStop(Record) 165120
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 165120
+101 164954: Layer: Starting play fade in at 256
+101 164954: E: RecordStop(Record) 165120
+101 165120: Loop: shift: playing 21, new record layer 22
+101 0: Loop: Set mode play
+Transport: Connecting to 1
+Transport: Changing clock tempo
+101 0: Layer: Applying fade out before frame 165120
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -192
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -193
+HostAnalyzer: New host tempo 128.100006
+HostAnalyzer: Changing unit length 20656
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Possible host loop of 1 beat or less
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+101 97792: Function Reset down
+101 97792: Layer: Capture fade tail, 128 frames at 98304
+101 97792: Loop: Set mode reset
+Transport: Disconnecting from 1
+SyncMaster: Host drift -2
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -39
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+101 -256: Function Record down
+101 -256: EventManager: Add event Record(Record) 0
+101 -256: Loop: Set mode play
+101 -47: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+SyncMaster: Host drift -5
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -6
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+101 166144: Function Record down
+101 166144: Loop: prepareLoop: loop frames 166400 remaining 256
+101 166144: Layer: pending frames 256
+101 166144: Sync: Scheduled RecordStop at 166400
+101 166144: EventManager: Add event RecordStop(Record) 166400
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 166400
+101 166275: Layer: Starting play fade in at 256
+101 166275: E: RecordStop(Record) 166400
+101 166400: Loop: shift: playing 23, new record layer 24
+101 0: Loop: Set mode play
+Transport: Connecting to 1
+Transport: Changing clock tempo
+101 0: Layer: Applying fade out before frame 166400
+SyncMaster: Host drift -7
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -39
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+HostAnalyzer: New host tempo 127.199997
+HostAnalyzer: Changing unit length 20802
+ERROR: HostAnalyzer: Possible host loop of 1 beat or less
+101 80640: Function Reset down
+101 80640: Layer: Capture fade tail, 128 frames at 81152
+101 80640: Loop: Set mode reset
+Transport: Disconnecting from 1
+SyncMaster: Host drift 26
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -191
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -191
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -192
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -192
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -193
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -193
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -194
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -194
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -195
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -195
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -195
+101 -256: Function Record down
+101 -256: EventManager: Add event Record(Record) 0
+101 -256: Loop: Set mode play
+101 -23: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -196
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -196
+101 155648: Function Record down
+101 155648: Loop: prepareLoop: loop frames 155904 remaining 256
+101 155648: Layer: pending frames 256
+101 155648: Sync: Scheduled RecordStop at 155904
+101 155648: EventManager: Add event RecordStop(Record) 155904
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 155904
+101 155775: Layer: Starting play fade in at 256
+101 155775: E: RecordStop(Record) 155904
+101 155904: Loop: shift: playing 25, new record layer 26
+101 0: Loop: Set mode play
+Transport: Connecting to 1
+Transport: Changing clock tempo
+101 0: Layer: Applying fade out before frame 155904
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -197
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -197
+HostAnalyzer: New host tempo 135.699997
+HostAnalyzer: Changing unit length 19498
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 204
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift 208
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 211
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift 215
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 218
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift 222
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+201 -256: Function Record down
+201 -256: EventManager: Add event Record(Record) 0
+201 -256: Loop: Set mode play
+ERROR: SyncRecorder: Potential startPad anomoly
+ERROR: SyncRecorder: Unusual startPad adjustment
+201 -56: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+201 15872: Function Record down
+201 15872: Sync: Added pulsed RecordStop
+201 15872: EventManager: Add pending event RecordStop(Record) 19488
+201 19488: Sync: Stopping after 1 goal units reached
+201 19488: Loop: prepareLoop: loop frames 19488 remaining 0
+201 19488: Sync: Activating RecordStop at 19488 frames
+201 19488: E: RecordStop(Record) 19488
+SyncRecorder::RecordStop Partial bar
+201 19488: Loop: shift: playing 27, new record layer 28
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 19488
+201 158: Layer: Starting play fade in at 512
+SyncMaster: Host drift 225
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 229
+201 6976: Function Reset down
+201 6976: Layer: Capture fade tail, 128 frames at 7488
+201 6976: Loop: Set mode reset
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+201 -256: Function Record down
+201 -256: EventManager: Add event Record(Record) 0
+201 -256: Loop: Set mode play
+ERROR: SyncRecorder: Potential startPad anomoly
+ERROR: SyncRecorder: Unusual startPad adjustment
+201 -172: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+ERROR: MslPools: Lingering child result in pooled stack

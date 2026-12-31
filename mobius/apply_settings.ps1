@@ -5,7 +5,9 @@
 [CmdletBinding(PositionalBinding = $false)]
 param([string]$Mobius = (Join-Path $env:LOCALAPPDATA "Circular Labs\Mobius"),
       [switch]$NoFeedback,
-      [switch]$NoWaitForLoopFeature)
+      [switch]$NoWaitForLoopFeature,
+      [switch]$NoSettingScripts,
+      [switch]$PlainRecord)
 $ErrorActionPreference = "Stop"
 if (Get-Process FL64 -ErrorAction SilentlyContinue) { throw "Close FL Studio first" }
 if (-not (Select-String -Path (Join-Path $Mobius "symbols.xml") -Pattern 'name=.recordUnit.' -Quiet)) {
@@ -157,12 +159,26 @@ if ($NoWaitForLoopFeature) {
   $b.SetAttribute("value", "69")
   [void]$base.AppendChild($b)
 }
+# test switches: fewer scripts around a recording
+if ($NoSettingScripts -or $PlainRecord) {
+  foreach ($b in @($base.SelectNodes("Binding"))) {
+    if ($b.GetAttribute("symbol") -match '^P7(Len|Slip|Q)\d+$') { [void]$base.RemoveChild($b) }
+  }
+}
+if ($PlainRecord) {   # Mobius's own Record; lengths come from the track's Record Unit
+  foreach ($b in $base.SelectNodes("Binding[@symbol='P7Record']")) { $b.SetAttribute("symbol", "Record") }
+}
 $system.Save($systemPath)
 
 # ---------- UI: the Record button runs the script too ----------
 $ui = Read-Xml $uiPath
 foreach ($b in $ui.SelectNodes("/UIConfig/ButtonSet/Button[@action='Record']")) {
   $b.SetAttribute("action", "P7Record")
+}
+if ($PlainRecord) {
+  foreach ($b in $ui.SelectNodes("/UIConfig/ButtonSet/Button[@action='P7Record']")) {
+    $b.SetAttribute("action", "Record")
+  }
 }
 $ui.Save($uiPath)
 
@@ -208,4 +224,6 @@ $registry.Save($registryPath)
 & (Join-Path $PSScriptRoot "mirror_appdata.ps1") -Mobius $Mobius
 
 if ($NoWaitForLoopFeature) { "TEST MODE: halve, undo and redo are unbound." }
+if ($NoSettingScripts) { "TEST MODE: setting scripts are unbound." }
+if ($PlainRecord) { "TEST MODE: plain Record, no setting scripts." }
 "Done. Backup: $backup"

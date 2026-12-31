@@ -22,6 +22,7 @@ and 42 RGB LEDs showing state. **Mobius leads the tempo, FL follows.**
   `.git`, `.gitignore` and `Backups`. `apply_settings.ps1` refreshes it. The latest
   `tracelog.txt` is in it.
 - Don't remove features to work around the freeze without asking.
+- Never edit `symbols.xml`, `static.xml` or `help.xml`. They belong to the Mobius installer.
 
 ## 3. Architecture
 ```
@@ -80,6 +81,7 @@ Live Mobius folder: `%LOCALAPPDATA%\Circular Labs\Mobius`.
 - 31 Dec: record did nothing because the live `symbols.xml` had no `recordUnit`.
   Fix: reinstall build 47. `apply_settings.ps1` now checks for this.
 - FL sees only Bypass as a Mobius plugin parameter.
+- Crash history, test switches and next tests: `docs/phase7.md`, "Crash work".
 - 7ad: SimFeedback is run by the FL script. It still freezes, so `#meta periodic`
   was not the cause.
 - Test switch: `apply_settings.ps1 -NoWaitForLoopFeature` unbinds `P7Halve`,
@@ -87,7 +89,7 @@ Live Mobius folder: `%LOCALAPPDATA%\Circular Labs\Mobius`.
 - FL gets its tempo from the first loop only.
 
 ### Next
-1. Choose a crash option (see the end of phase 7ac). Test 7w features.
+1. Crash tests (`docs/phase7.md`, "Crash work"). Then test the 7w features.
 2. Second half of phase 7: full config mode, then SuperConfig and track bus.
 
 ### Not confirmed
