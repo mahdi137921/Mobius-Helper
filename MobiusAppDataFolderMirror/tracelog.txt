@@ -1,7 +1,7 @@
   sessions: 1 4 4 1
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
-*** 31 Dec 2026 11:14:06am ***
+*** 31 Dec 2026 11:42:12am ***
 Supervisor: Beginning Plugin Initialization
 Supervisor: Host FruityLoops
 Supervisor: Plugin type VST3
@@ -19,8 +19,8 @@ Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\de
 Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\mobius.xml
 Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\parameters.xml
 Supervisor: Loaded startup session Default
-Supervisor: meter Initialize symbols elapsed 14
-Supervisor: meter MainWindow elapsed 1
+Supervisor: meter Initialize symbols elapsed 15
+Supervisor: meter MainWindow elapsed 0
 MobiusShell::initialize
 MobiusKernel::initialize
 Mobius: object sizes
@@ -36,7 +36,7 @@ Transport: Optimizing for same tempo
 Transport: Optimizing for same tempo
 Transport: Sending Stop during session load
 MobiusShell::installScripts
-Supervisor: meter Mobius elapsed 24
+Supervisor: meter Mobius elapsed 26
 Supervisor: meter Maintenance Thread elapsed 0
 Supervisor: meter Devices elapsed 0
 Supervisor: meter Display Update elapsed 0
@@ -67,8 +67,8 @@ MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q2
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q0
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\SimF
-Supervisor: meter Parameters elapsed 20
-Supervisor: Total startup time 61
+Supervisor: meter Parameters elapsed 21
+Supervisor: Total startup time 64
 TaskMaster: Task ran to completion without suspending SnapshotStartup
 Supervisor::start finished
 Plugin busses at construction
@@ -79,13 +79,11 @@ MobiusPluginAudioProcessor::reset
 AudioStream: releaseResources
 AudioStream: prepareToPlayPlugin
 AudioStream: prepareToPlayPlugin samplesPerBlock 256 sampleRate 44100
-MobiusPluginAudioProcessorEditor: Constructing
-Supervisor::getPluginEditorComponent
 Plugin busses at first block
 MobiusKernel: Changing block size from 0 to 256
 HostAnalyzer: Time signature 4 / 4
-HostAnalyzer: New host tempo 123.699997
-HostAnalyzer: Changing unit length 21390
+HostAnalyzer: New host tempo 134.199997
+HostAnalyzer: Changing unit length 19716
 Transport: Optimizing for same tempo
 Transport: Sending Stop during session load
 MidiAnalyzer: Unlocking on globalReset
@@ -97,78 +95,1581 @@ MidiAnalyzer: Unlocking on globalReset
 601 0: Track::reset
 701 0: Track::reset
 801 0: Track::reset
-NotifierScript: Script resolved SimFeedback interval 100
 MobiusPluginAudioProcessor::reset
 MobiusPluginAudioProcessor::reset
 101 -256: Function Record down
 101 -256: EventManager: Add event Record(Record) 0
 101 -256: Loop: Set mode play
-101 -105: E: Record(Record) 0
+101 -190: E: Record(Record) 0
 101 0: Loop: Set mode record
 101 0: Layer: Starting record fade in
-101 78592: Function Record down
-101 78592: Loop: prepareLoop: loop frames 78848 remaining 256
-101 78592: Layer: pending frames 256
-101 78592: Sync: Scheduled RecordStop at 78848
-101 78592: EventManager: Add event RecordStop(Record) 78848
+101 36352: Function Record down
+101 36352: Loop: prepareLoop: loop frames 36608 remaining 256
+101 36352: Layer: pending frames 256
+101 36352: Sync: Scheduled RecordStop at 36608
+101 36352: EventManager: Add event RecordStop(Record) 36608
 LogicalTrack::mslWait last
   amount 0 number 0 repeats 0
-TrackManager: MslWait scheduled at frame 78848
-101 78772: Layer: Starting play fade in at 256
-101 78772: E: RecordStop(Record) 78848
-101 78848: Loop: shift: playing 0, new record layer 1
+TrackManager: MslWait scheduled at frame 36608
+101 36368: Layer: Starting play fade in at 256
+101 36574: E: RecordStop(Record) 36608
+ERROR: Grinder had no results
+101 36608: Loop: shift: playing 0, new record layer 1
 101 0: Loop: Set mode play
 Transport: Connecting to 1
 Transport: Changing clock tempo
-101 0: Layer: Applying fade out before frame 78848
+101 0: Layer: Applying fade out before frame 36608
 MobiusPluginAudioProcessor::reset
 HostAnalyzer: Start
-HostAnalyzer: New host tempo 134.199997
-HostAnalyzer: Changing unit length 19716
+HostAnalyzer: New host tempo 90.000000
+HostAnalyzer: Changing unit length 29400
 ERROR: HostAnalyzer: Possible host loop of 1 beat or less
+SyncMaster: Host drift 10
+ERROR: HostAnalyzer: Transport loop detected
+101 15616: Function Reset down
+101 15616: Layer: Capture fade tail, 128 frames at 16128
+101 15616: Loop: Set mode reset
+Transport: Disconnecting from 1
+101 -256: Function Record down
+101 -256: EventManager: Add event Record(Record) 0
+101 -256: Loop: Set mode play
+101 -242: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+101 38656: Function Record down
+101 38656: Loop: prepareLoop: loop frames 38912 remaining 256
+101 38656: Layer: pending frames 256
+101 38656: Sync: Scheduled RecordStop at 38912
+101 38656: EventManager: Add event RecordStop(Record) 38912
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 38912
+101 38656: E: RecordStop(Record) 38912
+101 38912: Layer: Starting play fade in at 256
+ERROR: Grinder had no results
+101 38912: Loop: shift: playing 2, new record layer 3
+101 0: Loop: Set mode play
+Transport: Connecting to 1
+Transport: Optimizing for same tempo
+101 0: Layer: Applying fade out before frame 38912
+SyncMaster: Host drift -16
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: DriftMonitor: Drift starting to get out of hand -22178
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -21862
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -21928
+ERROR: HostAnalyzer: Transport loop detected
+101 18176: Function Reset down
+101 18176: Layer: Capture fade tail, 128 frames at 18688
+101 18176: Loop: Set mode reset
+Transport: Disconnecting from 1
+101 -256: Function Record down
+101 -256: EventManager: Add event Record(Record) 0
+101 -256: Loop: Set mode play
+101 -75: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+SyncMaster: Host drift -21862
+ERROR: HostAnalyzer: Transport loop detected
+101 85248: Function Record down
+101 85248: Loop: prepareLoop: loop frames 85504 remaining 256
+101 85248: Layer: pending frames 256
+101 85248: Sync: Scheduled RecordStop at 85504
+101 85248: EventManager: Add event RecordStop(Record) 85504
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 85504
+101 85369: Layer: Starting play fade in at 256
+101 85369: E: RecordStop(Record) 85504
+101 85504: Loop: shift: playing 4, new record layer 5
+101 0: Loop: Set mode play
+Transport: Connecting to 1
+Transport: Changing clock tempo
+101 0: Layer: Applying fade out before frame 85504
+SyncMaster: Host drift -21864
+HostAnalyzer: New host tempo 123.699997
+HostAnalyzer: Changing unit length 21390
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
 201 -256: Function Record down
 201 -256: EventManager: Add event Record(Record) 0
 201 -256: Loop: Set mode play
 ERROR: SyncRecorder: Potential startPad anomoly
 ERROR: SyncRecorder: Unusual startPad adjustment
-201 -84: E: Record(Record) 0
+201 -156: E: Record(Record) 0
 201 0: Loop: Set mode record
 201 0: Layer: Starting record fade in
-201 69888: Function Record down
-201 69888: Sync: Added pulsed RecordStop
-201 69888: EventManager: Add pending event RecordStop(Record) 78848
-SyncMaster: Host drift 2
-ERROR: HostAnalyzer: Transport loop detected
-201 78848: Sync: Stopping after 4 goal units reached
-201 78848: Loop: prepareLoop: loop frames 78848 remaining 0
-201 78848: Sync: Activating RecordStop at 78848 frames
-201 78848: E: RecordStop(Record) 78848
-201 78848: Loop: shift: playing 2, new record layer 3
-201 0: Loop: Set mode play
-201 0: Layer: Applying fade out before frame 78848
-201 141: Layer: Starting play fade in at 512
-SyncMaster: Host drift 5
+SyncMaster: Host drift 224
 ERROR: HostAnalyzer: Transport loop detected
 ERROR: HostAnalyzer: Adjusting startPpq forward
-SyncMaster: Host drift 6
+201 32000: Function Record down
+201 32000: Sync: Added pulsed RecordStop
+201 32000: EventManager: Add pending event RecordStop(Record) 42752
+201 42752: Sync: Stopping after 2 goal units reached
+201 42752: Loop: prepareLoop: loop frames 42752 remaining 0
+201 42752: Sync: Activating RecordStop at 42752 frames
+201 42752: E: RecordStop(Record) 42752
+SyncRecorder::RecordStop Partial bar
+201 42752: Loop: shift: playing 6, new record layer 7
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 42752
+201 96: Layer: Starting play fade in at 512
+SyncMaster: Host drift 226
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+201 4352: Function Overdub down
+201 4352: EventManager: Add event Overdub(Overdub) 42752
+201 42683: E: Overdub(Overdub) 42752
+201 42752: Loop: Set mode overdub
+201 0: Layer: Starting record fade in
+201 38144: Function Overdub down
+201 38144: EventManager: Add event Overdub(Overdub) 42752
+201 42712: E: Overdub(Overdub) 42752
+201 42752: Loop: Set mode play
+201 42752: Loop: shift: playing 7, new record layer 9
+201 0: Layer: Applying fade out before frame 42752
+SyncMaster: Host drift 228
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift 230
 ERROR: HostAnalyzer: Adjusting startPpq backward
 ERROR: HostAnalyzer: Transport loop detected
-ERROR: MslSession: Missing arguments
-ERROR: MslSession: Missing arguments
-ERROR: MslSession: Missing operand
-ERROR: MslSession: Missing operand
-301 -256: Function Record down
-301 -256: EventManager: Add event Record(Record) 0
-301 -256: Loop: Set mode play
+SyncMaster: Host drift 232
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 233
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 235
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift 206
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+LogicalTrack::mslWait cycle
+  amount 0 number 0 repeats 0
+201 12800: EventManager: Add event Script( ) 21376
+TrackManager: MslWait scheduled at frame 21376
+201 21248: E: Script 21376
+201 21376: Function InstantMultiply down
+201 21376: EventManager: Add event InstantMultiply(InstantMultiply) 21632
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 21632
+201 21504: E: InstantMultiply(InstantMultiply) 21632
+201 21632: Loop: shift: playing 9, new record layer 10
+201 21632: Loop: Instant multiply by 2 new cycles 4
+201 21632: Layer: Set layer remainder feedback 127 at 0
+201 21640: Layer: Capture fade tail, 128 frames at 22144
+201 21640: Layer: Starting play fade in at 22144
+SyncMaster: Host drift 239
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift 241
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+MobiusPluginAudioProcessorEditor: Constructing
+Supervisor::getPluginEditorComponent
+SyncMaster: Host drift 243
+ERROR: HostAnalyzer: Transport loop detected
+LogicalTrack::mslWait cycle
+  amount 0 number 0 repeats 0
+201 59904: EventManager: Add event Script( ) 64128
+TrackManager: MslWait scheduled at frame 64128
+201 64000: E: Script 64128
+201 64128: Function InstantMultiply down
+201 64128: EventManager: Add event InstantMultiply(InstantMultiply) 64384
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 64384
+201 64372: E: InstantMultiply(InstantMultiply) 64384
+201 64384: Loop: shift: playing 10, new record layer 11
+201 64384: Loop: Instant multiply by 2 new cycles 8
+201 64384: Layer: Set layer remainder feedback 127 at 0
+201 64512: Layer: Capture fade tail, 128 frames at 64896
+201 64512: Layer: Starting play fade in at 64896
+SyncMaster: Host drift 238
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 246
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift 248
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift 250
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift 252
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift 214
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 256
+ERROR: HostAnalyzer: Transport loop detected
+101 34816: Function Reset down
+101 34816: Layer: Capture fade tail, 128 frames at 35328
+101 34816: Loop: Set mode reset
+Transport: Disconnecting from 1
+201 121856: Function Reset down
+201 121856: Layer: Capture fade tail, 128 frames at 122368
+201 121856: Loop: Set mode reset
+SyncMaster: Host drift 257
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 259
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+701 -256: Function Record down
+701 -256: EventManager: Add event Record(Record) 0
+701 -256: Loop: Set mode play
+701 -47: E: Record(Record) 0
+701 0: Loop: Set mode record
+701 0: Layer: Starting record fade in
+701 16896: Function Record down
+701 16896: Loop: prepareLoop: loop frames 17152 remaining 256
+701 16896: Layer: pending frames 256
+701 16896: Sync: Scheduled RecordStop at 17152
+701 16896: EventManager: Add event RecordStop(Record) 17152
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 17152
+701 17110: Layer: Starting play fade in at 256
+701 17110: E: RecordStop(Record) 17152
+701 17152: Loop: shift: playing 12, new record layer 13
+701 0: Loop: Set mode play
+701 0: Function Mute down
+701 0: EventManager: Add event Mute(Mute) 256
+701 0: EventManager: Add event JumpPlay( ) 0
+701 0: EventManager: Jump frame 256 latency loss 256
+701 0: E: JumpPlay 0
+701 0: Loop: Jump forcing mute on
+701 0: Loop: Playback jumping from 512 to frame 512 of layer 12 latency loss 256
+701 0: Layer: Applying fade out before frame 17152
+701 181: Layer: Capture fade tail, 128 frames at 512
+701 181: E: Mute(Mute) 256
+701 256: Loop: Set mode mute
+SyncMaster: Host drift 246
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+701 7424: Function RestartOnce down
+701 7424: EventManager: Add pending event Switch(RestartOnce) 0
+701 7424: Confirm: Switch at 7424 quantized from 7680
+701 7424: EventManager: Add event JumpPlay( ) 7424
+701 7424: EventManager: Jump frame 7424 latency loss 512
+701 7424: Loop: Switch latency loss 512
+701 7424: E: JumpPlay 7424
+701 7424: Loop: Jump forcing mute off
+701 7424: Loop: Playback jumping from 7936 to frame 512 of layer 12 latency loss 512
+701 7424: E: Switch(RestartOnce) 7424
+701 7424: Loop: Set mode play
+701 0: EventManager: Add event Validate( ) 0
+701 0: EventManager: Add event Mute(MuteOn) 17152
+701 0: EventManager: Add event JumpPlay( ) 16640
+701 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 7424
+701 0: E: Validate 0
+701 115: Layer: Starting play fade in at 512
+701 11776: Function RestartOnce down
+701 11776: EventManager: Add pending event Switch(RestartOnce) 0
+701 11776: Confirm: Switch at 11776 quantized from 12032
+701 11776: EventManager: Add event JumpPlay( ) 11776
+701 11776: EventManager: Jump frame 11776 latency loss 512
+701 11776: Loop: Switch latency loss 512
+701 11776: E: JumpPlay 11776
+701 11776: Loop: Playback jumping from 12288 to frame 512 of layer 12 latency loss 512
+701 11776: E: Switch(RestartOnce) 11776
+701 0: EventManager: Add event Validate( ) 0
+ERROR: 701 0: Loop: Ignoring transfer of active event during switch!
+ERROR: 701 0: Loop: Ignoring transfer of active event during switch!
+701 0: EventManager: Add event Mute(MuteOn) 17152
+701 0: EventManager: Add event JumpPlay( ) 16640
+701 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 11776
+ERROR: Freeing event still on a list!
+701 0: E: Validate 0
+701 148: Layer: Capture fade tail, 128 frames at 12288
+701 148: Layer: Starting play fade in at 512
+701 8448: Function RestartOnce down
+701 8448: EventManager: Add pending event Switch(RestartOnce) 0
+701 8448: Confirm: Switch at 8448 quantized from 8704
+701 8448: EventManager: Add event JumpPlay( ) 8448
+701 8448: EventManager: Jump frame 8448 latency loss 512
+701 8448: Loop: Switch latency loss 512
+701 8448: E: JumpPlay 8448
+701 8448: Loop: Playback jumping from 8960 to frame 512 of layer 12 latency loss 512
+701 8448: E: Switch(RestartOnce) 8448
+701 0: EventManager: Add event Validate( ) 0
+ERROR: 701 0: Loop: Ignoring transfer of active event during switch!
+ERROR: 701 0: Loop: Ignoring transfer of active event during switch!
+701 0: EventManager: Add event Mute(MuteOn) 17152
+701 0: EventManager: Add event JumpPlay( ) 16640
+701 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 8448
+ERROR: Freeing event still on a list!
+701 0: E: Validate 0
+701 167: Layer: Capture fade tail, 128 frames at 8960
+701 167: Layer: Starting play fade in at 512
+701 9472: Function RestartOnce down
+701 9472: EventManager: Add pending event Switch(RestartOnce) 0
+701 9472: Confirm: Switch at 9472 quantized from 9728
+701 9472: EventManager: Add event JumpPlay( ) 9472
+701 9472: EventManager: Jump frame 9472 latency loss 512
+701 9472: Loop: Switch latency loss 512
+701 9472: E: JumpPlay 9472
+701 9472: Loop: Playback jumping from 9984 to frame 512 of layer 12 latency loss 512
+701 9472: E: Switch(RestartOnce) 9472
+701 0: EventManager: Add event Validate( ) 0
+ERROR: 701 0: Loop: Ignoring transfer of active event during switch!
+ERROR: 701 0: Loop: Ignoring transfer of active event during switch!
+701 0: EventManager: Add event Mute(MuteOn) 17152
+701 0: EventManager: Add event JumpPlay( ) 16640
+701 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 9472
+ERROR: Freeing event still on a list!
+701 0: E: Validate 0
+701 54: Layer: Capture fade tail, 128 frames at 9984
+701 54: Layer: Starting play fade in at 512
+701 9472: Function RestartOnce down
+701 9472: EventManager: Add pending event Switch(RestartOnce) 0
+701 9472: Confirm: Switch at 9472 quantized from 9728
+701 9472: EventManager: Add event JumpPlay( ) 9472
+701 9472: EventManager: Jump frame 9472 latency loss 512
+701 9472: Loop: Switch latency loss 512
+701 9472: E: JumpPlay 9472
+701 9472: Loop: Playback jumping from 9984 to frame 512 of layer 12 latency loss 512
+701 9472: E: Switch(RestartOnce) 9472
+701 0: EventManager: Add event Validate( ) 0
+ERROR: 701 0: Loop: Ignoring transfer of active event during switch!
+ERROR: 701 0: Loop: Ignoring transfer of active event during switch!
+701 0: EventManager: Add event Mute(MuteOn) 17152
+701 0: EventManager: Add event JumpPlay( ) 16640
+701 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 9472
+ERROR: Freeing event still on a list!
+701 0: E: Validate 0
+701 163: Layer: Capture fade tail, 128 frames at 9984
+701 163: Layer: Starting play fade in at 512
+701 11749: Function RestartOnce down
+701 11749: EventManager: Add pending event Switch(RestartOnce) 0
+701 11749: Confirm: Switch at 11749 quantized from 12005
+701 11749: EventManager: Add event JumpPlay( ) 11749
+701 11749: EventManager: Jump frame 11749 latency loss 512
+701 11749: Loop: Switch latency loss 512
+701 11749: E: JumpPlay 11749
+701 11749: Loop: Playback jumping from 12261 to frame 512 of layer 12 latency loss 512
+701 11749: E: Switch(RestartOnce) 11749
+701 0: EventManager: Add event Validate( ) 0
+ERROR: 701 0: Loop: Ignoring transfer of active event during switch!
+ERROR: 701 0: Loop: Ignoring transfer of active event during switch!
+701 0: EventManager: Add event Mute(MuteOn) 17152
+701 0: EventManager: Add event JumpPlay( ) 16640
+701 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 11749
+ERROR: Freeing event still on a list!
+701 0: E: Validate 0
+701 27: Layer: Capture fade tail, 128 frames at 12261
+701 27: Layer: Starting play fade in at 512
+701 16489: E: JumpPlay 16640
+701 16640: Loop: Jump forcing mute on
+701 16640: Loop: Playback jumping from 17152 to frame 0 of layer 12 latency loss 0
+701 16935: E: Mute(MuteOn) 17152
+701 17152: Loop: Set mode mute
+SyncMaster: Host drift 263
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+701 6427: Function RestartOnce down
+701 6427: EventManager: Add pending event Switch(RestartOnce) 0
+701 6427: Confirm: Switch at 6427 quantized from 6683
+701 6427: EventManager: Add event JumpPlay( ) 6427
+701 6427: EventManager: Jump frame 6427 latency loss 512
+701 6427: Loop: Switch latency loss 512
+701 6427: E: JumpPlay 6427
+701 6427: Loop: Jump forcing mute off
+701 6427: Loop: Playback jumping from 6939 to frame 512 of layer 12 latency loss 512
+701 6427: E: Switch(RestartOnce) 6427
+701 6427: Loop: Set mode play
+701 0: EventManager: Add event Validate( ) 0
+701 0: EventManager: Add event Mute(MuteOn) 17152
+701 0: EventManager: Add event JumpPlay( ) 16640
+701 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 6427
+701 0: E: Validate 0
+701 40: Layer: Starting play fade in at 512
+701 15872: Function RestartOnce down
+701 15872: EventManager: Add pending event Switch(RestartOnce) 0
+701 15872: Confirm: Switch at 15872 quantized from 16128
+701 15872: EventManager: Add event JumpPlay( ) 15872
+701 15872: EventManager: Jump frame 15872 latency loss 512
+701 15872: Loop: Switch latency loss 512
+701 15872: E: JumpPlay 15872
+701 15872: Loop: Playback jumping from 16384 to frame 512 of layer 12 latency loss 512
+701 15872: E: Switch(RestartOnce) 15872
+701 0: EventManager: Add event Validate( ) 0
+ERROR: 701 0: Loop: Ignoring transfer of active event during switch!
+ERROR: 701 0: Loop: Ignoring transfer of active event during switch!
+701 0: EventManager: Add event Mute(MuteOn) 17152
+701 0: EventManager: Add event JumpPlay( ) 16640
+701 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 15872
+ERROR: Freeing event still on a list!
+701 0: E: Validate 0
+701 211: Layer: Capture fade tail, 128 frames at 16384
+701 211: Layer: Starting play fade in at 512
+601 -256: Function Record down
+601 -256: EventManager: Add event Record(Record) 0
+601 -256: Loop: Set mode play
+601 -178: E: Record(Record) 0
+601 0: Loop: Set mode record
+601 0: Layer: Starting record fade in
+601 8960: Function Record down
+601 8960: Loop: prepareLoop: loop frames 9216 remaining 256
+601 8960: Layer: pending frames 256
+601 8960: Sync: Scheduled RecordStop at 9216
+601 8960: EventManager: Add event RecordStop(Record) 9216
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 9216
+601 9180: Layer: Starting play fade in at 256
+601 9180: E: RecordStop(Record) 9216
+ERROR: Tempo exceeds maximum 160
+601 9216: Loop: shift: playing 14, new record layer 15
+601 0: Loop: Set mode play
+Transport: Connecting to 6
+Transport: Changing clock tempo
+601 0: Layer: Applying fade out before frame 9216
+701 12252: Function RestartOnce down
+701 12252: EventManager: Add pending event Switch(RestartOnce) 0
+701 12252: Confirm: Switch at 12252 quantized from 12508
+701 12252: EventManager: Add event JumpPlay( ) 12252
+701 12252: EventManager: Jump frame 12252 latency loss 512
+701 12252: Loop: Switch latency loss 512
+701 12252: E: JumpPlay 12252
+701 12252: Loop: Playback jumping from 12764 to frame 512 of layer 12 latency loss 512
+701 12252: E: Switch(RestartOnce) 12252
+701 0: EventManager: Add event Validate( ) 0
+ERROR: 701 0: Loop: Ignoring transfer of active event during switch!
+ERROR: 701 0: Loop: Ignoring transfer of active event during switch!
+701 0: EventManager: Add event Mute(MuteOn) 17152
+701 0: EventManager: Add event JumpPlay( ) 16640
+701 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 12252
+ERROR: Freeing event still on a list!
+701 0: E: Validate 0
+701 178: Layer: Capture fade tail, 128 frames at 12764
+701 178: Layer: Starting play fade in at 512
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: DriftMonitor: Drift starting to get out of hand -4084
+ERROR: HostAnalyzer: Transport loop detected
+601 1536: Function Overdub down
+601 1536: EventManager: Add event Overdub(Overdub) 9216
+601 9169: E: Overdub(Overdub) 9216
+601 9216: Loop: Set mode overdub
+701 16593: E: JumpPlay 16640
+701 16640: Loop: Jump forcing mute on
+701 16640: Loop: Playback jumping from 17152 to frame 0 of layer 12 latency loss 0
+601 0: Layer: Starting record fade in
+701 17038: E: Mute(MuteOn) 17152
+701 17152: Loop: Set mode mute
+701 5457: Function RestartOnce down
+701 5457: EventManager: Add pending event Switch(RestartOnce) 0
+701 5457: Confirm: Switch at 5457 quantized from 5713
+701 5457: EventManager: Add event JumpPlay( ) 5457
+701 5457: EventManager: Jump frame 5457 latency loss 512
+701 5457: Loop: Switch latency loss 512
+701 5457: E: JumpPlay 5457
+701 5457: Loop: Jump forcing mute off
+701 5457: Loop: Playback jumping from 5969 to frame 512 of layer 12 latency loss 512
+701 5457: E: Switch(RestartOnce) 5457
+701 5457: Loop: Set mode play
+701 0: EventManager: Add event Validate( ) 0
+701 0: EventManager: Add event Mute(MuteOn) 17152
+701 0: EventManager: Add event JumpPlay( ) 16640
+701 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 5457
+701 0: E: Validate 0
+701 175: Layer: Starting play fade in at 512
+601 9216: Loop: shift: playing 15, new record layer 16
+601 0: Layer: Seamless shift, deferring fade out
+601 0: Layer: Seamless shift, deferring fade in
+601 8448: Function Overdub down
+601 8448: EventManager: Add event Overdub(Overdub) 9216
+601 9008: E: Overdub(Overdub) 9216
+601 9216: Loop: Set mode play
+601 9216: Loop: shift: playing 16, new record layer 17
+601 0: Layer: Applying fade out before frame 9216
+701 15279: Function RestartOnce down
+701 15279: EventManager: Add pending event Switch(RestartOnce) 0
+701 15279: Confirm: Switch at 15279 quantized from 15535
+701 15279: EventManager: Add event JumpPlay( ) 15279
+701 15279: EventManager: Jump frame 15279 latency loss 512
+701 15279: Loop: Switch latency loss 512
+701 15279: E: JumpPlay 15279
+701 15279: Loop: Playback jumping from 15791 to frame 512 of layer 12 latency loss 512
+701 15279: E: Switch(RestartOnce) 15279
+701 0: EventManager: Add event Validate( ) 0
+ERROR: 701 0: Loop: Ignoring transfer of active event during switch!
+ERROR: 701 0: Loop: Ignoring transfer of active event during switch!
+701 0: EventManager: Add event Mute(MuteOn) 17152
+701 0: EventManager: Add event JumpPlay( ) 16640
+701 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 15279
+ERROR: Freeing event still on a list!
+701 0: E: Validate 0
+701 95: Layer: Capture fade tail, 128 frames at 15791
+701 95: Layer: Starting play fade in at 512
+601 3072: Function Overdub down
+601 3072: EventManager: Add event Overdub(Overdub) 9216
+701 12288: Function Mute down
+701 12288: Escaping quantized event Mute(MuteOn) 17152
+Remove event Mute(MuteOn) 17152
+Remove event JumpPlay( ) 16640
+701 12288: EventManager: Undo event Mute
+701 12288: Function Mute down
+701 12288: EventManager: Add event Mute(Mute) 12544
+701 12288: EventManager: Add event JumpPlay( ) 12288
+701 12288: EventManager: Jump frame 12544 latency loss 256
+701 12288: E: JumpPlay 12288
+701 12288: Loop: Jump forcing mute on
+701 12288: Loop: Playback jumping from 12800 to frame 12800 of layer 12 latency loss 256
+701 12350: Layer: Capture fade tail, 128 frames at 12800
+701 12350: E: Mute(Mute) 12544
+701 12544: Loop: Set mode mute
+701 13056: Function RestartOnce down
+701 13056: EventManager: Add pending event Switch(RestartOnce) 0
+701 13056: Confirm: Switch at 13056 quantized from 13312
+701 13056: EventManager: Add event JumpPlay( ) 13056
+701 13056: EventManager: Jump frame 13056 latency loss 512
+701 13056: Loop: Switch latency loss 512
+701 13056: E: JumpPlay 13056
+701 13056: Loop: Jump forcing mute off
+701 13056: Loop: Playback jumping from 13568 to frame 512 of layer 12 latency loss 512
+701 13056: E: Switch(RestartOnce) 13056
+701 13056: Loop: Set mode play
+701 0: EventManager: Add event Validate( ) 0
+701 0: EventManager: Add event Mute(MuteOn) 17152
+701 0: EventManager: Add event JumpPlay( ) 16640
+701 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 13056
+701 0: E: Validate 0
+701 185: Layer: Starting play fade in at 512
+601 9070: E: Overdub(Overdub) 9216
+601 9216: Loop: Set mode overdub
+601 0: Layer: Starting record fade in
+SyncMaster: Host drift -3596
+601 6144: Function Overdub down
+601 6144: EventManager: Add event Overdub(Overdub) 9216
+701 11008: Function Mute down
+701 11008: Escaping quantized event Mute(MuteOn) 17152
+Remove event Mute(MuteOn) 17152
+Remove event JumpPlay( ) 16640
+701 11008: EventManager: Undo event Mute
+701 11008: Function Mute down
+701 11008: EventManager: Add event Mute(Mute) 11264
+701 11008: EventManager: Add event JumpPlay( ) 11008
+701 11008: EventManager: Jump frame 11264 latency loss 256
+701 11008: E: JumpPlay 11008
+701 11008: Loop: Jump forcing mute on
+701 11008: Loop: Playback jumping from 11520 to frame 11520 of layer 12 latency loss 256
+701 11103: Layer: Capture fade tail, 128 frames at 11520
+701 11103: E: Mute(Mute) 11264
+701 11264: Loop: Set mode mute
+601 9212: E: Overdub(Overdub) 9216
+601 9216: Loop: Set mode play
+601 9216: Loop: shift: playing 17, new record layer 18
+601 0: Layer: Applying fade out before frame 9216
+701 13056: Function RestartOnce down
+701 13056: EventManager: Add pending event Switch(RestartOnce) 0
+701 13056: Confirm: Switch at 13056 quantized from 13312
+701 13056: EventManager: Add event JumpPlay( ) 13056
+701 13056: EventManager: Jump frame 13056 latency loss 512
+701 13056: Loop: Switch latency loss 512
+701 13056: E: JumpPlay 13056
+701 13056: Loop: Jump forcing mute off
+701 13056: Loop: Playback jumping from 13568 to frame 512 of layer 12 latency loss 512
+701 13056: E: Switch(RestartOnce) 13056
+701 13056: Loop: Set mode play
+701 0: EventManager: Add event Validate( ) 0
+701 0: EventManager: Add event Mute(MuteOn) 17152
+701 0: EventManager: Add event JumpPlay( ) 16640
+701 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 13056
+701 0: E: Validate 0
+701 53: Layer: Starting play fade in at 512
+ERROR: MslSession: Reference to unresolved symbol size
+ERROR: MslSymbol::assembleExternalArguments: Not enough arguments in external function call
+ERROR: MslSymbol::assembleExternalArguments: Not enough arguments in external function call
+ERROR: MslSymbol::assembleExternalArguments: Not enough arguments in external function call
+ERROR: MidiOut: Missing message type
+ERROR: MslSession: Error calling external function
+501 -256: Function Record down
+501 -256: EventManager: Add event Record(Record) 0
+501 -256: Loop: Set mode play
 ERROR: SyncRecorder: Potential startPad anomoly
 ERROR: SyncRecorder: Unusual startPad adjustment
-301 -145: E: Record(Record) 0
-301 0: Loop: Set mode record
-301 0: Layer: Starting record fade in
-SyncMaster: Host drift -10
+501 -160: E: Record(Record) 0
+501 0: Loop: Set mode record
+501 0: Layer: Starting record fade in
+701 15650: Function RestartOnce down
+701 15650: EventManager: Add pending event Switch(RestartOnce) 0
+701 15650: Confirm: Switch at 15650 quantized from 15906
+701 15650: EventManager: Add event JumpPlay( ) 15650
+701 15650: EventManager: Jump frame 15650 latency loss 512
+701 15650: Loop: Switch latency loss 512
+701 15650: E: JumpPlay 15650
+701 15650: Loop: Playback jumping from 16162 to frame 512 of layer 12 latency loss 512
+701 15650: E: Switch(RestartOnce) 15650
+701 0: EventManager: Add event Validate( ) 0
+ERROR: 701 0: Loop: Ignoring transfer of active event during switch!
+ERROR: 701 0: Loop: Ignoring transfer of active event during switch!
+701 0: EventManager: Add event Mute(MuteOn) 17152
+701 0: EventManager: Add event JumpPlay( ) 16640
+701 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 15650
+ERROR: Freeing event still on a list!
+701 0: E: Validate 0
+701 222: Layer: Capture fade tail, 128 frames at 16162
+701 222: Layer: Starting play fade in at 512
 ERROR: HostAnalyzer: Transport loop detected
-ERROR: MslPools: Lingering bindings in pooled stack
-ERROR: MslPools: Lingering inList in pooled stack
-Supervisor: Mobius is late on a refresh request
-Supervisor: Mobius is late on a refresh request
-Supervisor: Mobius is late on a refresh request
+ERROR: HostAnalyzer: Adjusting startPpq forward
+701 16606: E: JumpPlay 16640
+701 16640: Loop: Jump forcing mute on
+701 16640: Loop: Playback jumping from 17152 to frame 0 of layer 12 latency loss 0
+701 17118: E: Mute(MuteOn) 17152
+701 17152: Loop: Set mode mute
+501 30976: Function OverdubOff down
+501 30976: Sync: Added pulsed RecordStop
+501 30976: EventManager: Add pending event RecordStop(Record) 36864
+501 30976: EventManager: Add event Overdub(OverdubOff) 0
+501 30976: Function Mute down
+501 30976: Sync: Reusing RecordStopEvent
+501 30976: EventManager: Add event Mute(Mute) 0
+501 30976: EventManager: Add event JumpPlay( ) 0
+501 30976: EventManager: Jump frame 0 latency loss 512
+501 36864: Sync: Stopping after 4 goal units reached
+501 36864: Loop: prepareLoop: loop frames 36864 remaining 0
+501 36864: Sync: Activating RecordStop at 36864 frames
+501 36864: E: RecordStop(Record) 36864
+501 36864: Loop: shift: playing 19, new record layer 20
+501 0: Loop: Set mode play
+501 0: E: Overdub(OverdubOff) 0
+501 0: E: JumpPlay 0
+501 0: Loop: Jump forcing mute on
+501 0: Loop: Playback jumping from 512 to frame 512 of layer 19 latency loss 512
+501 0: E: Mute(Mute) 0
+501 0: Loop: Set mode mute
+501 0: Layer: Applying fade out before frame 36864
+701 14814: Function RestartOnce down
+701 14814: EventManager: Add pending event Switch(RestartOnce) 0
+701 14814: Confirm: Switch at 14814 quantized from 15070
+701 14814: EventManager: Add event JumpPlay( ) 14814
+701 14814: EventManager: Jump frame 14814 latency loss 512
+701 14814: Loop: Switch latency loss 512
+701 14814: E: JumpPlay 14814
+701 14814: Loop: Jump forcing mute off
+701 14814: Loop: Playback jumping from 15326 to frame 512 of layer 12 latency loss 512
+701 14814: E: Switch(RestartOnce) 14814
+701 14814: Loop: Set mode play
+701 0: EventManager: Add event Validate( ) 0
+701 0: EventManager: Add event Mute(MuteOn) 17152
+701 0: EventManager: Add event JumpPlay( ) 16640
+701 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 14814
+701 0: E: Validate 0
+701 120: Layer: Starting play fade in at 512
+701 16608: E: JumpPlay 16640
+701 16640: Loop: Jump forcing mute on
+701 16640: Loop: Playback jumping from 17152 to frame 0 of layer 12 latency loss 0
+701 17054: E: Mute(MuteOn) 17152
+701 17152: Loop: Set mode mute
+SyncMaster: Host drift -3594
+601 6144: Function Reset down
+601 6144: Layer: Capture fade tail, 128 frames at 6656
+601 6144: Loop: Set mode reset
+Transport: Disconnecting from 6
+701 768: Function Reset down
+701 768: Loop: Set mode reset
+501 17920: Function Reset down
+501 17920: Loop: Set mode reset
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3593
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3591
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3589
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3616
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3585
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3583
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3581
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3584
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3578
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3576
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3574
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3572
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3608
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3569
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3567
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3565
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3576
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3561
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3559
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3558
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3556
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3600
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3552
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3550
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3548
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3568
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3545
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3543
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3541
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3539
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3537
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3535
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3534
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3532
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3560
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3528
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3526
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3524
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3528
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3521
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3519
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3517
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3515
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3552
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3511
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3510
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3508
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3520
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3504
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3502
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3500
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3498
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3497
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3495
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3493
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3491
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3512
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3487
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3486
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3484
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3482
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3480
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3478
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3476
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3474
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3504
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3471
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3469
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3467
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3472
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3463
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3462
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3460
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3458
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3496
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3454
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3452
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3450
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3464
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3447
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3445
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3443
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3441
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3439
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3438
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3436
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3434
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3456
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3430
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3428
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3426
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3425
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3423
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3421
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3419
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3417
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3448
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3414
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3412
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3410
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3416
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3406
+MobiusPluginAudioProcessorEditor: Destructing
+Supervisor::closePluginEditor
+MobiusPluginAudioProcessorEditor: Constructing
+Supervisor::getPluginEditorComponent
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3404
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3403
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+801 -256: Function Record down
+801 -256: EventManager: Add event Record(Record) 0
+801 -256: Loop: Set mode play
+801 -33: E: Record(Record) 0
+801 0: Loop: Set mode record
+801 0: Layer: Starting record fade in
+SyncMaster: Host drift -3401
+801 35241: Function Record down
+ERROR: 801 35241: Sync: Scheduling RecordStop with number of frames
+801 35241: Loop: prepareLoop: loop frames 35497 remaining 256
+801 35241: Layer: pending frames 256
+801 35241: Sync: Scheduled RecordStop at 35497
+801 35241: EventManager: Add event RecordStop(Record) 35497
+801 35395: Layer: Starting play fade in at 256
+801 35395: E: RecordStop(Record) 35497
+ERROR: Grinder had no results
+801 35497: Loop: shift: playing 21, new record layer 22
+801 0: Loop: Set mode play
+801 0: Layer: Applying fade out before frame 35497
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3440
+801 31662: Function Reset down
+801 31662: Layer: Capture fade tail, 128 frames at 32174
+801 31662: Loop: Set mode reset
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3397
+ERROR: HostAnalyzer: Transport loop detected
+801 -256: Function Record down
+801 -256: EventManager: Add event Record(Record) 0
+801 -256: Loop: Set mode play
+801 -189: E: Record(Record) 0
+801 0: Loop: Set mode record
+801 0: Layer: Starting record fade in
+SyncMaster: Host drift -3395
+801 36608: Function Record down
+801 36608: Loop: prepareLoop: loop frames 36864 remaining 256
+801 36608: Layer: pending frames 256
+801 36608: Sync: Scheduled RecordStop at 36864
+801 36608: EventManager: Add event RecordStop(Record) 36864
+801 36798: Layer: Starting play fade in at 256
+801 36798: E: RecordStop(Record) 36864
+ERROR: Grinder had no results
+801 36864: Loop: shift: playing 23, new record layer 24
+801 0: Loop: Set mode play
+801 0: Layer: Applying fade out before frame 36864
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3393
+801 5376: Function Overdub down
+801 5376: EventManager: Add event Overdub(Overdub) 36864
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+801 36847: E: Overdub(Overdub) 36864
+801 36864: Loop: Set mode overdub
+801 0: Layer: Starting record fade in
+801 11008: Function Overdub down
+801 11008: EventManager: Add event Overdub(Overdub) 36864
+SyncMaster: Host drift -3408
+801 36748: E: Overdub(Overdub) 36864
+801 36864: Loop: Set mode play
+801 36864: Loop: shift: playing 24, new record layer 25
+801 0: Layer: Applying fade out before frame 36864
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3390
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3388
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3386
+801 6656: Function Overdub down
+801 6656: EventManager: Add event Overdub(Overdub) 36864
+ERROR: HostAnalyzer: Transport loop detected
+801 36846: E: Overdub(Overdub) 36864
+801 36864: Loop: Set mode overdub
+801 0: Layer: Starting record fade in
+801 24576: Function Overdub down
+801 24576: EventManager: Add event Overdub(Overdub) 36864
+SyncMaster: Host drift -3384
+801 36747: E: Overdub(Overdub) 36864
+801 36864: Loop: Set mode play
+801 36864: Loop: shift: playing 25, new record layer 26
+801 0: Layer: Applying fade out before frame 36864
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3382
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3380
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3379
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3377
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3400
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3373
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3371
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3369
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3368
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3366
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3364
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3362
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3360
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3392
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3356
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3355
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -3353
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3360
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3349
+101 -256: Function Record down
+101 -256: EventManager: Add event Record(Record) 0
+101 -256: Loop: Set mode play
+101 -170: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -3347
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+101 131840: Function Record down
+101 131840: Loop: prepareLoop: loop frames 132096 remaining 256
+101 131840: Layer: pending frames 256
+101 131840: Sync: Scheduled RecordStop at 132096
+101 131840: EventManager: Add event RecordStop(Record) 132096
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 132096
+101 131961: Layer: Starting play fade in at 256
+101 131961: E: RecordStop(Record) 132096
+101 132096: Loop: shift: playing 27, new record layer 28
+101 0: Loop: Set mode play
+Transport: Connecting to 1
+Transport: Changing clock tempo
+101 0: Layer: Applying fade out before frame 132096
+SyncMaster: Host drift -3345
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+101 76032: Function Reset down
+101 76032: Layer: Capture fade tail, 128 frames at 76544
+101 76032: Loop: Set mode reset
+Transport: Disconnecting from 1
+SyncMaster: Host drift -3343
+MslConductor: Starting new concurrent session
+MslConductor: Starting new concurrent session
+101 -256: Function Record down
+101 -256: EventManager: Add event Record(Record) 0
+101 -256: Loop: Set mode play
+101 -25: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+HostAnalyzer: Stop
+HostAnalyzer: New host tempo 80.000000
+HostAnalyzer: Changing unit length 33076
+HostAnalyzer: Start
+ERROR: HostAnalyzer: Possible host loop of 1 beat or less
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -208
+101 138752: Function Record down
+101 138752: Loop: prepareLoop: loop frames 139008 remaining 256
+101 138752: Layer: pending frames 256
+101 138752: Sync: Scheduled RecordStop at 139008
+101 138752: EventManager: Add event RecordStop(Record) 139008
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 139008
+101 138752: E: RecordStop(Record) 139008
+101 139008: Layer: Starting play fade in at 256
+101 139008: Loop: shift: playing 29, new record layer 30
+101 0: Loop: Set mode play
+Transport: Connecting to 1
+Transport: Changing clock tempo
+101 0: Layer: Applying fade out before frame 139008
+101 73216: Function Reset down
+101 73216: Layer: Capture fade tail, 128 frames at 73728
+101 73216: Loop: Set mode reset
+Transport: Disconnecting from 1
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -212
+HostAnalyzer: New host tempo 152.000000
+HostAnalyzer: Changing unit length 17408
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Possible host loop of 1 beat or less
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -182
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -182
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -183
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -183
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -184
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -184
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -184
+801 2681: Function Reset down
+801 2681: Layer: Capture fade tail, 128 frames at 3193
+801 2681: Loop: Set mode reset
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -185
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -185
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -186
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -186
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -186
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -187
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -187
+801 -256: Function Record down
+801 -256: EventManager: Add event Record(Record) 0
+801 -256: Loop: Set mode play
+801 -145: E: Record(Record) 0
+801 0: Loop: Set mode record
+801 0: Layer: Starting record fade in
+801 34048: Function Record down
+801 34048: Loop: prepareLoop: loop frames 34304 remaining 256
+801 34048: Layer: pending frames 256
+801 34048: Sync: Scheduled RecordStop at 34304
+801 34048: EventManager: Add event RecordStop(Record) 34304
+801 34127: Layer: Starting play fade in at 256
+801 34127: E: RecordStop(Record) 34304
+ERROR: Grinder had no results
+801 34304: Loop: shift: playing 31, new record layer 32
+801 0: Loop: Set mode play
+801 0: Layer: Applying fade out before frame 34304
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -188
+801 14080: Function Overdub down
+801 14080: EventManager: Add event Overdub(Overdub) 34304
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -188
+801 34211: E: Overdub(Overdub) 34304
+801 34304: Loop: Set mode overdub
+801 0: Layer: Starting record fade in
+801 19968: Function Overdub down
+801 19968: EventManager: Add event Overdub(Overdub) 34304
+801 34179: E: Overdub(Overdub) 34304
+801 34304: Loop: Set mode play
+801 34304: Loop: shift: playing 32, new record layer 33
+801 0: Layer: Applying fade out before frame 34304
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -189
+801 3584: Function Overdub down
+801 3584: EventManager: Add event Overdub(Overdub) 34304
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -189
+801 34264: E: Overdub(Overdub) 34304
+801 34304: Loop: Set mode overdub
+801 0: Layer: Starting record fade in
+801 28160: Function Overdub down
+801 28160: EventManager: Add event Overdub(Overdub) 34304
+801 34232: E: Overdub(Overdub) 34304
+801 34304: Loop: Set mode play
+801 34304: Loop: shift: playing 33, new record layer 34
+801 0: Layer: Applying fade out before frame 34304
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -189
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -190
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -190
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -191
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -191
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -192
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -192
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -192
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -193
+801 30464: Function OverdubOff down
+801 30464: EventManager: Add event Overdub(OverdubOff) 34304
+801 30464: Function Mute down
+801 30464: EventManager: Add event Mute(Mute) 30720
+801 30464: EventManager: Add event JumpPlay( ) 30464
+801 30464: EventManager: Jump frame 30720 latency loss 256
+801 30464: E: JumpPlay 30464
+801 30464: Loop: Jump forcing mute on
+801 30464: Loop: Playback jumping from 30976 to frame 30976 of layer 33 latency loss 256
+801 30569: Layer: Capture fade tail, 128 frames at 30976
+801 30569: E: Mute(Mute) 30720
+801 30720: Loop: Set mode mute
+801 34196: E: Overdub(OverdubOff) 34304
+801 31232: Function OverdubOff down
+801 31232: EventManager: Add event Overdub(OverdubOff) 34304
+801 31232: Function Mute down
+801 31232: EventManager: Add event Mute(Mute) 31488
+801 31232: EventManager: Add event JumpPlay( ) 31232
+801 31232: EventManager: Jump frame 31488 latency loss 256
+801 31232: E: JumpPlay 31232
+801 31232: Loop: Jump forcing mute off
+801 31232: Loop: Playback jumping from 31744 to frame 31744 of layer 33 latency loss 256
+801 31263: Layer: Starting play fade in at 31744
+801 31444: E: Mute(Mute) 31488
+801 31488: Loop: Set mode play
+801 34164: E: Overdub(OverdubOff) 34304
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -193
+801 24064: Function Reset down
+801 24064: Layer: Capture fade tail, 128 frames at 24576
+801 24064: Loop: Set mode reset
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -194
+801 -256: Function Record down
+801 -256: EventManager: Add event Record(Record) 0
+801 -256: Loop: Set mode play
+801 -2: E: Record(Record) 0
+801 0: Loop: Set mode record
+801 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -194
+801 43008: Function Record down
+801 43008: Loop: prepareLoop: loop frames 43264 remaining 256
+801 43008: Layer: pending frames 256
+801 43008: Sync: Scheduled RecordStop at 43264
+801 43008: EventManager: Add event RecordStop(Record) 43264
+801 43155: Layer: Starting play fade in at 256
+801 43155: E: RecordStop(Record) 43264
+ERROR: Grinder had no results
+801 43264: Loop: shift: playing 35, new record layer 36
+801 0: Loop: Set mode play
+801 0: Layer: Applying fade out before frame 43264
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -194
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -195
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -195
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -196
+801 26112: Function Reset down
+801 26112: Layer: Capture fade tail, 128 frames at 26624
+801 26112: Loop: Set mode reset
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -196
+801 -256: Function Record down
+801 -256: EventManager: Add event Record(Record) 0
+801 -256: Loop: Set mode play
+801 -69: E: Record(Record) 0
+801 0: Loop: Set mode record
+801 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -197
+801 63744: Function Record down
+801 63744: Loop: prepareLoop: loop frames 64000 remaining 256
+801 63744: Layer: pending frames 256
+801 63744: Sync: Scheduled RecordStop at 64000
+801 63744: EventManager: Add event RecordStop(Record) 64000
+801 63760: Layer: Starting play fade in at 256
+801 63941: E: RecordStop(Record) 64000
+ERROR: Grinder had no results
+801 64000: Loop: shift: playing 37, new record layer 38
+801 0: Loop: Set mode play
+801 0: Layer: Applying fade out before frame 64000
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -197
+801 41984: Function Overdub down
+801 41984: EventManager: Add event Overdub(Overdub) 64000
+801 63952: E: Overdub(Overdub) 64000
+801 64000: Loop: Set mode overdub
+801 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -197
+801 64000: Loop: shift: playing 38, new record layer 39
+801 0: Layer: Seamless shift, deferring fade out
+801 0: Layer: Seamless shift, deferring fade in
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -198
+801 51456: Function OverdubOff down
+801 51456: EventManager: Add event Overdub(OverdubOff) 64000
+801 51456: Function Mute down
+801 51456: EventManager: Add event Mute(Mute) 51712
+801 51456: EventManager: Add event JumpPlay( ) 51456
+801 51456: EventManager: Jump frame 51712 latency loss 256
+801 51456: E: JumpPlay 51456
+801 51456: Loop: Jump forcing mute on
+801 51456: Loop: Playback jumping from 51968 to frame 51968 of layer 38 latency loss 256
+801 51460: Layer: Capture fade tail, 128 frames at 51968
+801 51642: E: Mute(Mute) 51712
+801 51712: Loop: Set mode mute
+801 63972: E: Overdub(OverdubOff) 64000
+801 64000: Loop: shift: playing 39, new record layer 40
+801 0: Layer: Applying fade out before frame 64000
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -198
+801 1280: Function Reset down
+801 1280: Loop: Set mode reset
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -199
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -199
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -200
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -200
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -200
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -201
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -201
+801 -256: Function Record down
+801 -256: EventManager: Add event Record(Record) 0
+801 -256: Loop: Set mode play
+801 -63: E: Record(Record) 0
+801 0: Loop: Set mode record
+801 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -202
+801 81920: Function Record down
+801 81920: Loop: prepareLoop: loop frames 82176 remaining 256
+801 81920: Layer: pending frames 256
+801 81920: Sync: Scheduled RecordStop at 82176
+801 81920: EventManager: Add event RecordStop(Record) 82176
+801 82080: Layer: Starting play fade in at 256
+801 82080: E: RecordStop(Record) 82176
+801 82176: Loop: shift: playing 41, new record layer 42
+801 0: Loop: Set mode play
+801 0: Layer: Applying fade out before frame 82176
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -202
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -202
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -203
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -203
+801 7936: Function Reset down
+801 7936: Layer: Capture fade tail, 128 frames at 8448
+801 7936: Loop: Set mode reset
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -204
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -204
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -205
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -205
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -205
+MobiusPluginAudioProcessorEditor: Destructing
+Supervisor::closePluginEditor
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -206
+MobiusPluginAudioProcessorEditor: Constructing
+Supervisor::getPluginEditorComponent
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -206
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -207
+101 -256: Function SelectTrack down
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -207
+801 -256: Function Record down
+801 -256: EventManager: Add event Record(Record) 0
+801 -256: Loop: Set mode play
+801 -154: E: Record(Record) 0
+801 0: Loop: Set mode record
+801 0: Layer: Starting record fade in
+801 41728: Function Record down
+801 41728: Loop: prepareLoop: loop frames 41984 remaining 256
+801 41728: Layer: pending frames 256
+801 41728: Sync: Scheduled RecordStop at 41984
+801 41728: EventManager: Add event RecordStop(Record) 41984
+801 41734: Layer: Starting play fade in at 256
+801 41915: E: RecordStop(Record) 41984
+ERROR: Grinder had no results
+801 41984: Loop: shift: playing 43, new record layer 44
+801 0: Loop: Set mode play
+801 0: Layer: Applying fade out before frame 41984
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -208
+801 35584: Function Record down
+801 35584: EventManager: Add event Record(Record) 35840
+801 35738: Layer: Capture fade tail, 128 frames at 36096
+801 35738: E: Record(Record) 35840
+801 0: Loop: Set mode record
+801 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -208
+801 40704: Function Record down
+801 40704: Loop: prepareLoop: loop frames 40960 remaining 256
+801 40704: Layer: pending frames 256
+801 40704: Sync: Scheduled RecordStop at 40960
+801 40704: EventManager: Add event RecordStop(Record) 40960
+801 40880: Layer: Starting play fade in at 256
+801 40880: E: RecordStop(Record) 40960
+ERROR: Grinder had no results
+801 40960: Loop: shift: playing 44, new record layer 45
+801 0: Loop: Set mode play
+801 0: Layer: Applying fade out before frame 40960
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -208
+801 28928: Function Reset down
+801 28928: Layer: Capture fade tail, 128 frames at 29440
+801 28928: Loop: Set mode reset
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -209
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -209
+ERROR: MslSession: Missing operand
+ERROR: MslPools: Lingering child result in pooled stack

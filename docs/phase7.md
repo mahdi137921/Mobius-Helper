@@ -96,4 +96,5 @@ record, big stick hold actions, visualizer (phase 8).
 - State kept: 7y. 7z (reports on request) has no clear test result.
 - 7aa and 7ab were for undoing 7z and trying build 45. Dropped.
 - Decided: stay on build 47. No features removed without asking.
-- 7ad: trying the FL script as the SimFeedback trigger.
+- 7ad: FL script triggers SimFeedback. Works, but still freezes.
+- 7ae: `-NoWaitForLoopFeature` test switch.

@@ -18,50 +18,34 @@
       <Binding symbol="Overdub" trigger="note" value="1" channel="1" scope="1" />
       <Binding symbol="P7Mute" trigger="note" value="2" channel="1" scope="1" />
       <Binding symbol="Reset" trigger="note" value="3" channel="1" scope="1" />
-      <Binding symbol="P7Undo" trigger="note" value="4" channel="1" scope="1" />
-      <Binding symbol="P7Redo" trigger="note" value="5" channel="1" scope="1" />
       <Binding symbol="P7Record" trigger="note" value="8" channel="1" scope="2" />
       <Binding symbol="Overdub" trigger="note" value="9" channel="1" scope="2" />
       <Binding symbol="P7Mute" trigger="note" value="10" channel="1" scope="2" />
       <Binding symbol="Reset" trigger="note" value="11" channel="1" scope="2" />
-      <Binding symbol="P7Undo" trigger="note" value="12" channel="1" scope="2" />
-      <Binding symbol="P7Redo" trigger="note" value="13" channel="1" scope="2" />
       <Binding symbol="P7Record" trigger="note" value="16" channel="1" scope="3" />
       <Binding symbol="Overdub" trigger="note" value="17" channel="1" scope="3" />
       <Binding symbol="P7Mute" trigger="note" value="18" channel="1" scope="3" />
       <Binding symbol="Reset" trigger="note" value="19" channel="1" scope="3" />
-      <Binding symbol="P7Undo" trigger="note" value="20" channel="1" scope="3" />
-      <Binding symbol="P7Redo" trigger="note" value="21" channel="1" scope="3" />
       <Binding symbol="P7Record" trigger="note" value="24" channel="1" scope="4" />
       <Binding symbol="Overdub" trigger="note" value="25" channel="1" scope="4" />
       <Binding symbol="P7Mute" trigger="note" value="26" channel="1" scope="4" />
       <Binding symbol="Reset" trigger="note" value="27" channel="1" scope="4" />
-      <Binding symbol="P7Undo" trigger="note" value="28" channel="1" scope="4" />
-      <Binding symbol="P7Redo" trigger="note" value="29" channel="1" scope="4" />
       <Binding symbol="P7Record" trigger="note" value="32" channel="1" scope="5" />
       <Binding symbol="Overdub" trigger="note" value="33" channel="1" scope="5" />
       <Binding symbol="P7Mute" trigger="note" value="34" channel="1" scope="5" />
       <Binding symbol="Reset" trigger="note" value="35" channel="1" scope="5" />
-      <Binding symbol="P7Undo" trigger="note" value="36" channel="1" scope="5" />
-      <Binding symbol="P7Redo" trigger="note" value="37" channel="1" scope="5" />
       <Binding symbol="P7Record" trigger="note" value="40" channel="1" scope="6" />
       <Binding symbol="Overdub" trigger="note" value="41" channel="1" scope="6" />
       <Binding symbol="P7Mute" trigger="note" value="42" channel="1" scope="6" />
       <Binding symbol="Reset" trigger="note" value="43" channel="1" scope="6" />
-      <Binding symbol="P7Undo" trigger="note" value="44" channel="1" scope="6" />
-      <Binding symbol="P7Redo" trigger="note" value="45" channel="1" scope="6" />
       <Binding symbol="P7Record" trigger="note" value="48" channel="1" scope="7" />
       <Binding symbol="RestartOnce" trigger="note" value="49" channel="1" scope="7" />
       <Binding symbol="Mute" trigger="note" value="50" channel="1" scope="7" />
       <Binding symbol="Reset" trigger="note" value="51" channel="1" scope="7" />
-      <Binding symbol="P7Undo" trigger="note" value="52" channel="1" scope="7" />
-      <Binding symbol="P7Redo" trigger="note" value="53" channel="1" scope="7" />
       <Binding symbol="P7Record" trigger="note" value="56" channel="1" scope="8" />
       <Binding symbol="Overdub" trigger="note" value="57" channel="1" scope="8" />
       <Binding symbol="P7Mute" trigger="note" value="58" channel="1" scope="8" />
       <Binding symbol="Reset" trigger="note" value="59" channel="1" scope="8" />
-      <Binding symbol="P7Undo" trigger="note" value="60" channel="1" scope="8" />
-      <Binding symbol="P7Redo" trigger="note" value="61" channel="1" scope="8" />
       <Binding symbol="P7Record" trigger="key" value="82" />
       <Binding symbol="NextTrack" trigger="key" value="65575" />
       <Binding symbol="PrevTrack" trigger="key" value="65573" />
@@ -73,25 +57,16 @@
       <Binding symbol="SelectTrack" trigger="key" value="54" arguments="6" />
       <Binding symbol="SelectTrack" trigger="key" value="55" arguments="7" />
       <Binding symbol="SelectTrack" trigger="key" value="56" arguments="8" />
-      <Binding symbol="P7Halve" trigger="note" value="6" channel="1" scope="1" />
       <Binding symbol="P7Double" trigger="note" value="7" channel="1" scope="1" />
-      <Binding symbol="P7Halve" trigger="note" value="14" channel="1" scope="2" />
       <Binding symbol="P7Double" trigger="note" value="15" channel="1" scope="2" />
-      <Binding symbol="P7Halve" trigger="note" value="22" channel="1" scope="3" />
       <Binding symbol="P7Double" trigger="note" value="23" channel="1" scope="3" />
-      <Binding symbol="P7Halve" trigger="note" value="30" channel="1" scope="4" />
       <Binding symbol="P7Double" trigger="note" value="31" channel="1" scope="4" />
-      <Binding symbol="P7Halve" trigger="note" value="38" channel="1" scope="5" />
       <Binding symbol="P7Double" trigger="note" value="39" channel="1" scope="5" />
-      <Binding symbol="P7Halve" trigger="note" value="46" channel="1" scope="6" />
       <Binding symbol="P7Double" trigger="note" value="47" channel="1" scope="6" />
-      <Binding symbol="P7Halve" trigger="note" value="54" channel="1" scope="7" />
       <Binding symbol="P7Double" trigger="note" value="55" channel="1" scope="7" />
-      <Binding symbol="P7Halve" trigger="note" value="62" channel="1" scope="8" />
       <Binding symbol="P7Double" trigger="note" value="63" channel="1" scope="8" />
       <Binding symbol="P7Reverse" trigger="key" value="81" />
       <Binding symbol="P7Double" trigger="key" value="87" />
-      <Binding symbol="P7Halve" trigger="key" value="69" />
       <Binding symbol="RestartOnce" trigger="key" value="84" />
       <Binding trigger="note" value="64" channel="1" symbol="TransportStop" />
       <Binding trigger="note" value="0" channel="3" symbol="P7Len0" scope="1" />
@@ -230,7 +205,31 @@
       <Binding trigger="note" value="29" channel="4" symbol="P7Q1" scope="8" />
       <Binding trigger="note" value="30" channel="4" symbol="P7Q2" scope="8" />
       <Binding trigger="note" value="31" channel="4" symbol="P7Q3" scope="8" />
-      <Binding trigger="note" value="60" channel="5" symbol="SimFeedback" />
+      <Binding trigger="note" value="4" channel="1" symbol="P7Undo" scope="1" />
+      <Binding trigger="note" value="5" channel="1" symbol="P7Redo" scope="1" />
+      <Binding trigger="note" value="6" channel="1" symbol="P7Halve" scope="1" />
+      <Binding trigger="note" value="12" channel="1" symbol="P7Undo" scope="2" />
+      <Binding trigger="note" value="13" channel="1" symbol="P7Redo" scope="2" />
+      <Binding trigger="note" value="14" channel="1" symbol="P7Halve" scope="2" />
+      <Binding trigger="note" value="20" channel="1" symbol="P7Undo" scope="3" />
+      <Binding trigger="note" value="21" channel="1" symbol="P7Redo" scope="3" />
+      <Binding trigger="note" value="22" channel="1" symbol="P7Halve" scope="3" />
+      <Binding trigger="note" value="28" channel="1" symbol="P7Undo" scope="4" />
+      <Binding trigger="note" value="29" channel="1" symbol="P7Redo" scope="4" />
+      <Binding trigger="note" value="30" channel="1" symbol="P7Halve" scope="4" />
+      <Binding trigger="note" value="36" channel="1" symbol="P7Undo" scope="5" />
+      <Binding trigger="note" value="37" channel="1" symbol="P7Redo" scope="5" />
+      <Binding trigger="note" value="38" channel="1" symbol="P7Halve" scope="5" />
+      <Binding trigger="note" value="44" channel="1" symbol="P7Undo" scope="6" />
+      <Binding trigger="note" value="45" channel="1" symbol="P7Redo" scope="6" />
+      <Binding trigger="note" value="46" channel="1" symbol="P7Halve" scope="6" />
+      <Binding trigger="note" value="52" channel="1" symbol="P7Undo" scope="7" />
+      <Binding trigger="note" value="53" channel="1" symbol="P7Redo" scope="7" />
+      <Binding trigger="note" value="54" channel="1" symbol="P7Halve" scope="7" />
+      <Binding trigger="note" value="60" channel="1" symbol="P7Undo" scope="8" />
+      <Binding trigger="note" value="61" channel="1" symbol="P7Redo" scope="8" />
+      <Binding trigger="note" value="62" channel="1" symbol="P7Halve" scope="8" />
+      <Binding symbol="P7Halve" trigger="key" value="69" />
     </BindingSet>
   </BindingSets>
   <GroupDefinitions>

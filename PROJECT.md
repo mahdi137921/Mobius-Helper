@@ -80,7 +80,10 @@ Live Mobius folder: `%LOCALAPPDATA%\Circular Labs\Mobius`.
 - 31 Dec: record did nothing because the live `symbols.xml` had no `recordUnit`.
   Fix: reinstall build 47. `apply_settings.ps1` now checks for this.
 - FL sees only Bypass as a Mobius plugin parameter.
-- 7ad: SimFeedback is run by the FL script, not `#meta periodic`. Being tested.
+- 7ad: SimFeedback is run by the FL script. It still freezes, so `#meta periodic`
+  was not the cause.
+- Test switch: `apply_settings.ps1 -NoWaitForLoopFeature` unbinds `P7Halve`,
+  `P7Undo` and `P7Redo` (the scripts with `wait loop`).
 - FL gets its tempo from the first loop only.
 
 ### Next

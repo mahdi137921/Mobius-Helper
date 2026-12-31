@@ -1,8 +1,11 @@
 # Writes the looper settings into the real Mobius folder. Close FL first.
 # A backup of every file it changes is made in the Backups subfolder.
 # -NoFeedback turns SimFeedback off, to test whether it causes the crash
+# a mistyped switch such as --Name must fail, not be read as the Mobius folder
+[CmdletBinding(PositionalBinding = $false)]
 param([string]$Mobius = (Join-Path $env:LOCALAPPDATA "Circular Labs\Mobius"),
-      [switch]$NoFeedback)
+      [switch]$NoFeedback,
+      [switch]$NoWaitForLoopFeature)
 $ErrorActionPreference = "Stop"
 if (Get-Process FL64 -ErrorAction SilentlyContinue) { throw "Close FL Studio first" }
 if (-not (Select-String -Path (Join-Path $Mobius "symbols.xml") -Pattern 'name=.recordUnit.' -Quiet)) {
@@ -141,6 +144,19 @@ if ($NoFeedback) {
 }
 # left over from 7z
 foreach ($b in @($base.SelectNodes("Binding[@symbol='P7Report']"))) { [void]$base.RemoveChild($b) }
+# test switch: unbind the three scripts that use "wait loop"
+$waiting = "P7Halve", "P7Undo", "P7Redo"
+if ($NoWaitForLoopFeature) {
+  foreach ($b in @($base.SelectNodes("Binding"))) {
+    if ($waiting -contains $b.GetAttribute("symbol")) { [void]$base.RemoveChild($b) }
+  }
+} elseif (-not $base.SelectSingleNode("Binding[@trigger='key'][@value='69']")) {
+  $b = $system.CreateElement("Binding")   # E key = halve
+  $b.SetAttribute("symbol", "P7Halve")
+  $b.SetAttribute("trigger", "key")
+  $b.SetAttribute("value", "69")
+  [void]$base.AppendChild($b)
+}
 $system.Save($systemPath)
 
 # ---------- UI: the Record button runs the script too ----------
@@ -191,4 +207,5 @@ $registry.Save($registryPath)
 
 & (Join-Path $PSScriptRoot "mirror_appdata.ps1") -Mobius $Mobius
 
+if ($NoWaitForLoopFeature) { "TEST MODE: halve, undo and redo are unbound." }
 "Done. Backup: $backup"
