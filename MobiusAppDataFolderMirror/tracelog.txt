@@ -1,9 +1,7 @@
-  bindings: 0 0 0 0
-  stacks: 2 8 8 2
   sessions: 1 4 4 1
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
-*** 31 Dec 2026 9:42:11am ***
+*** 31 Dec 2026 11:14:06am ***
 Supervisor: Beginning Plugin Initialization
 Supervisor: Host FruityLoops
 Supervisor: Plugin type VST3
@@ -12,72 +10,17 @@ Supervisor: OS Computer name Crysys-PC
 Supervisor: Simplfied Computer name Crysys-PC
 Supervisor: meter Start elapsed 2
 Symbolizer: Reading symbol file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\symbols.xml
-ERROR: Symbolizer: Empty element tag, you have a /> where it doesn't belong
-ERROR: SymbolTable: Symbol hardLeader looks empty
-ERROR: SymbolTable: Symbol externalSyncSource looks empty
-ERROR: SymbolTable: Symbol recordStart looks empty
-ERROR: SymbolTable: Symbol recordStartFallback looks empty
-ERROR: SymbolTable: Symbol recordThresholdEnable looks empty
-ERROR: SymbolTable: Symbol recordStartLimit looks empty
-ERROR: SymbolTable: Symbol recordUnit looks empty
-ERROR: SymbolTable: Symbol recordUnitFallback looks empty
-ERROR: SymbolTable: Symbol recordEnd looks empty
-ERROR: SymbolTable: Symbol recordAlign looks empty
-ERROR: SymbolTable: Symbol autoRecordUnitsFallback looks empty
-ERROR: SymbolTable: Symbol leaderAcceptance looks empty
-ERROR: SymbolTable: Symbol masterRequest looks empty
-ERROR: SymbolTable: Symbol masterAcceptance looks empty
-ERROR: SymbolTable: Symbol syncStoppedRecord looks empty
-ERROR: SymbolTable: Symbol leaderResetElection looks empty
-ERROR: SymbolTable: Symbol masterResetElection looks empty
-ERROR: SymbolTable: Symbol quantizeFallback looks empty
-ERROR: SymbolTable: Symbol extensionQuantize looks empty
-ERROR: SymbolTable: Symbol switchQuantizeFallback looks empty
-ERROR: SymbolTable: Symbol switchConfirm looks empty
-ERROR: SymbolTable: Symbol realignQuantize looks empty
-ERROR: SymbolTable: Symbol realignQuantizeFallback looks empty
-ERROR: SymbolTable: Symbol unmuteQuantize looks empty
-ERROR: SymbolTable: Symbol unmuteQuantizeFallback looks empty
-ERROR: SymbolTable: Symbol unpauseQuantize looks empty
-ERROR: SymbolTable: Symbol unpauseQuantizeFallback looks empty
-ERROR: SymbolTable: Symbol autoRealign looks empty
-ERROR: SymbolTable: Symbol playSync looks empty
-ERROR: SymbolTable: Symbol followStop looks empty
-ERROR: SymbolTable: Symbol followStart looks empty
-ERROR: SymbolTable: Symbol followStartMuted looks empty
-ERROR: SymbolTable: Symbol transportManualStop looks empty
-ERROR: SymbolTable: Symbol leader looks empty
-ERROR: SymbolTable: Symbol transportStartQuantize looks empty
-ERROR: SymbolTable: Symbol transportRealignQuantize looks empty
-ERROR: SymbolTable: Symbol transportStopQuantize looks empty
-ERROR: SymbolTable: Symbol transportStopQuantizeFallback looks empty
-ERROR: SymbolTable: Symbol loadSnapshotMode looks empty
-ERROR: SymbolTable: Symbol Talent looks empty
-ERROR: SymbolTable: Symbol Lock looks empty
-ERROR: SymbolTable: Symbol SoftReset looks empty
-ERROR: SymbolTable: Symbol StartStop looks empty
-ERROR: SymbolTable: Symbol TransportTempo looks empty
-ERROR: SymbolTable: Symbol TransportStartStop looks empty
-ERROR: SymbolTable: Symbol Leader looks empty
-ERROR: SymbolTable: Symbol TransportMaster looks empty
-ERROR: SymbolTable: Symbol transportLocation looks empty
-ERROR: SymbolTable: Symbol transportBeat looks empty
-ERROR: SymbolTable: Symbol transportBar looks empty
-ERROR: SymbolTable: Symbol isTransportPause looks empty
-ERROR: SymbolTable: Symbol isMidi looks empty
-ERROR: SymbolTable: Symbol trackLeader looks empty
-ERROR: SymbolTable: Symbol isLocked looks empty
-SymbolTable: 161 functions 198 parameters 0 scripts 0 objects
-Symboliszer: There are 148 parameters
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\system.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\uiconfig.xml
+SymbolTable: 167 functions 222 parameters 0 scripts 0 objects
+Symboliszer: There are 164 parameters
 Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\static.xml
 Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\devices.xml
 Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\mobius.xml
 Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\parameters.xml
-Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\system.xml
 Supervisor: Loaded startup session Default
 Supervisor: meter Initialize symbols elapsed 14
-Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\uiconfig.xml
-Supervisor: meter MainWindow elapsed 2
+Supervisor: meter MainWindow elapsed 1
 MobiusShell::initialize
 MobiusKernel::initialize
 Mobius: object sizes
@@ -86,32 +29,12 @@ Mobius: object sizes
   Track: 1448
   Action: 632
 Mobius::initialize
-ERROR: Mobius: Type conflict on core function symbol SoftReset
-ERROR: Mobius: Function InstantMultiply had mismatched mayMuteCancel
-ERROR: Mobius: Function InstantMultiply3 had mismatched mayMuteCancel
-ERROR: Mobius: Function InstantMultiply4 had mismatched mayMuteCancel
 Mobius: MOS scriptOnly function overlap MidiOut
-ERROR: ParameterVault: Parameter switchQuantize invalid enumeration beat with valid ordinal 6
-ERROR: ParameterVault: Parameter switchQuantize invalid enumeration beat with valid ordinal 6
-ERROR: ParameterVault: Parameter switchQuantize invalid enumeration beat with valid ordinal 6
-ERROR: ParameterVault: Parameter switchQuantize invalid enumeration beat with valid ordinal 6
-ERROR: ParameterVault: Parameter switchQuantize invalid enumeration beat with valid ordinal 6
-ERROR: ParameterVault: Parameter switchQuantize invalid enumeration beat with valid ordinal 6
-ERROR: ParameterVault: Parameter switchQuantize invalid enumeration beat with valid ordinal 6
-ERROR: ParameterVault: Parameter switchQuantize invalid enumeration beat with valid ordinal 6
 Mobius::configureTracks Reconfiguring tracks
 Transport: Changing clock tempo
 Transport: Optimizing for same tempo
 Transport: Optimizing for same tempo
 Transport: Sending Stop during session load
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
 MobiusShell::installScripts
 Supervisor: meter Mobius elapsed 24
 Supervisor: meter Maintenance Thread elapsed 0
@@ -124,17 +47,7 @@ MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Re
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Un
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Re
-MslLinker: Link warning Unresolved symbol recordUnit
-MslLinker: Link warning Unresolved symbol recordUnit
-MslLinker: Link warning Unresolved symbol recordUnit
-MslLinker: Link warning Unresolved symbol recordUnit
-MslLinker: Link warning Unresolved symbol TransportMaster
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Re
-  Unresolved: recordUnit
-  Unresolved: recordUnit
-  Unresolved: recordUnit
-  Unresolved: recordUnit
-  Unresolved: TransportMaster
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Mu
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
@@ -142,14 +55,10 @@ MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
-MslLinker: Link warning Unresolved symbol recordStart
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Sl
-  Unresolved: recordStart
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
-MslLinker: Link warning Unresolved symbol recordStart
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Sl
-  Unresolved: recordStart
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
@@ -157,17 +66,9 @@ MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q1
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q2
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q0
-MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Re
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\SimF
-MslLinker: Link warning Unresolved symbol recordUnit
-MslLinker: Link warning Unresolved symbol recordUnit
-MslLinker: Link warning Unresolved symbol recordUnit
-MslLinker: Link warning Unresolved symbol recordUnit
-MslLinker: Link warning Unresolved symbol TransportMaster
-MslLinker: Link warning Unresolved symbol recordStart
-MslLinker: Link warning Unresolved symbol recordStart
-Supervisor: meter Parameters elapsed 22
-Supervisor: Total startup time 64
+Supervisor: meter Parameters elapsed 20
+Supervisor: Total startup time 61
 TaskMaster: Task ran to completion without suspending SnapshotStartup
 Supervisor::start finished
 Plugin busses at construction
@@ -199,562 +100,75 @@ MidiAnalyzer: Unlocking on globalReset
 NotifierScript: Script resolved SimFeedback interval 100
 MobiusPluginAudioProcessor::reset
 MobiusPluginAudioProcessor::reset
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: MslSession: Unresolved symbol
-ERROR: MslSession: Unresolved symbol
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-101 -256: Function OverdubOff down
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: MslSession: Unresolved symbol
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: MslSession: Unresolved symbol
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-101 -256: Function OverdubOff down
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-MobiusPluginAudioProcessorEditor: Destructing
-Supervisor::closePluginEditor
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
-ERROR: LogicalTrack: Symbol recordUnit is not a parameter
+101 -256: Function Record down
+101 -256: EventManager: Add event Record(Record) 0
+101 -256: Loop: Set mode play
+101 -105: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+101 78592: Function Record down
+101 78592: Loop: prepareLoop: loop frames 78848 remaining 256
+101 78592: Layer: pending frames 256
+101 78592: Sync: Scheduled RecordStop at 78848
+101 78592: EventManager: Add event RecordStop(Record) 78848
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 78848
+101 78772: Layer: Starting play fade in at 256
+101 78772: E: RecordStop(Record) 78848
+101 78848: Loop: shift: playing 0, new record layer 1
+101 0: Loop: Set mode play
+Transport: Connecting to 1
+Transport: Changing clock tempo
+101 0: Layer: Applying fade out before frame 78848
 MobiusPluginAudioProcessor::reset
-MobiusPluginAudioProcessor::reset
-AudioStream: releaseResources
-AudioStream: releaseResources
-Supervisor::shutdown
-Supervisor: Stopping maintenance thread
-AudioStream: Ending audio callback statistics:
-  prepareToPlay 2
-  getNextAudioBlock 0
-  releaseResources 3
-Supervisor: Stopping Mobius engine
-MobiusShell: Destructing
-AudioPool: 0 buffers allocated, 0 in the pool, 0 in use
-MobiusKernel: Destructing
-Mobius: Destructing
-EventPool: 0 allocated, 0 in the pool, 0 in use
-EventPool: Destructing
-ObjectPool TrackEvent: Created 20 Pool 20 Min 20 Extensions 0 Size 160
-ObjectPool MidiFragment: Created 20 Pool 20 Min 20 Extensions 0 Size 152
-ObjectPool MidiSegment: Created 20 Pool 20 Min 20 Extensions 0 Size 168
-ObjectPool MidiLayer: Created 20 Pool 20 Min 20 Extensions 0 Size 112
-ObjectPool MidiSequence: Created 20 Pool 20 Min 20 Extensions 0 Size 96
-ObjectPool MidiEvent: Created 20 Pool 20 Min 20 Extensions 0 Size 104
-ObjectPool Notification: Created 20 Pool 20 Min 20 Extensions 0 Size 64
-ObjectPool ActionArgument: Created 20 Pool 20 Min 20 Extensions 0 Size 368
-ObjectPool UIAction: Created 20 Pool 20 Min 18 Extensions 0 Size 728
-AudioPool: Destructing
-KernelCommunicator: statistics
-  Created 20 available 0
-  min pool 17
-  max shell 0
-  max kernel 3
-Total shell sends 7
-Total kernel sends 0
-Supervisor: Shutdown finished
-MslEnvironment: destructing
-MslObjectPool MslProcess: Created 20 Pool 20 Min 19 Extensions 0 Size 136
-MslObjectPool MslMessage: Created 20 Pool 20 Min 19 Extensions 0 Size 144
-MslPools: destructing
-MslPools: object sizes
-  MslValue: 288
-  MslError: 216
-  MslResult: 104
-  MslBinding: 160
-  MslStack: 152
-  MslSession: 288
-MslPools: created/requested/returned/deleted/pooled
-  values: 29 31761 31761 29
-  errors: 1 4 4 1
-  results: 1 6 6 1
-  bindings: 15 229 229 15
-  stacks: 12 58132 58132 12
-  sessions: 2 163 163 2
-MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
-MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
+HostAnalyzer: Start
+HostAnalyzer: New host tempo 134.199997
+HostAnalyzer: Changing unit length 19716
+ERROR: HostAnalyzer: Possible host loop of 1 beat or less
+201 -256: Function Record down
+201 -256: EventManager: Add event Record(Record) 0
+201 -256: Loop: Set mode play
+ERROR: SyncRecorder: Potential startPad anomoly
+ERROR: SyncRecorder: Unusual startPad adjustment
+201 -84: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+201 69888: Function Record down
+201 69888: Sync: Added pulsed RecordStop
+201 69888: EventManager: Add pending event RecordStop(Record) 78848
+SyncMaster: Host drift 2
+ERROR: HostAnalyzer: Transport loop detected
+201 78848: Sync: Stopping after 4 goal units reached
+201 78848: Loop: prepareLoop: loop frames 78848 remaining 0
+201 78848: Sync: Activating RecordStop at 78848 frames
+201 78848: E: RecordStop(Record) 78848
+201 78848: Loop: shift: playing 2, new record layer 3
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 78848
+201 141: Layer: Starting play fade in at 512
+SyncMaster: Host drift 5
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift 6
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: MslSession: Missing arguments
+ERROR: MslSession: Missing arguments
+ERROR: MslSession: Missing operand
+ERROR: MslSession: Missing operand
+301 -256: Function Record down
+301 -256: EventManager: Add event Record(Record) 0
+301 -256: Loop: Set mode play
+ERROR: SyncRecorder: Potential startPad anomoly
+ERROR: SyncRecorder: Unusual startPad adjustment
+301 -145: E: Record(Record) 0
+301 0: Loop: Set mode record
+301 0: Layer: Starting record fade in
+SyncMaster: Host drift -10
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: MslPools: Lingering bindings in pooled stack
+ERROR: MslPools: Lingering inList in pooled stack
+Supervisor: Mobius is late on a refresh request
+Supervisor: Mobius is late on a refresh request
+Supervisor: Mobius is late on a refresh request

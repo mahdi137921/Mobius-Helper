@@ -1,6 +1,6 @@
 # DIY RC-505-style looper controller
 
-State as of 29 December 2026. Read this whole file before changing anything.
+State as of 31 December 2026. Mobius **build 47**, code at the 7y state plus 7ac. Read this whole file before changing anything.
 
 ## 1. Goal
 A home-built hardware controller for live looping, like a BOSS RC-505:
@@ -15,6 +15,13 @@ and 42 RGB LEDs showing state. **Mobius leads the tempo, FL follows.**
 - Say whether code has been tested.
 - Don't spend tokens on things that aren't needed.
 - Loop length rules belong in Mobius scripts, not on the board.
+- Upload with `upload.ps1` (arduino-cli), not the Arduino IDE.
+- **Never risk a board.** The box is glued shut and no reset button can be reached.
+- Old patches are moved (`[Move]`) to `Patches_Backup/`, not deleted. Patches only.
+- `MobiusAppDataFolderMirror/` is an exact copy of the live Mobius folder, without
+  `.git`, `.gitignore` and `Backups`. `apply_settings.ps1` refreshes it. The latest
+  `tracelog.txt` is in it.
+- Don't remove features to work around the freeze without asking.
 
 ## 3. Architecture
 ```
@@ -34,13 +41,14 @@ One MIDI device shared by two apps (Windows MIDI Services, Windows 11 24H2 or la
 | `fl/device_LooperController.py` | Notes filter, tempo, FL restart, track FX, big sticks and knobs |
 | `mobius/SimFeedback.msl` | Reports state, position, cycle count every 0.1 s. Keep it tiny |
 | `mobius/scripts/` | Record (lengths, tempo), halve, double, undo, redo, reverse |
-| `patches/` | Latest patch for `.apply.py`; older ones are in git history |
+| `patches/` | Latest patch for `.apply.py`; older ones in `Patches_Backup/` (not in git) |
 | `Developer.Message.md` | Crash report to send to the Mobius developer |
 | `crash_tracelog.txt` | Mobius log from a crash, kept until the crash is fixed |
 | `mobius/apply_settings.ps1` | Writes settings, bindings, buttons and scripts into Mobius |
-| `MobiusAppDataFolder/` | Mobius configuration and logs |
+| `MobiusAppDataFolderMirror/` | Copy of the live Mobius folder: configuration and logs |
 | `docs/` | `phase7.md` (decisions), `phase7_summary_v2.md` (full design) |
-| `arduino/`, `install_board.ps1`, `flash_serial.ps1`, `bootloader/` | Upload to #1 |
+| `upload.ps1` | Builds and uploads both boards |
+| `flash_serial.ps1`, `bootloader/` | Serial upload to #1 |
 | `programmer/`, `flash_isp.ps1`, `dump/` | ISP recovery and original firmware of #1 |
 
 Live Mobius folder: `%LOCALAPPDATA%\Circular Labs\Mobius`.
@@ -65,16 +73,17 @@ Live Mobius folder: `%LOCALAPPDATA%\Circular Labs\Mobius`.
 - Preset length per track, Free Start, config mode with those two parameters.
 
 ### Known problems
-- Intermittent crash, **not fixed**. Not seen with `-NoFeedback`. With normal
-  settings it sometimes runs 30 minutes. Log shows `Freeing event still on a list`
-  (one-shot retrigger) and `MslSession: Missing operand`; cause not proven.
-- No features are to be removed to work around it.
-- 29 Dec, two traces: Mobius hung right as `P7Record` resumed from `wait loop`
-  after the first loop. 7x times that wait with `wait msec` instead. Not proven.
+- Mobius 47 freezes at times ("late on a refresh request"). Not fixed. Traces
+  suggest the MSL engine corrupts its own data; cause not proven.
+- Build 45 was tried and dropped: no recordUnit/recordStart/TransportMaster,
+  script errors, heavy CPU with SimFeedback. Stay on 47.
+- 31 Dec: record did nothing because the live `symbols.xml` had no `recordUnit`.
+  Fix: reinstall build 47. `apply_settings.ps1` now checks for this.
+- FL sees only Bypass as a Mobius plugin parameter.
 - FL gets its tempo from the first loop only.
 
 ### Next
-1. Try to reproduce the crash with one-shot retriggers, send `Developer.Message.md`, test 7w.
+1. Choose a crash option (see the end of phase 7ac). Test 7w features.
 2. Second half of phase 7: full config mode, then SuperConfig and track bus.
 
 ### Not confirmed
@@ -143,7 +152,8 @@ Send master sync on, External clock sync = none.
 ## 10. Applying changes (FL closed)
 | Changed | Run |
 |---|---|
-| `looper_brain` | Upload from Arduino IDE (board: Arduino Leonardo) |
+| `firmware/looper_brain/` (#2, COM5) | `powershell -ExecutionPolicy Bypass -File .\upload.ps1 brain` |
+| `firmware/input_board/` (#1, COM9) | `powershell -ExecutionPolicy Bypass -File .\upload.ps1 input` |
 | `bridge/` or `fl/` | `powershell -ExecutionPolicy Bypass -File .\bridge\install_bridge.ps1` |
 | `mobius/` | `powershell -ExecutionPolicy Bypass -File .\mobius\apply_settings.ps1` |
 

@@ -230,14 +230,6 @@
       <Binding trigger="note" value="29" channel="4" symbol="P7Q1" scope="8" />
       <Binding trigger="note" value="30" channel="4" symbol="P7Q2" scope="8" />
       <Binding trigger="note" value="31" channel="4" symbol="P7Q3" scope="8" />
-      <Binding trigger="note" value="13" channel="3" symbol="P7Report" scope="1" />
-      <Binding trigger="note" value="29" channel="3" symbol="P7Report" scope="2" />
-      <Binding trigger="note" value="45" channel="3" symbol="P7Report" scope="3" />
-      <Binding trigger="note" value="61" channel="3" symbol="P7Report" scope="4" />
-      <Binding trigger="note" value="77" channel="3" symbol="P7Report" scope="5" />
-      <Binding trigger="note" value="93" channel="3" symbol="P7Report" scope="6" />
-      <Binding trigger="note" value="109" channel="3" symbol="P7Report" scope="7" />
-      <Binding trigger="note" value="125" channel="3" symbol="P7Report" scope="8" />
     </BindingSet>
   </BindingSets>
   <GroupDefinitions>

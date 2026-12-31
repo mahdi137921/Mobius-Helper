@@ -5,6 +5,9 @@ param([string]$Mobius = (Join-Path $env:LOCALAPPDATA "Circular Labs\Mobius"),
       [switch]$NoFeedback)
 $ErrorActionPreference = "Stop"
 if (Get-Process FL64 -ErrorAction SilentlyContinue) { throw "Close FL Studio first" }
+if (-not (Select-String -Path (Join-Path $Mobius "symbols.xml") -Pattern 'name=.recordUnit.' -Quiet)) {
+  throw "symbols.xml does not belong to Mobius build 47 (no recordUnit). Reinstall build 47 first."
+}
 
 $sessionPath = Join-Path $Mobius "sessions\Default\session.xml"
 $systemPath = Join-Path $Mobius "system.xml"
@@ -133,6 +136,8 @@ for ($n = 65; $n -le 80; $n++) {   # bindings the board no longer uses
 }
 $key = $base.SelectSingleNode("Binding[@trigger='key'][@value='82']")
 if ($key) { $key.SetAttribute("symbol", "P7Record") }
+# left over from 7z
+foreach ($b in @($base.SelectNodes("Binding[@symbol='P7Report']"))) { [void]$base.RemoveChild($b) }
 $system.Save($systemPath)
 
 # ---------- UI: the Record button runs the script too ----------
@@ -177,6 +182,8 @@ foreach ($name in $settings.Keys) {
     [void]$files.AppendChild($entry)
   }
 }
+foreach ($e in @($files.SelectNodes("File[@name='P7Report']"))) { [void]$files.RemoveChild($e) }
+Remove-Item (Join-Path $Mobius "scripts\P7Report.msl") -ErrorAction SilentlyContinue
 $registry.Save($registryPath)
 
 & (Join-Path $PSScriptRoot "mirror_appdata.ps1") -Mobius $Mobius

@@ -90,3 +90,9 @@ Status and open work: `PROJECT.md`.
 The rest of track config mode, SuperConfig, move mode, effect presets and
 parameter colours, track bus, Ghost record, reverse on a stick, per-track auto
 record, big stick hold actions, visualizer (phase 8).
+
+## Crash work (7v to 7ab, 31 Dec 2026)
+
+- State kept: 7y. 7z (reports on request) has no clear test result.
+- 7aa and 7ab were for undoing 7z and trying build 45. Dropped.
+- Decided: stay on build 47. No features removed without asking.

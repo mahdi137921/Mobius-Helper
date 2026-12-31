@@ -10,11 +10,19 @@ The defult level is Track
 
 <Symbols>
 
+  <Alias oldName='snapshotRestoreMode' newName='loadSnapshotMode'/>
+  <Alias oldName='trackMasterSelect' newName='leaderAcceptance'/>
+  <Alias oldName='trackSyncMaster' newName='leader'/>
+  <Alias oldName='SyncMasterTrack' newName='Leader'/>
+  <Alias oldName='SyncMasterTransport' newName='TransportMaster'/>
+  
   <!-- =======================================================================
        UI Functions
        ============================================================================ -->
 
   <!-- File Oriented Functions -->
+
+  <Function name="Talent" level='ui' tree='File'/>
 
   <Function name="LoadSession" level='ui' tree='File' options='hasArguments'/>
   <Function name="SaveSession" level='ui' tree='File'/>
@@ -74,15 +82,28 @@ The defult level is Track
   <Function name="SoloCancel" level='kernel' tree='Track'/>
   <!-- not sure where this one should go -->
   <Function name="SamplePlay" level='kernel' tree='Utility' options='hasArguments'/>
-  
-  <Function name='TransportStart' level='kernel' tree='Transport'/>
+
+  <!-- formerly had Start/Stop here, but this is now done with normal function symbols
+       that are sent with trasnport as their scope -->
+  <Function name='TransportTap' level='kernel' tree='Transport'/>
+  <!-- leaving this open for the future, might want different ways to specify tempo that
+       can't be done by assigning a parameter? -->
+  <Function name='TransportTempo' level='kernel' tree='Transport' options='noBinding' hidden='true'/>
+
+  <!-- For a time I thought about just using the standard Start/Stop/Realign functions
+       with scope=:transport for these, but it isn't clear if that's a good idea since
+       the way you specify quantization is different -->
   <Function name='TransportStop' level='kernel' tree='Transport'/>
+  <Function name='TransportStart' level='kernel' tree='Transport'/>
+  <Function name='TransportStartStop' level='kernel' tree='Transport'/>
   <Function name='TransportRealign' level='kernel' tree='Transport'/>
   <Function name='TransportMuteRealign' level='kernel' tree='Transport'/>
-  <Function name='TransportTap' level='kernel' tree='Transport'/>
+
+  <Function name="Leader" level='kernel' tree='Sync' options='hasArguments'/>
+  <!-- might be nice to have this in the Transport tree as well, perpahs tree could
+       be a csv and it could be in two places? -->
+  <Function name="TransportMaster" level='kernel' tree='Sync' options='hasArguments'/>
   
-  <Function name="SyncMasterTrack" level='kernel' tree='Sync' options='hasArguments'/>
-  <Function name="SyncMasterTransport" level='kernel' tree='Sync' options='hasArguments'/>
   <Function name="NextTrack" level='kernel' tree='Track'/>
   <Function name="PrevTrack" level='kernel' tree='Track'/>
   <!-- Formerly TrackN, Track1, etc. -->
@@ -110,6 +131,7 @@ The defult level is Track
        TrackGroup was marked sustainable for awhile, I think at one time a longPress
        would remove the group assignment.  It doesn't anymore but that's interesting.
   -->
+  <Function name="Lock" level='track' tree='Track'/>
   <Function name="TrackGroup" level='track' options='noReplicate,hasArguments' tree='Track'/>
   <Function name="FocusLock" level='track' options='noReplicate' tree='Track'/>
 
@@ -128,22 +150,23 @@ The defult level is Track
   <Function name="Forward" options='mayMuteCancel' tree='Movement'/>
   <Function name="Halfspeed" options='mayMuteCancel' tree='Speed'/>
   <Function name="Insert" options='mayMuteCancel' tree='Editing'/>
-  <Function name="InstantMultiply" options='noQuantize,hasArguments' tree='Editing'/>
+  <Function name="InstantMultiply" options='noQuantize,hasArguments,mayMuteCancel' tree='Editing'/>
   <!--
       these are similar to replicated functions but have been in use
       for a long time, think about this, same with Divide
       -->
-  <Function name="InstantMultiply3" options='noQuantize' tree='Editing'/>
-  <Function name="InstantMultiply4" options='noQuantize' tree='Editing'/>
+  <Function name="InstantMultiply3" options='noQuantize,mayMuteCancel' tree='Editing'/>
+  <Function name="InstantMultiply4" options='noQuantize,mayMuteCancel' tree='Editing'/>
 
   <!-- this is basically useless in bindings unless you start supporting location
-       keywords like "nextSubcycle" or whatever -->
-  <Function name="Move" options='noBinding,noQuantize,mayMuteCancel,hasArguments' tree='Movement'/>
+       keywords like "nextSubcycle" or whatever.  It is used internally for Realign
+       so don't let this be a mayMuteCancel -->
+  <Function name="Move" options='noBinding,noQuantize,hasArguments,transport' tree='Movement'/>
   <Function name="Multiply" longPressable='true' options='mayMuteCancel' tree='Editing'/>
   
-  <Function name="Mute" tree='Track'/>
-  <Function name="MuteOn" tree='Track'/>
-  <Function name="MuteOff" tree='Track'/>
+  <Function name="Mute" tree='Track' options='transport'/>
+  <Function name="MuteOn" tree='Track' options='transport'/>
+  <Function name="MuteOff" tree='Track' options='transport'/>
 
   <!-- Formerly LoopN, Loop1, Loop2, etc. -->
   <!-- noQuantize is true here because it has it's own method of quantization -->
@@ -160,9 +183,9 @@ The defult level is Track
   <Function name="OverdubOn" options='noBinding'/>
   <Function name="OverdubOff" options='noBinding'/>
   
-  <Function name="Pause" defaultQuantize='off' tree='Movement'/>
-  <Function name="PauseOn" defaultQuantize='off' tree='Movement'/>
-  <Function name="PauseOff" options='noQuantize' tree='Movement'/>
+  <Function name="Pause" defaultQuantize='off' tree='Movement' options='transport'/>
+  <Function name="PauseOn" defaultQuantize='off' tree='Movement' options='transport'/>
+  <Function name="PauseOff" options='noQuantize,transport' tree='Movement'/>
   <!-- core does not have pitch functions quantized -->
   <!-- for unknown reasons core has PitchOctave and PitchBend as scriptOnly
        these are stubbed out anyway, if if the reason they're hidden is because they
@@ -175,15 +198,15 @@ The defult level is Track
   <Function name="PitchPrev" options='noQuantize,mayMuteCancel' tree='Pitch' hidden='true'/>
   <Function name="PitchStep" options='noQuantize,mayMuteCancel' tree='Pitch' hidden='true'/>
   <Function name="PitchUp" options='noQuantize,mayMuteCancel' tree='Pitch' hidden='true'/>
-  <!-- what about noQuantize here? -->
-  <Function name="Play" options='noQuantize' tree='Recording'/>
+  <!-- what about noQuantize here? or transport? -->
+  <Function name="Play" options='noQuantize,transport' tree='Recording'/>
 
   <!-- mayMuteCancel and mayConfirm are from the olden days
        MuteCancel probably doesn't work, Confirm should -->
   <Function name="Realign"
-            options='mayMuteCancel,mayConfirm,noQuantize' tree='Sync'/>
-  <!-- core has this as a mayMuteCancel, why? -->
-  <Function name="MuteRealign" options='noQuantize' tree='Sync'/>
+            options='mayMuteCancel,mayConfirm,noQuantize,transport' tree='Sync'/>
+  <!-- core has this as a mayMuteCancel, why?  doesn't work anyway -->
+  <Function name="MuteRealign" options='noQuantize,transport' tree='Sync'/>
   <Function name="RealignStartPoint" defaultQuantize='off' options='mayMuteCancel' tree='Sync'/>
 
   <Function name="Record"
@@ -194,8 +217,10 @@ The defult level is Track
   <Function name="Rehearse" options='noQuantize' tree='Recording' hidden='true'/>
   <Function name="Replace" options='mayMuteCancel' tree='Editing'/>
   <!-- core had this as mayConfirm, why? -->
-  <Function name="Reset" options='noQuantize' tree='Recording'/>
+  <Function name="SoftReset" options='noQuantize' tree='Recording'/>
+  <Function name="Reset" options='noQuantize,transport' tree='Recording'/>
   <Function name="Restart" options='noQuantize,mayMuteCancel,mayConfirm' tree='Movement'/>
+  <!-- potential use for the transport -->
   <Function name="RestartOnce" options='noQuantize,mayMuteCancel' tree='Movement'/>
   <!-- core has this as mayConfirm, not sure why -->
   <Function name="Reverse" options='mayConfirm,mayMuteCancel' tree='Movement'/>
@@ -219,14 +244,13 @@ The defult level is Track
   <Function name="Substitute" options='mayMuteCancel' tree='Editing'/>
 
   <Function name="SUSInsert" sustainable='true' options='mayMuteCancel' tree='Sustaining'/>
-/>
   <Function name="SUSMultiply" sustainable='true' options='mayMuteCancel' tree='Sustaining'/>
-  <Function name="SUSMute" sustainable='true' tree='Sustaining'/>
-  <Function name="SUSMuteRestart" sustainable='true' tree='Sustaining'/>
+  <Function name="SUSMute" sustainable='true' tree='Sustaining' options='transport'/>
+  <Function name="SUSMuteRestart" sustainable='true' tree='Sustaining' options='transport'/>
   <Function name="SUSNextLoop" sustainable='true' options='noQuantize,mayMuteCancel' tree='Sustaining'/>
   <Function name="SUSOverdub" sustainable='true' defaultQuantize='off' options='mayMuteCancel' tree='Sustaining'/>
   <!-- this one is probably broken but define it so we don't get a warning about a SymbolId being unresolved -->
-  <Function name="SUSPause" sustainable='true' options='mayMuteCancel' tree='Sustaining' hidden='true'/>
+  <Function name="SUSPause" sustainable='true' options='mayMuteCancel,transport' tree='Sustaining' hidden='true'/>
   <Function name="SUSPrevLoop" sustainable='true' options='noQuantize,mayMuteCancel' tree='Sustaining'/>
   <Function name="SUSRecord" sustainable='true' options='noQuantize' tree='Sustaining'/>
   <Function name="SUSReplace" sustainable='true' options='mayMuteCancel' tree='Sustaining'/>
@@ -253,8 +277,9 @@ The defult level is Track
   <Function name="WindowEndBackward" options='noQuantize,mayMuteCancel' tree='Movement'/>
   <Function name="WindowEndForward" options='noQuantize,mayMuteCancel' tree='Movement'/>
 
-  <Function name="Start" tree='Movement' options='mayMuteCancel' defaultQuantize='off'/>
-  <Function name="Stop" tree='Movement' defaultQuantize='off'/>
+  <Function name="Start" tree='Movement' options='mayMuteCancel,transport' defaultQuantize='off'/>
+  <Function name="Stop" tree='Movement' defaultQuantize='off' options='transport'/>
+  <Function name="StartStop" tree='Movement' options='noQuantize,transport'/>
   
   <!-- MIDI Track Functions -->
   
@@ -356,7 +381,7 @@ The defult level is Track
     <Parameter name='startupSnapshot' type='string' options='noBinding,transient'/>
 
     <!-- parameters that control how Snapshots are built before sending down -->
-    <Parameter name='snapshotRestoreMode' values='stop,pause,start,play,startMute,playMute' options='noBinding'/>
+    <Parameter name='loadSnapshotMode' values='stop,pause,start,play,startMute,playMute' options='noBinding'/>
     <Parameter name='loadLoopMode' values='stop,pause,start,play,startMute,playMute' options='noBinding'/>
     <Parameter name='dropAutoSelect' type='bool' options='noBinding'/>
     
@@ -393,9 +418,13 @@ The defult level is Track
 
   <!-- These are the "global" parameters that may be stored in the Session but are not
        track-specific
+
+       Set query='true' to allow access to these through the ParameterVault
   -->
 
   <ParameterScope level='kernel'>
+    
+    <Parameter name='talent' query='true'/>
     
     <Parameter name='inputLatency' options='noBinding' query='true'>
       The number of samples to use for input latency adjustments.  Overrides
@@ -478,16 +507,6 @@ The defult level is Track
       when we're single stepping so allow it to be turned off.
     </Parameter>
     
-    <!-- this is a weird one, it is technically a global since tracks can't
-         overrides for it, but it's nicer to have this under the Default Parameters
-         tab next to trackMasterSelect rather than over in the Globals tab
-         so this will be included in the dynamic parameter tree, but it needs a special
-         flag to prevent it from being included in track trees
-         noOverride is like the reverse of noDefault
-         handled by SyncMaster
-         -->
-    <Parameter name='trackMasterReset' values='stay,move' tree='Sync' options='noOverride'/>
-
     <!-- handled by Monitorizer -->
     <Parameter name='monitorAudio' type='bool'>
       Used by Track to enable through monitoring.
@@ -505,21 +524,34 @@ The defult level is Track
   <ParameterScope level='kernel'>
 
     <Parameter name='transportTempo' type='float' defaultValue='90'/>
-    <Parameter name='transportLength' type='int' options='noBinding'/>
-
     <Parameter name='transportBeatsPerBar' type='int' defaultValue='4'/>
     <Parameter name='transportBarsPerLoop' type='int' defaultValue='1'/>
-    <Parameter name='transportMidi' type='bool' displayName='Transport Send Midi'/>
+    <Parameter name='transportMidi' type='bool' displayName='Send MIDI Start/Stop/Clocks'/>
 
     <!-- !! this should actually be an enumeration with default TransportClocksAlways
          and an optional TransportClocksWhenStarted if you want to support the
          old conditional clock sending options -->
-    <Parameter name='transportClocks' type='bool' displayName='Transport Send Clocks when Stopped'/>
+    <Parameter name='transportClocks' type='bool' displayName='Send Clocks When Stopped'/>
     
-    <Parameter name='transportManualStart' type='bool'/>
+    <Parameter name='transportManualStart' displayName='Manual Start' type='bool'/>
+    <Parameter name='transportManualStop' displayName='Manual Stop' type='bool'/>
     <Parameter name='transportMinTempo' type='int' defaultValue='30'/>
     <Parameter name='transportMaxTempo' type='int' defaultValue='300'/>
     <Parameter name='transportMetronome' type='bool' displayName='Transport Metronome Enable'/>
+
+    <Parameter name='transportStartQuantize'
+               values='none,cycle,loop'
+               valueLabels='None,Master Cycle,Master Loop'/>
+    
+    <Parameter name='transportRealignQuantize' mirror='transportStartQuantize'/>
+    
+    <Parameter name='transportStopQuantize'
+               values='none,cycle,loop,start,beat,bar'
+               valueLabels='None,Master Cycle,Master Loop,Transport Start,Transport Beat,Transport Bar'/>
+    
+    <Parameter name='transportStopQuantizeFallback'
+               values='none,start,beat,bar'
+               valueLabels='None,Transport Start,Transport Beat,Transport Bar'/>
 
     <!-- Plugin Host -->
     <Parameter name='hostBeatsPerBar' type='int' defaultValue='4'/>
@@ -530,9 +562,34 @@ The defult level is Track
     <Parameter name='midiBeatsPerBar' type='int' defaultValue='4'/>
     <Parameter name='midiBarsPerLoop' type='int' defaultValue='1'/>
 
-    <!-- Masters -->
-    <Parameter name='trackSyncMaster' type='int' options='dynamic'/>
+    <!-- Leader/Master -->
+    <Parameter name='leader' type='int' options='dynamic'/>
     <Parameter name='transportMaster' type='int' options='dynamic'/>
+
+    <!-- This is a weird one, it is technically a global since tracks can't
+         overrides for it, but it's nicer to have this under the Default Parameters
+         tab next to leaderAcceptance rather than over in the Globals tab
+         so this will be included in the dynamic parameter tree, but it needs a special
+         flag to prevent it from being included in track trees
+         noOverride is like the reverse of noDefault
+         handled by SyncMaster
+    -->
+    <!-- old model 
+    <Parameter name='leaderResetAction'
+               values='stay,move' tree='Sync' options='noOverride'/>
+    
+    <Parameter name='masterResetAction'
+    values='stay,move' tree='Sync' options='noOverride'/>
+    -->
+    
+    <Parameter name='leaderResetElection' type='bool' tree='Sync'
+               displayName='Leader Election After Reset'
+               options='noOverride'/>
+    
+    <Parameter name='masterResetElection' type='bool' tree='Sync'
+               displayName='Master Election After Reset'
+               options='noOverride'/>
+
 
   </ParameterScope>
     
@@ -559,6 +616,15 @@ The defult level is Track
     <Parameter name='isGlobalPause' type='bool' options='transient'/>
     <Parameter name='isAnySolo' type='bool' options='transient'/>
 
+    <!-- various things scripts might need to know about the transport
+         that are not parameters
+    -->
+    <Parameter name='transportLength' type='int' options='transient'/>
+    <Parameter name='transportLocation' type='int' options='transient'/>
+    <Parameter name='transportBeat' type='int' options='transient'/>
+    <Parameter name='transportBar' type='int' options='transient'/>
+    <Parameter name='isTransportPause' type='bool' options='transient'/>
+
   </ParameterScope>
 
   <!-- =======================================================================
@@ -569,7 +635,7 @@ The defult level is Track
 
     <!-- this is a weird one, Solo is a Kernel concept, but the Solo status
          of a particular track is a track variable
-         -->
+    -->
     <Parameter name='isSolo' type='bool' options='transient'/>
     
     <!-- this should actually be handled by Kernel -->
@@ -578,7 +644,8 @@ The defult level is Track
     <Parameter name='trackNumber' options='transient'/>
     <Parameter name='isActive' type='bool' options='transient'/>
     <Parameter name='isFocusLock' type='bool' options='transient'/>
-
+    <Parameter name='isMidi' type='bool' options='transient'/>
+    
     <Parameter name='loopNumber' options='transient'/>
     <Parameter name='loopFrames' options='transient'/>
     <Parameter name='loopFrame' options='transient'/>
@@ -595,6 +662,9 @@ The defult level is Track
     <Parameter name='syncRawBeat' options='transient'/>
     <Parameter name='syncBeat' options='transient'/>
     <Parameter name='syncBar' options='transient'/>
+    
+    <!-- effective leader -->
+    <Parameter name='trackLeader' options='transient'/>
 
     <!-- the "display mode" -->
     <Parameter name='modeName' type='string' options='transient'/>
@@ -603,6 +673,7 @@ The defult level is Track
     <Parameter name='majorMode' type='string' options='transient'/>
 
     <!-- minor modes -->
+    <Parameter name='isLocked' type='bool' options='transient'/>
     <Parameter name='isRecording' type='bool' options='transient'/>
     <Parameter name='isOverdub' type='bool' options='transient'/>
     <Parameter name='isHalfspeed' type='bool' options='transient'/>
@@ -614,7 +685,6 @@ The defult level is Track
     <Parameter name='isReturn' type='bool' options='transient'/>
     <Parameter name='isConfirm' type='bool' options='transient'/>
 
-
   </ParameterScope>
 
   <!-- =======================================================================
@@ -623,9 +693,155 @@ The defult level is Track
        These are stored in the Session::Track and were formly found in either
        the Preset or the Setup.
        ============================================================================ -->
+
+  <!-- Things related to quantization and synchronization -->
+  <ParameterScope level='track' query='true'>
+
+    <Parameter name='quantize'
+               values='off,subcycle,cycle,loop,marker,syncStart,beat,bar,leaderSubcycle,leaderCycle,leaderLoop,leaderMarker'
+               valueLabels='Off,Subcycle,Cycle,Loop,Marker,Sync Start,Sync Beat,Sync Bar,Leader Subcycle,Leader Cycle,Leader Loop,Leader Marker'
+               tree='Quantize'/>
+
+    <Parameter name='quantizeFallback' displayName='Quantize Fallback'
+               values='off,subcycle,cycle,loop,marker,syncStart,beat,bar'
+               valueLabels='Off,Subcycle,Cycle,Loop,Marker,Sync Start,Sync Beat,Sync Bar'
+               tree='Quantize'
+               />
+    
+    <Parameter name='extensionQuantize'
+               values='before,after'
+               tree='Quantize'/>
+
+    <!-- formerly a SwitchQuantize enumeration, now the same as quantize -->
+    <Parameter name='switchQuantize' mirror='quantize' tree='Quantize'/>
+
+    <Parameter name='switchQuantizeFallback' displayName='Switch Quantize Fallback'
+               mirror='quantizeFallback' tree='Quantize'/>
+     
+    <Parameter name='switchConfirm' type='bool' tree='Quantize'/>
+    
+    <Parameter name='realignQuantize' mirror='quantize' tree='Quantize'/>
+    
+    <Parameter name='realignQuantizeFallback' displayName='Realign Quantize Fallback'
+               mirror='quantizeFallback' tree='Quantize'/>
+     
+    <Parameter name='unmuteQuantize' mirror='quantize' tree='Quantize'/>
+
+    <Parameter name='unmuteQuantizeFallback' displayName='Unmute Quantize Fallback'
+               mirror='quantizeFallback' tree='Quantize'/>
+
+    <Parameter name='unpauseQuantize'
+               values='off,syncStart,beat,bar,leaderSubcycle,leaderCycle,leaderLoop,leaderMarker'
+               valueLabels='Off,Sync Start,Sync Beat,Sync Bar,Leader Subcycle,Leader Cycle,Leader Loop,Leader Marker'
+               tree='Quantize'
+               />
+    
+    <Parameter name='unpauseQuantizeFallback' displayName='Unpause Quantize Fallback'
+               values='off,syncStart,beat,bar'
+               valueLabels='Off,Sync Start,Sync Beat,Sync Bar'
+               tree='Quantize'
+               />
+
+    <Parameter name='autoRealign' type='bool' tree='Sync'/>
+
+    <!-- name is a little confusing, this is a track-specific parameter that specifies a
+         fixed leader that overrides the default leader maintained by SyncMaster -->
+    <Parameter name='hardLeader' displayName='Fixed Leader' type='int' options='noBinding' tree='Sync'
+               displayType='combo' displayHelper='leader'/>
+
+    <!-- Replacement for syncSource in the new model, this is actually temporary and once
+         the Transport hides Host and MIDI, it will just be implicitly Transport.
+         Adding None here since that looks more like it did before, but it just becomes the Transport
+         since it is what recordUnit says that defines the source
+    -->
+    <Parameter name='externalSyncSource' displayName='Sync Source' values='internal,host,midi'
+               options='noBinding' tree='Sync'/>
+    
+    <Parameter name='recordStart' displayName='Flex Record Start'
+               values='recordUnit,immediate,syncStart,beat,bar,leaderSubcycle,leaderCycle,leaderLoop,leaderMarker'
+               valueLabels='Wait For Record Unit,Immediate,Sync Start,Sync Beat, Sync Bar,Leader Subcycle,Leader Cycle,Leader Loop,Leader Marker'
+               tree='Sync'
+               />
+    
+    <Parameter name='recordStartFallback' displayName='Flex Record Start Fallback'
+               values='recordUnit,immediate,syncStart,beat,bar'
+               valueLabels='Wait For Record Unit,Immediate,Sync Start,Sync Beat, Sync Bar'
+               tree='Sync'
+               />
+    
+    <Parameter name='recordUnit' displayName='Sync Record Unit'
+               values='none,beat,bar,syncLoop,leaderSubcycle,leaderCycle,leaderLoop'
+               valueLabels='None,Sync Beat,Sync Bar,Sync Loop,Leader Subcycle,Leader Cycle,Leader Loop'
+               tree='Sync'
+               />
+    
+    <Parameter name='recordUnitFallback' displayName='Sync Record Unit Fallback'
+               values='none,beat,bar,syncLoop'
+               valueLabels='Free,Sync Beat,Sync Bar,Sync Loop'
+               tree='Sync'
+               />
+
+    <Parameter name='recordAlign' displayName='Flex Start Adjustment'
+               values='pad,shift,retro,none'
+               valueLabels='Pad Start,Shift Start,Retroactive,None'
+               tree='Sync'/>
+    
+    <Parameter name='recordStartLimit' type='int' displayName='Flex Start Limit'
+               options='noBinding' tree='Sync'/>
+    <!-- ugh, YanParameter can't deal with values/valueLabels that aren't structures with
+         ordinal values.  It won't leave "10" there it will leave "1" which is the ordinal
+         values='0,10,20,30,40,50,60.70,80,90'
+         valueLabels='Off  ,10%,20%,30%,40%,50%,60%,70%,80%,90%'/>
+    -->
+
+    <!-- todo: retroactiveLimit -->
+    <Parameter name='recordEnd' values='continue,pad' tree='Sync'/>
+
+    <!-- Enables AutoRecord for the base Record function.
+         Set implicitly for the AutoRecord function -->
+    <Parameter name='autoRecord' type='bool' tree='Sync'/>
+
+    <Parameter name='autoRecordUnits' type='int' low='1' high='64' defaultValue='1' tree='Sync'/>
+    <Parameter name='autoRecordUnitsFallback' type='int' low='1' high='64' defaultValue='1' tree='Sync'/>
+
+    <Parameter name='recordThresholdEnable' type='bool' options='noBinding' tree='Sync'/>
+    <Parameter name='recordThreshold' type='int' high='8' tree='Sync'
+               values='0,1,2,3,4,5,6,7,8'
+               valueLabels='Off,1,2,3,4,5,6,7,8'/>
+
+    <Parameter name='realignCorrection' values='start,nearest' options='noBinding' tree='Sync'/>
+
+    <Parameter name='leaderAcceptance'
+               values='default,manual,accept,preferred,never' tree='Sync' />
+    
+    <Parameter name='masterRequest' type='bool'/>
+    <Parameter name='masterAcceptance' displayName='Master Acceptance'
+               values='default,manual,accept,preferred,never' tree='Sync' />
+
+    <Parameter name='syncStoppedRecord' displayName='When Transport Stopped'
+               values='wait,ignore,start'
+               valueLabels='Wait,Ignore,Force Start'/>
+
+    <!-- this will soon be mutated into something else related to pauseQuantize maybe -->
+    <Parameter name='emptySwitchQuantize' values='syncSource,none' tree='Sync'/>
+    
+    <!-- older sync model, need symbols just so SessionClerk can have the
+         enumeration values to do the upgrade more easily, would be nicer if
+         there was a non-symbol model for this so we don't clutter up the table
+         with things that aren't actually used
+    -->
+
+    <Parameter name='syncSource' values='none,transport,track,host,midi' hidden='true'/>
+    <Parameter name='syncUnit' values='beat,bar,loop' hidden='true'/>
+    <Parameter name='trackSyncUnit' values='subcycle,cycle,loop' hidden='true'/>
+
+    <!-- this still need to be upgraded to realignQuantize -->
+    <Parameter name='realignUnit' values='loop,bar,beat,now,syncUnit' hidden='true'/>
+     
+  </ParameterScope>    
   
   <ParameterScope level='track' query='true'>
-     
+    
     <!-- unusual: This is technicaly a level='kernel' but it needs to be seen by ParameterVault so
          it gets level='track' and will be duplicated in all track vaults even though it can't have
          track specific overrides -->
@@ -672,21 +888,16 @@ The defult level is Track
                tree='Functions'/>
 
     <!-- removed in 42
-    <Parameter name='overdubQuantized' type='bool'
-    tree='Quantize'/>
+         <Parameter name='overdubQuantized' type='bool'
+         tree='Quantize'/>
     -->
 
-    <Parameter name='quantize'
-               values='off,subcycle,cycle,loop'
-               valueLabels='Off,Subcycle,Cycle,Loop'
-               tree='Quantize'/>
-
     <!-- hidden in 42
-    <Parameter name='bounceQuantize'
-               values='off,subCycle,cycle,loop'
-               valueLabels='Off,Subcycle,Cycle,Loop'
-               tree='Quantize' track='audio'/>
-               -->
+         <Parameter name='bounceQuantize'
+         values='off,subCycle,cycle,loop'
+         valueLabels='Off,Subcycle,Cycle,Loop'
+         tree='Quantize' track='audio'/>
+    -->
 
     <Parameter name='recordResetsFeedback' type='bool'
                tree='Functions' track='audio'/>
@@ -708,11 +919,6 @@ The defult level is Track
     <Parameter name='switchDuration'
                values='permanent,once,onceReturn,sustain,sustainReturn'
                tree='Switch'/>
-    
-    <Parameter name='switchQuantize'
-               values='off,subcycle,cycle,loop,confirm,confirmSubcycle,confirmCycle,confirmLoop'
-               valueLabels='Off,Subcycle,Cycle,Loop,Confirm,Confirm Subcycle,Confirm Cycle,Confirm Loop'
-               tree='Quantize'/>
 
     <Parameter name='timeCopyMode' values='play,overdub,multiply,insert'
                tree='Switch'/>
@@ -777,10 +983,8 @@ The defult level is Track
     <Parameter name='windowEdgeAmount' low='1' high='128' tree='Functions'/>
 
     <!-- Newer things -->
-    <Parameter name='trackMasterSelect' values='manual,accept,preferred,never' tree='Sync' />
-    <Parameter name='emptySwitchQuantize' values='syncSource,none' tree='Sync' />
     <Parameter name='resetMode' values='all,content' valueLabels='Content+Parameters,Content Only'/>
-
+    
   </ParameterScope>
 
   <!-- Track Level parameters that originated in the Setup -->
@@ -830,63 +1034,14 @@ The defult level is Track
                displayType='combo' displayHelper='parameterSet'
                options='optional,noBinding,noOverlay,mayResetRetain'/>
 
-    <!-- the replacement for oldSyncSource defined SyncSource in SyncConstants.h -->
-    <Parameter name='syncSource' values='none,transport,track,host,midi,master'
-               tree='Sync'/>
-
-    <!-- the SyncSource to use when syncSource is Master and there is already a master -->
-    <Parameter name='syncSourceAlternate' values='track,transport'
-               options='noBinding'/>
-    
-    <!-- the replacements for slaveSyncUnit, used for all except track -->
-    <Parameter name='syncUnit' values='beat,bar,loop' tree='Sync'/>
-    
-    <!-- the replacement for oldTrackSyncUnit -->
-    <Parameter name='trackSyncUnit' values='subcycle,cycle,loop' tree='Sync'/>
-
-    <!-- not used yet, hide -->
-    <Parameter name='syncStartUnit' values='beat,bar,loop,sourceBeat,sourceBar,SourceLoop,none' tree='Sync' hidden='true'/>
-    
-    <Parameter name='syncThreshold' type='bool' options='noBinding' label='Threshold+Sync Enabled' hidden='true'/>
-    <Parameter name='syncAlign' values='none,pad,retro,shift' tree='Sync' hidden='true'/>
-
-    <!-- enables AutoRecord for the base Record function
-         a parameter so it can have a binding override, but you won't see it in the session -->
-    <Parameter name='autoRecord' type='bool' hidden='true'/>
-    <!-- autoRecordUnit is not used, it assumes the same as syncUnit -->
-    <Parameter name='autoRecordUnit' values='beat,bar,loop'/>
-    <Parameter name='autoRecordUnits' type='int' low='1' high='64' defaultValue='1'/>
-
-    <Parameter name='recordThreshold' type='int' high='8'
-               values='0,1,2,3,4,5,6,7,8'
-               valueLabels='Off,1,2,3,4,5,6,7,8'/>
-    
-    <Parameter name='realignUnit' values='loop,bar,beat,now,syncUnit' options='noBinding'/>
-    <Parameter name='realignCorrection' values='start,nearest' options='noBinding'/>
-
     <!-- these apply only to Midi tracks ATM -->
-    
-    <Parameter name='leaderType' tree='Follow' track='midi' options='noBinding'
-               values='none,track,trackSyncMaster,transportMaster,active,host,midi,transport'
-               valueLabels='None,Track Number,Track Sync Master,Transport Master,Active Track,Host,MIDI In'/>
 
-    <Parameter name='leaderSwitchLocation' options='noBinding' tree='Follow' track='midi'
-               values='none,loop,cycle,subcycle'/>
-    
-    <Parameter name='leaderTrack' type='int'  options='noBinding' track='midi' tree='Follow'/>
-    <Parameter name='followRecord' type='bool'  options='noBinding' track='midi' tree='Follow'/>
-    <Parameter name='followRecordEnd' type='bool'  options='noBinding' track='midi' tree='Follow'/>
-    <Parameter name='followSize' type='bool'  options='noBinding' track='midi' tree='Follow'/>
+    <Parameter name='playSync' displayName='Play Sync Source' values='none,leader,transport' track='midi' tree='Follow'/>
+    <Parameter name='followStart' type='bool'  options='noBinding' track='midi' tree='Follow'/>
+    <Parameter name='followStartMuted' type='bool'  options='noBinding' track='midi' tree='Follow'/>
+    <Parameter name='followStop' type='bool'  options='noBinding' track='midi' tree='Follow'/>
     <Parameter name='followMute' type='bool'  options='noBinding' track='midi' tree='Follow'/>
-    <Parameter name='followQuantizeLocation' type='bool'  options='noBinding' track='midi' tree='Follow'/>
-    <Parameter name='followLocation' type='bool'  options='noBinding' track='midi'/>
-    <Parameter name='followerStartMuted' type='bool'  options='noBinding' track='midi' tree='Follow'/>
-    <!-- these are not currently in the UI, not fully baked -->
-    <Parameter name='followCut' type='bool'  options='noBinding' track='midi'/>
-    <Parameter name='followRate' type='bool'  options='noBinding' track='midi'/>
-    <Parameter name='followDirection' type='bool'  options='noBinding' track='midi'/>
-    <Parameter name='followStartPoint' type='bool'  options='noBinding' track='midi'/>
-    <Parameter name='followSwitch' type='bool'  options='noBinding' track='midi'/>
+    
     
     <Parameter name='midiInput' type='string' track='midi' tree='Midi'
                displayType='combo' displayHelper='midiInput'
