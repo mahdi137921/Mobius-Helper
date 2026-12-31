@@ -13,7 +13,9 @@ if mode != "Record" and loopFrames > 0 {
     waiting = loopFrames
     presses = 1
     // wait for the end of the current piece (the board sets how many there are)
-    var piece = loopFrames / windowEdgeAmount
+    var parts = 1   // wait grid: one level coarser than the halved piece
+    if windowEdgeAmount >= 4 { parts = windowEdgeAmount / 2 }
+    var piece = loopFrames / parts
     var past = 0
     var t = piece * 64
     if t <= loopFrame { past = t }
@@ -53,7 +55,10 @@ if mode != "Record" and loopFrames > 0 {
         wait last
         InstantMultiply(copies)
         wait last
-        Move(here)
+        // Divide, InstantMultiply and Move each take one audio block (256)
+        var spot = here + 768
+        if spot >= loopFrames { spot = spot - loopFrames }
+        Move(spot)
         told = presses
         if told > 6 { told = 6 }
       }

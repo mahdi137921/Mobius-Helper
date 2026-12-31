@@ -131,7 +131,7 @@ void actionDone(byte i, byte v) {
 
 // tell Mobius how many pieces the loop has, then send the action 10 ms later
 void queueAct(byte i, byte action, byte h) {
-  sendNote(6, i * 8 + (h ? min(h + doubled[i], 7) : 0));
+  sendNote(6, i * 8 + min((int)h, 7));  // halve level only: doubles don't count
   actNote[i] = action;
   actDue[i] = millis() + 10;
 }
@@ -460,6 +460,8 @@ void render() {
   uint32_t now = millis();
   fill_solid(leds, NUM_LEDS, CRGB::Black);
   byte pulse = (now - beatAt) % beatMs < beatMs / 4 ? 255 : 150;
+  bool leader = false;  // a finished loop on tracks 1-6 means there is a tempo
+  for (byte t = 0; t < 6; t++) leader |= mode[t] == M_DUB || mode[t] == M_MUTE || mode[t] == M_PLAY;
 
   for (byte i = 0; i < 8; i++) {
     CRGB *ring = leds + i * 4;
@@ -471,6 +473,10 @@ void render() {
     if (m == M_WAIT) {  // waiting for sound or sync: red scan
       byte p = (now / 100) % 6;
       ring[p < 4 ? p : 6 - p] = CRGB(255, 0, 0);
+      continue;
+    }
+    if (m == M_REC && !leader) {  // no tempo yet: the whole ring flashes
+      if (now % 400 < 200) fill_solid(ring, 4, CRGB(255, 0, 0));
       continue;
     }
     uint32_t len = 4UL * beatMs;

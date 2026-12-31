@@ -26,9 +26,13 @@ Status and open work: `PROJECT.md`.
 - Halve keeps the **first** piece and repeats it to fill the loop. The loop length
   never changes, so undo comes back in time. This replaces "keep the half you are
   in" in `phase7_summary_v2.md`.
-- Halve, undo and redo happen at the end of the current **piece** (7ai): the whole
-  loop when not halved, half of it after one halve, and so on. Timed by our
-  scripts, so no `wait loop`. After halve then double, it is the audio's repeat.
+- Halve, undo and redo wait on a grid **one level coarser than the halved piece**
+  (7aj): not halved or halved once: loop end. Twice: each half. Three times: each
+  quarter. Timed by our scripts, so no `wait loop`.
+- Doubles don't count towards the halve level (7aj).
+- `Move` puts the position back after the edit, plus the audio blocks the edit
+  took: 768 samples after halve, 256 after undo/redo. These assume a 256 buffer
+  in FL. Another buffer size needs other numbers.
 - Halve holds made while one is waiting add up (1/4, 1/8 ...) and undo as one step.
 - Smallest piece: about 1000 samples (23 ms), and at most six holds at once.
 - Undo and redo ignore a second press until the first has happened.
@@ -112,6 +116,12 @@ record, big stick hold actions, visualizer (phase 8).
 - Fallback if our timing is ever dropped: Mobius only offers loop, cycle (one
   beat = 1/4 bar on synced loops) and subcycle (quarter beat = 1/16 bar). 1/2 bar
   and 1/8 bar waits would be lost; use 1 beat.
+
+## Ring while recording (7aj)
+
+- No finished loop on tracks 1-6 (no tempo): the whole ring flashes red.
+- With a tempo: one LED per beat, four beats, then round again, however long
+  the recording gets. A tempo set on the track bus (later) must count here too.
 
 ## Notes for the track bus
 

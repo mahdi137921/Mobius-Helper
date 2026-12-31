@@ -1,7 +1,9 @@
 #name P7Redo
 if mode != "Record" {
   // wait for the end of the current piece (the board sets how many there are)
-  var piece = loopFrames / windowEdgeAmount
+  var parts = 1   // wait grid: one level coarser than the halved piece
+  if windowEdgeAmount >= 4 { parts = windowEdgeAmount / 2 }
+  var piece = loopFrames / parts
   var past = 0
   var t = piece * 64
   if t <= loopFrame { past = t }
@@ -32,7 +34,9 @@ if mode != "Record" {
   if loopFrames < before {
     Redo
     wait last
-    Move(here)
+    var spot = here + 256   // Move lands one audio block late
+    if spot >= loopFrames { spot = spot - loopFrames }
+    Move(spot)
     told = 101
   }
   else if loopFrames > before { MidiOut("control" 15 (trackNumber + 40) 1) }
