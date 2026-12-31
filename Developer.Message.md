@@ -1,33 +1,31 @@
-# Mobius 3: intermittent hang/crash with MSL scripts (VST in FL Studio)
+# Mobius 3: hang when an MSL script resumes from `wait loop` (VST in FL Studio)
 
-Hi, I'm building a hardware looper controller on Mobius 3 and hit an intermittent crash.
+Hi, I'm building a hardware looper controller on Mobius 3 and hit an intermittent hang.
 
 **Build:** (fill in your Mobius build number)
 **Host:** FL Studio on Windows 11, sample rate 44100
-**Symptom:** Mobius stops responding. Bridged, `ilbridge.exe` fails reading address 0x88. Unbridged, all of FL Studio crashes.
 
-**Setup**
-- 8 tracks. A periodic script (`#meta periodic 1`, set as periodicScriptHigh) loops `in all` and sends 3 MIDI CCs per track.
-- Scripts run from MIDI notes; some use `wait last`, `wait loop`, `wait cycle` and `wait msec`.
-- One track is used as a one-shot with `RestartOnce`, with Mute and RestartOnce quantize off.
+**Sequence**
+1. A script ends the first recording (`Record`, `wait last`).
+2. It calls `TransportMaster(trackNumber)`, then `wait loop`.
+3. When the wait finishes, Mobius sometimes hangs. It worked 5 times, then hung on the 6th.
 
-**What I have seen**
-- With the periodic script off: no crash in my tests.
-- With it on: sometimes crashes, sometimes runs 30 minutes without one.
-- With no waiting scripts and the periodic script on: no crash in a short test.
-
-**Log lines near the hang**
+**Last lines of the trace**
 ```
-ERROR: Loop: Ignoring transfer of active event during switch!
-EventManager: Add event Mute(MuteOn) 27904
-EventManager: Add event JumpPlay( ) 27392
-Loop: Switching to loop 1
-Remove event JumpPlay( ) 15616
-ERROR: Freeing event still on a list!
-...
+Transport: Starting unitPlayHead 0 unitLength 20736
+LogicalTrack::mslWait loop
+EventManager: Add event Script( ) 0
+TrackManager: MslWait scheduled at frame 0
+E: Script 0
+Supervisor: Mobius is late on a refresh request   (repeats forever)
+```
+
+A periodic script (`#meta periodic 1`, every 0.1 s) is also running. I have not seen the hang with it off.
+
+In one trace I also got these errors, although `pos` is declared in that periodic script:
+```
+ERROR: MslSession: Reference to unresolved symbol pos
 ERROR: MslSession: Missing operand
 ```
 
-"Freeing event still on a list" appears where `RestartOnce` is pressed again while the one-shot is still playing. I don't know whether that or "Missing operand" causes the crash.
-
-I can send the full trace log, my scripts and my session file. Thank you!
+I can send the full traces, scripts and session file. Thank you!

@@ -69,6 +69,8 @@ Live Mobius folder: `%LOCALAPPDATA%\Circular Labs\Mobius`.
   settings it sometimes runs 30 minutes. Log shows `Freeing event still on a list`
   (one-shot retrigger) and `MslSession: Missing operand`; cause not proven.
 - No features are to be removed to work around it.
+- 29 Dec, two traces: Mobius hung right as `P7Record` resumed from `wait loop`
+  after the first loop. 7x times that wait with `wait msec` instead. Not proven.
 - FL gets its tempo from the first loop only.
 
 ### Next

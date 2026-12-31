@@ -125,7 +125,13 @@ else if ending == 1 {
     Record
     wait last
     TransportMaster(trackNumber)
-    wait loop
+    // wait until just after the next loop start, timed instead of "wait loop",
+    // which is where Mobius hung in both traces
+    var gap = loopFrames - loopFrame
+    var gapms = gap / 441
+    gapms = gapms * 10
+    gapms = gapms + 10
+    wait msec gapms
 
     var g = loopFrames
     var big = g * transportTempo
