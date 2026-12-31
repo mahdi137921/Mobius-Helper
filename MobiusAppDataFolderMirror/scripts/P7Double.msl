@@ -5,3 +5,4 @@ var before = loopFrames
 InstantMultiply
 wait last
 if loopFrames > before { MidiOut("control" 15 (trackNumber + 40) 1) }
+MidiOut("control" 15 (trackNumber + 70) 0)

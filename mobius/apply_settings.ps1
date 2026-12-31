@@ -125,6 +125,9 @@ $settings = @{}
 for ($n = 0; $n -le 10; $n++) { $settings["P7Len$n"] = "slipTime = $n" }
 $settings["P7Slip0"] = 'recordStart = "recordUnit"'
 $settings["P7Slip1"] = 'recordStart = "leaderSubcycle"'
+$settings["P7Then0"] = "windowSlideAmount = 1"   # after a stop: play
+$settings["P7Then1"] = "windowSlideAmount = 2"   # after a stop: overdub
+for ($n = 0; $n -le 7; $n++) { $settings["P7Cut$n"] = "windowEdgeAmount = $([int][Math]::Pow(2, $n))" }
 $q = 0   # what overdub waits for
 foreach ($v in "off", "subcycle", "cycle", "loop") { $settings["P7Q$q"] = "quantize = `"$v`""; $q++ }
 for ($t = 0; $t -lt 8; $t++) {
@@ -132,6 +135,9 @@ for ($t = 0; $t -lt 8; $t++) {
   Set-Binding ($t * 16 + 11) "P7Slip0" ($t + 1) 3
   Set-Binding ($t * 16 + 12) "P7Slip1" ($t + 1) 3
   for ($q = 0; $q -lt 4; $q++) { Set-Binding ($t * 4 + $q) "P7Q$q" ($t + 1) 4 }
+  Set-Binding ($t * 2) "P7Then0" ($t + 1) 6
+  Set-Binding ($t * 2 + 1) "P7Then1" ($t + 1) 6
+  for ($n = 0; $n -le 7; $n++) { Set-Binding ($t * 8 + $n) "P7Cut$n" ($t + 1) 7 }
 }
 Set-Binding 64 "TransportStop"
 for ($n = 65; $n -le 80; $n++) {   # bindings the board no longer uses

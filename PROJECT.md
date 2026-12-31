@@ -89,7 +89,7 @@ Live Mobius folder: `%LOCALAPPDATA%\Circular Labs\Mobius`.
 - FL gets its tempo from the first loop only.
 
 ### Next
-1. Crash tests (`docs/phase7.md`, "Crash work"). Then test the 7w features.
+1. Test 7ag, then the 7w features. The crash is parked until section 13.
 2. Second half of phase 7: full config mode, then SuperConfig and track bus.
 
 ### Not confirmed
@@ -126,6 +126,9 @@ Ring order: lower left, top left, top right, lower right.
 | From Mobius | 16 | CC 19/20 (bpm-60)*100 high/low, 21 first loop downbeat, 31-38 cycle count, 41-48 doubled (1) / double undone (0) |
 | To Mobius | 3 | Note (track-1)*16 + setting: 0-10 preset length, 11/12 Free Start off/on |
 | To Mobius | 4 | Note (track-1)*4 + overdub quantize: off, subcycle, cycle, loop |
+| To Mobius | 6 | Note (track-1)*2 + after a record stop: play, overdub |
+| To Mobius | 7 | Note (track-1)*8 + n: the loop holds 2^n halved pieces |
+| From Mobius | 16 | CC 71-78 script done: 0, 1-6 halved, 100 halve undone, 101 redone |
 | To device | 16 | CC 102 hold (x20 ms), 103 press %, 104 release % |
 | From FL | - | MIDI clock |
 | FL to Mobius | 5 | Note 60 every 0.1 s runs SimFeedback. MIDI Out channel "Mobius Trigger", port 10, same as the Mobius wrapper input port |
@@ -178,12 +181,15 @@ Send master sync on, External clock sync = none.
 - `Divide` keeps the piece under the playhead. It and `InstantMultiply` take a
   number, and each makes its own undo layer.
 
+- A synced loop has one cycle per beat. Don't use `cycleCount` to detect halving.
+
 ## 12. References
 - Mobius: https://mobius-looper.github.io/doc-main/
 - MSL: https://mobius-looper.github.io/doc-script/
 - FL mixer API: https://il-group.github.io/FL-Studio-API-Stubs/midi_controller_scripting/mixer/tracks/
 
 ## 13. Final phase: open the box (later)
+0. Fix the Mobius freeze first (`docs/phase7.md`, "Crash work").
 1. Commit, and check that everything works with the bridge first.
 2. Unplug the hub, open the box.
 3. Wire #1 TXO to #2 RXI (pin 0), and GND to GND. Do not join VCC.

@@ -56,6 +56,12 @@ byte cfgParam;            // 0 Length, 1 Free Start
 byte dubQ = 3;            // overdub waits for: 0 nothing, 1 subcycle, 2 cycle, 3 loop
 uint32_t recDue[8];       // Record note waiting to be sent
 byte doubled[8];          // how many times each loop was doubled
+byte halves[8][17], halfAt[8];  // halve history: halves[i][halfAt[i]] = halved now
+uint32_t halveDue[8];
+uint32_t pendAt[8];             // action Mobius has not done yet (0 = none)
+CRGB pendColor[8];              // the ring blinks with this meanwhile
+bool pendMode[8];               // true: a state change ends the wait
+bool stopAsked[8];              // record stop pressed, length still rounding up
 
 uint16_t offAt[65];  // 64 = transport stop
 byte potValue[16];
@@ -98,6 +104,29 @@ void sendDubQ(byte i) {  // channel 4: overdub quantize of one track
   MidiUSB.sendMIDI({0x08, 0x83, n, 0});
 }
 
+void sendNote(byte channel, byte n) {  // channel counted from 0
+  midiOut++;
+  MidiUSB.sendMIDI({0x09, (byte)(0x90 | channel), n, 127});
+  MidiUSB.sendMIDI({0x08, (byte)(0x80 | channel), n, 0});
+}
+
+void pend(byte i, CRGB color, bool byMode) {
+  pendColor[i] = color;
+  pendMode[i] = byMode;
+  pendAt[i] = millis() | 1;
+}
+
+// sent by the scripts when they finish. v: 0 done, 1-6 halved that many times,
+// 100 a halve was undone, 101 a halve was redone
+void actionDone(byte i, byte v) {
+  pendAt[i] = 0;
+  if (v >= 1 && v <= 6 && halfAt[i] < 16) {
+    byte total = min(halves[i][halfAt[i]] + v, 6);
+    halves[i][++halfAt[i]] = total;
+  } else if (v == 100 && halfAt[i]) halfAt[i]--;
+  else if (v == 101 && halfAt[i] < 16) halfAt[i]++;
+}
+
 // ---------- MIDI in ----------
 void saveSettings() {
   EEPROM.update(0, 0x4D);
@@ -120,8 +149,13 @@ void setMode(byte i, byte v) {
   if (v == M_REC && mode[i] != M_REC) recStart[i] = millis();
   // Mobius keeps the mute itself; the flag only drives the dim blue ring
   if (mode[i] == M_REC && v != M_REC) startMuted[i] = false;
+  if (v != mode[i] && pendMode[i]) pendAt[i] = 0;
+  if (v != M_REC) stopAsked[i] = false;
   mode[i] = v;
-  if (v == M_EMPTY) doubled[i] = 0;
+  if (v == M_EMPTY) {
+    doubled[i] = halfAt[i] = halves[i][0] = 0;
+    pendAt[i] = 0;
+  }
 }
 
 void readMidi() {
@@ -151,6 +185,7 @@ void readMidi() {
         else if (doubled[n - 41]) doubled[n - 41]--;
       }
       else if (n == 19) tempoHi = v;
+      else if (n >= 71 && n <= 78) actionDone(n - 71, v);
       else if (n == 20) { sentTempo = tempoHi * 128 + v; sendTempo(); }
       else if (n == 21) sendCC(82, 127);  // loop downbeat: restart FL
       // settings: 102 hold (x20 ms), 103 press %, 104 release %
@@ -262,8 +297,24 @@ void trackUp(byte i) {
     for (byte t = 0; t < 6; t++) loops |= mode[t] != M_EMPTY;
     sendSetting(i * 16 + 11 + (freeStart && loops));
     if (i != ONE_SHOT) sendDubQ(i);
+    sendNote(5, i * 2);  // forget "overdub after the stop"
     recDue[i] = millis() + 10;
-  } else tapNote(i * 8 + (record ? N_REC : N_DUB));
+  } else if (mode[i] == M_REC && i < ONE_SHOT) {
+    if (!stopAsked[i]) {  // stop: the length rounds up
+      stopAsked[i] = true;
+      pend(i, CRGB(0, 255, 70), true);
+      tapNote(i * 8 + N_REC);
+    } else {              // pressed again meanwhile: overdub after the stop
+      sendNote(5, i * 2 + 1);
+      pend(i, CRGB(255, 190, 0), true);
+    }
+  } else {
+    if (!record && i != ONE_SHOT && (mode[i] == M_PLAY || mode[i] == M_DUB)) {
+      if (pendAt[i] && pendMode[i]) pendAt[i] = 0;  // second press cancels
+      else pend(i, mode[i] == M_PLAY ? CRGB(255, 190, 0) : CRGB(0, 255, 70), true);
+    }
+    tapNote(i * 8 + (record ? N_REC : N_DUB));
+  }
 }
 
 void trackAction(byte i, byte d, bool hold) {
@@ -285,17 +336,25 @@ void trackAction(byte i, byte d, bool hold) {
       tapNote(i * 8 + N_MUTE);
     }
   } else if (d == D_LEFT && !empty) {
-    tapNote(i * 8 + (hold ? N_HALVE : N_UNDO));
-    if (hold) redoLeft[i] = 0;
-    else if (redoLeft[i] < 16) redoLeft[i]++;
-    if (hold) flash(i, CRGB::Black, F_HALVE);
-    else flash(i, CRGB(130, 0, 255), F_TWICE);
+    if (hold) {
+      redoLeft[i] = 0;
+      byte h = halves[i][halfAt[i]];
+      sendNote(6, i * 8 + (h ? min(h + doubled[i], 7) : 0));  // pieces in the loop now
+      halveDue[i] = millis() + 10;
+      flash(i, CRGB::Black, F_HALVE);
+    } else {
+      tapNote(i * 8 + N_UNDO);
+      if (redoLeft[i] < 16) redoLeft[i]++;
+      flash(i, CRGB(130, 0, 255), F_TWICE);
+    }
+    if (mode[i] != M_REC) pend(i, hold ? CRGB(255, 255, 255) : CRGB(130, 0, 255), false);
   } else if (d == D_RIGHT && !empty && (hold || redoLeft[i])) {
     if (hold) redoLeft[i] = 0;
     else redoLeft[i]--;
     tapNote(i * 8 + (hold ? N_DOUBLE : N_REDO));
     if (hold) flash(i, CRGB::Black, F_DOUBLE);
     else flash(i, CRGB(0, 200, 255), F_TWICE);
+    if (mode[i] != M_REC) pend(i, hold ? CRGB(255, 255, 255) : CRGB(0, 200, 255), false);
   }
 }
 
@@ -401,15 +460,16 @@ void render() {
     }
     uint32_t len = 4UL * beatMs;
     // halved loops use fewer LEDs: 2 = half, 1 = quarter, 1 blinking = smaller
-    byte pieces = 0;
-    for (byte c = cycles[i]; c > 1; c >>= 1) pieces++;
-    byte h = (m == M_REC || pieces <= doubled[i]) ? 0 : pieces - doubled[i];
+    // cycleCount can't tell this: a synced loop has one cycle per beat
+    byte h = m == M_REC ? 0 : halves[i][halfAt[i]];
     byte used = h == 0 ? 4 : h == 1 ? 2 : 1;
     if (h > 2 && now % 300 < 150) continue;
-    byte at = h ? (uint16_t)pos[i] * cycles[i] % 128 : pos[i];  // place in one piece
+    byte at = h ? (uint16_t)pos[i] * (1 << min(h + doubled[i], 7)) % 128 : pos[i];
     byte step = (m == M_REC ? (now - recStart[i]) % len * 8 / len : at * 2 * used / 128) + 1;
     CRGB base = m == M_REC ? CRGB(255, 0, 0) : m == M_DUB ? CRGB(255, 190, 0)
               : m == M_MUTE ? CRGB(0, 40, 255) : CRGB(0, 255, 70);
+    if (pendAt[i] && now - pendAt[i] > 180000UL) pendAt[i] = 0;
+    if (pendAt[i] && now % 160 < 80) base = pendColor[i];
     for (byte j = 0; j < used; j++) {
       byte level = step >= 2 * j + 2 ? 255 : step == 2 * j + 1 ? 100 : 0;
       ring[j] = base;
@@ -534,6 +594,10 @@ void loop() {
     if (recDue[i] && (int32_t)(millis() - recDue[i]) >= 0) {
       recDue[i] = 0;
       tapNote(i * 8 + N_REC);
+    }
+    if (halveDue[i] && (int32_t)(millis() - halveDue[i]) >= 0) {
+      halveDue[i] = 0;
+      tapNote(i * 8 + N_HALVE);
     }
   }
   releaseNotes();

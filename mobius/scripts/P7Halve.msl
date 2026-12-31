@@ -22,16 +22,20 @@ if mode != "Record" and loopFrames > 0 {
       if presses >= 4 { cut = cut * 2 }
       if presses >= 5 { cut = cut * 2 }
       if presses >= 6 { cut = cut * 2 }
-      // cycleCount = how many copies an earlier halve left in the loop
-      var copies = cycleCount * cut
+      // the board sets windowEdgeAmount: pieces that earlier halves left
+      var copies = windowEdgeAmount * cut
       var size = loopFrames / copies
       // do not cut below 1000 samples (about 23 ms)
+      var told = 0
       if size > 1000 {
         Divide(copies)
         wait last
         InstantMultiply(copies)
         wait last
+        told = presses
+        if told > 6 { told = 6 }
       }
+      MidiOut("control" 15 (trackNumber + 70) told)
     }
     waiting = 0
   }

@@ -91,10 +91,20 @@ The rest of track config mode, SuperConfig, move mode, effect presets and
 parameter colours, track bus, Ghost record, reverse on a stick, per-track auto
 record, big stick hold actions, visualizer (phase 8).
 
+## Ring and Up behaviour (7ag)
+
+- A ring fills once per loop. Only halving makes it use fewer LEDs.
+- While an action waits, the lit part blinks between the state colour and the
+  action colour: overdub yellow, stop/play green, undo purple, redo cyan,
+  halve and double white.
+- Up again while a record stop is rounding up: overdub after the stop.
+- Ring ease is not built yet (SuperConfig).
+
 ## Crash work (7v to 7af, 31 Dec 2026)
 
-**Not fixed.** Mobius stops responding ("late on a refresh request"). Decided:
-stay on build 47, and no features are removed without asking.
+**Not fixed, parked until just before the box is opened.** Mobius stops
+responding ("late on a refresh request"). Decided: stay on build 47, and no
+features are removed without asking.
 
 | Tried | Result |
 |---|---|
@@ -109,6 +119,8 @@ stay on build 47, and no features are removed without asking.
 | Reinstall build 47 (7ac) | Fixed "record does nothing", not the freeze |
 | Track 8 from the UI `P7Record` button | Froze. Track 8 records without waits |
 | `-NoWaitForLoopFeature` (7ae) | No result reported yet |
+| `-NoSettingScripts` (7af) | Still froze |
+| `-PlainRecord` (7af) | Unusable: no control of the tempo |
 
 **Errors in traces:** `Lingering child result / bindings / inList in pooled stack`,
 `Unresolved symbol pos / lead`, `Missing operand`, `Missing arguments`,

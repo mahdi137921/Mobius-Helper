@@ -203,7 +203,12 @@ else if ending == 1 {
       var wms = remain / 441
       wms = wms * 10
       if wms > 0 { wait msec wms }
-      if mode == "Record" { Record }
+      if mode == "Record" {
+        Record
+        wait last
+        // Up was pressed again while the length was rounding up
+        if windowSlideAmount == 2 { OverdubOn }
+      }
     }
   }
 }

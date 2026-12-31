@@ -1,14 +1,14 @@
   sessions: 1 4 4 1
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
-*** 1 Jan 2027 1:09:50am ***
+*** 1 Jan 2027 1:55:13am ***
 Supervisor: Beginning Plugin Initialization
 Supervisor: Host FruityLoops
 Supervisor: Plugin type VST3
 Supervisor: Root path C:\Users\Crysys\AppData\Local\Circular Labs\Mobius
 Supervisor: OS Computer name Crysys-PC
 Supervisor: Simplfied Computer name Crysys-PC
-Supervisor: meter Start elapsed 3
+Supervisor: meter Start elapsed 1
 Symbolizer: Reading symbol file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\symbols.xml
 Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\system.xml
 Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\uiconfig.xml
@@ -19,7 +19,7 @@ Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\de
 Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\mobius.xml
 Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\parameters.xml
 Supervisor: Loaded startup session Default
-Supervisor: meter Initialize symbols elapsed 13
+Supervisor: meter Initialize symbols elapsed 16
 Supervisor: meter MainWindow elapsed 1
 MobiusShell::initialize
 MobiusKernel::initialize
@@ -36,7 +36,7 @@ Transport: Optimizing for same tempo
 Transport: Optimizing for same tempo
 Transport: Sending Stop during session load
 MobiusShell::installScripts
-Supervisor: meter Mobius elapsed 26
+Supervisor: meter Mobius elapsed 27
 Supervisor: meter Maintenance Thread elapsed 0
 Supervisor: meter Devices elapsed 0
 Supervisor: meter Display Update elapsed 0
@@ -67,8 +67,18 @@ MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q2
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q0
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\SimF
-Supervisor: meter Parameters elapsed 21
-Supervisor: Total startup time 64
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Th
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Th
+Supervisor: meter Parameters elapsed 25
+Supervisor: Total startup time 70
 TaskMaster: Task ran to completion without suspending SnapshotStartup
 Supervisor::start finished
 Plugin busses at construction
@@ -84,8 +94,8 @@ Supervisor::getPluginEditorComponent
 Plugin busses at first block
 MobiusKernel: Changing block size from 0 to 256
 HostAnalyzer: Time signature 4 / 4
-HostAnalyzer: New host tempo 137.800003
-HostAnalyzer: Changing unit length 19202
+HostAnalyzer: New host tempo 123.000000
+HostAnalyzer: Changing unit length 21512
 Transport: Optimizing for same tempo
 Transport: Sending Stop during session load
 MidiAnalyzer: Unlocking on globalReset
@@ -102,117 +112,176 @@ MobiusPluginAudioProcessor::reset
 101 -256: Function Record down
 101 -256: EventManager: Add event Record(Record) 0
 101 -256: Loop: Set mode play
-ERROR: SyncRecorder: Potential startPad anomoly
-ERROR: SyncRecorder: Unusual startPad adjustment
-101 -132: E: Record(Record) 0
+101 -212: E: Record(Record) 0
 101 0: Loop: Set mode record
 101 0: Layer: Starting record fade in
-101 87040: Function Record down
-101 87040: Sync: Added pulsed RecordStop
-101 87040: EventManager: Add pending event RecordStop(Record) 88200
-101 88200: Sync: Stopping after 4 goal units reached
-101 88200: Loop: prepareLoop: loop frames 88200 remaining 0
-101 88200: Sync: Activating RecordStop at 88200 frames
-101 88200: E: RecordStop(Record) 88200
-101 88200: Loop: shift: playing 0, new record layer 1
+101 88077: Function Record down
+ERROR: 101 88077: Sync: Scheduling RecordStop with number of frames
+101 88077: Loop: prepareLoop: loop frames 88333 remaining 256
+101 88077: Layer: pending frames 256
+101 88077: Sync: Scheduled RecordStop at 88333
+101 88077: EventManager: Add event RecordStop(Record) 88333
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 88333
+101 88301: Layer: Starting play fade in at 256
+101 88320: E: RecordStop(Record) 88333
+101 88333: Loop: shift: playing 0, new record layer 1
 101 0: Loop: Set mode play
-101 0: Layer: Applying fade out before frame 88200
-101 76: Layer: Starting play fade in at 512
+Transport: Connecting to 1
+Transport: Changing clock tempo
+101 0: Layer: Applying fade out before frame 88333
 201 -256: Function Record down
 201 -256: EventManager: Add event Record(Record) 0
 201 -256: Loop: Set mode play
 ERROR: SyncRecorder: Potential startPad anomoly
 ERROR: SyncRecorder: Unusual startPad adjustment
-201 -117: E: Record(Record) 0
+201 -49: E: Record(Record) 0
 201 0: Loop: Set mode record
 201 0: Layer: Starting record fade in
-201 21504: Function Record down
-201 21504: Sync: Added pulsed RecordStop
-201 21504: EventManager: Add pending event RecordStop(Record) 22050
-201 22050: Sync: Stopping after 1 goal units reached
-201 22050: Loop: prepareLoop: loop frames 22050 remaining 0
-201 22050: Sync: Activating RecordStop at 22050 frames
-201 22050: E: RecordStop(Record) 22050
-SyncRecorder::RecordStop Partial bar
-201 22050: Loop: shift: playing 2, new record layer 3
+MobiusPluginAudioProcessor::reset
+HostAnalyzer: Start
+HostAnalyzer: New host tempo 119.800003
+HostAnalyzer: Changing unit length 22086
+ERROR: HostAnalyzer: Possible host loop of 1 beat or less
+SyncMaster: Host drift 47
+ERROR: HostAnalyzer: Transport loop detected
+201 175616: Function Record down
+201 175616: Sync: Added pulsed RecordStop
+201 175616: EventManager: Add pending event RecordStop(Record) 176664
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 176664
+201 176664: Sync: Stopping after 8 goal units reached
+201 176664: Loop: prepareLoop: loop frames 176664 remaining 0
+201 176664: Sync: Activating RecordStop at 176664 frames
+201 176664: E: RecordStop(Record) 176664
+201 176664: Loop: shift: playing 2, new record layer 3
 201 0: Loop: Set mode play
-201 0: Layer: Applying fade out before frame 22050
+201 0: Layer: Applying fade out before frame 176664
+201 108: Layer: Starting play fade in at 512
+SyncMaster: Host drift 50
+ERROR: HostAnalyzer: Transport loop detected
+201 9192: Function Overdub down
+201 9192: EventManager: Add event Overdub(Overdub) 176664
+SyncMaster: Host drift 53
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+201 140520: Function Reset down
+201 140520: Layer: Capture fade tail, 128 frames at 141032
+201 140520: Loop: Set mode reset
+SyncMaster: Host drift 44
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+201 -256: Function Record down
+201 -256: EventManager: Add event Record(Record) 0
+201 -256: Loop: Set mode play
+ERROR: SyncRecorder: Potential startPad anomoly
+ERROR: SyncRecorder: Unusual startPad adjustment
+201 -47: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+SyncMaster: Host drift 20
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 63
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 66
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+201 342016: Function Record down
+201 342016: Sync: Added pulsed RecordStop
+201 342016: EventManager: Add pending event RecordStop(Record) 353328
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 353328
+SyncMaster: Host drift 69
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+201 353328: Sync: Stopping after 16 goal units reached
+201 353328: Loop: prepareLoop: loop frames 353328 remaining 0
+201 353328: Sync: Activating RecordStop at 353328 frames
+201 353328: E: RecordStop(Record) 353328
+201 353328: Loop: shift: playing 4, new record layer 5
+201 0: Loop: Set mode play
+201 0: Function OverdubOn down
+201 0: EventManager: Add event Overdub(OverdubOn) 353328
+201 0: Layer: Applying fade out before frame 353328
+201 14: Layer: Starting play fade in at 512
+SyncMaster: Host drift 72
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+201 112336: Function Reset down
+201 112336: Layer: Capture fade tail, 128 frames at 112848
+201 112336: Loop: Set mode reset
+SyncMaster: Host drift 76
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 79
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+201 -256: Function Record down
+201 -256: EventManager: Add event Record(Record) 0
+201 -256: Loop: Set mode play
+ERROR: SyncRecorder: Potential startPad anomoly
+ERROR: SyncRecorder: Unusual startPad adjustment
+201 -26: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+SyncMaster: Host drift 82
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 84
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 60
+ERROR: HostAnalyzer: Transport loop detected
+201 342358: Function Record down
+201 342358: Sync: Added pulsed RecordStop
+201 342358: EventManager: Add pending event RecordStop(Record) 353328
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 353328
+SyncMaster: Host drift 92
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+201 353328: Sync: Stopping after 16 goal units reached
+201 353328: Loop: prepareLoop: loop frames 353328 remaining 0
+201 353328: Sync: Activating RecordStop at 353328 frames
+201 353328: E: RecordStop(Record) 353328
+201 353328: Loop: shift: playing 6, new record layer 7
+201 0: Loop: Set mode play
+201 0: Function OverdubOn down
+201 0: EventManager: Add event Overdub(OverdubOn) 353328
+201 0: Layer: Applying fade out before frame 353328
 201 35: Layer: Starting play fade in at 512
-301 -256: Function Record down
-301 -256: EventManager: Add event Record(Record) 0
-301 -256: Loop: Set mode play
-ERROR: SyncRecorder: Potential startPad anomoly
-ERROR: SyncRecorder: Unusual startPad adjustment
-301 -53: E: Record(Record) 0
-301 0: Loop: Set mode record
-301 0: Layer: Starting record fade in
-301 44751: Function Record down
-301 44751: Sync: Added pulsed RecordStop
-301 44751: EventManager: Add pending event RecordStop(Record) 66150
-301 66150: Sync: Stopping after 3 goal units reached
-301 66150: Loop: prepareLoop: loop frames 66150 remaining 0
-301 66150: Sync: Activating RecordStop at 66150 frames
-301 66150: E: RecordStop(Record) 66150
-SyncRecorder::RecordStop Partial bar
-301 66150: Loop: shift: playing 4, new record layer 5
-301 0: Loop: Set mode play
-301 0: Layer: Applying fade out before frame 66150
-301 3: Layer: Starting play fade in at 512
-301 49460: Function Reset down
-301 49460: Layer: Capture fade tail, 128 frames at 49972
-301 49460: Loop: Set mode reset
-301 -256: Function Record down
-301 -256: EventManager: Add event Record(Record) 0
-301 -256: Loop: Set mode play
-ERROR: SyncRecorder: Potential startPad anomoly
-ERROR: SyncRecorder: Unusual startPad adjustment
-301 -152: E: Record(Record) 0
-301 0: Loop: Set mode record
-301 0: Layer: Starting record fade in
-301 41451: Function Record down
-301 41451: Sync: Added pulsed RecordStop
-301 41451: EventManager: Add pending event RecordStop(Record) 44100
-301 44100: Sync: Stopping after 2 goal units reached
-301 44100: Loop: prepareLoop: loop frames 44100 remaining 0
-301 44100: Sync: Activating RecordStop at 44100 frames
-301 44100: E: RecordStop(Record) 44100
-SyncRecorder::RecordStop Partial bar
-301 44100: Loop: shift: playing 6, new record layer 7
-301 0: Loop: Set mode play
-301 0: Layer: Applying fade out before frame 44100
-301 152: Layer: Starting play fade in at 512
-401 -256: Function Record down
-401 -256: EventManager: Add event Record(Record) 0
-401 -256: Loop: Set mode play
-ERROR: SyncRecorder: Potential startPad anomoly
-ERROR: SyncRecorder: Unusual startPad adjustment
-401 -13: E: Record(Record) 0
-401 0: Loop: Set mode record
-401 0: Layer: Starting record fade in
-401 350720: Function Record down
-401 350720: Sync: Added pulsed RecordStop
-401 350720: EventManager: Add pending event RecordStop(Record) 352800
-401 352800: Sync: Stopping after 16 goal units reached
-401 352800: Loop: prepareLoop: loop frames 352800 remaining 0
-401 352800: Sync: Activating RecordStop at 352800 frames
-401 352800: E: RecordStop(Record) 352800
-401 352800: Loop: shift: playing 8, new record layer 9
-401 0: Loop: Set mode play
-401 0: Layer: Applying fade out before frame 352800
-401 19: Layer: Starting play fade in at 512
-401 350176: Function Overdub down
-401 350176: EventManager: Add event Overdub(Overdub) 352800
-401 352736: E: Overdub(Overdub) 352800
-401 352800: Loop: Set mode overdub
-401 0: Layer: Starting record fade in
-401 352192: Function Overdub down
-401 352192: EventManager: Add event Overdub(Overdub) 352800
-401 352704: E: Overdub(Overdub) 352800
-401 352800: Loop: Set mode play
-401 352800: Loop: shift: playing 9, new record layer 11
-401 0: Layer: Applying fade out before frame 352800
+SyncMaster: Host drift 95
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift 98
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+101 57097: Function Reset down
+101 57097: Layer: Capture fade tail, 128 frames at 57609
+101 57097: Loop: Set mode reset
+Transport: Disconnecting from 1
+SyncMaster: Host drift 102
+ERROR: HostAnalyzer: Transport loop detected
+101 -256: Function Reset down
+201 275750: Function Reset down
+201 275750: Layer: Capture fade tail, 128 frames at 276262
+201 275750: Loop: Set mode reset
+301 -256: Function Reset down
+401 -256: Function Reset down
+501 -256: Function Reset down
+601 -256: Function Reset down
+701 -256: Function Reset down
+801 -256: Function Reset down
+SyncMaster: Host drift 105
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
 MobiusPluginAudioProcessorEditor: Destructing
 Supervisor::closePluginEditor
+HostAnalyzer: Stop
 MobiusPluginAudioProcessor::reset
 MobiusPluginAudioProcessor::reset
 AudioStream: releaseResources
@@ -225,10 +294,10 @@ AudioStream: Ending audio callback statistics:
   releaseResources 3
 Supervisor: Stopping Mobius engine
 MobiusShell: Destructing
-AudioPool: 23 buffers allocated, 1 in the pool, 22 in use
+AudioPool: 13 buffers allocated, 13 in the pool, 0 in use
 MobiusKernel: Destructing
 Mobius: Destructing
-EventPool: 1 allocated, 1 in the pool, 0 in use
+EventPool: 2 allocated, 2 in the pool, 0 in use
 EventPool: Destructing
 ObjectPool TrackEvent: Created 20 Pool 20 Min 20 Extensions 0 Size 160
 ObjectPool MidiFragment: Created 20 Pool 20 Min 20 Extensions 0 Size 152
@@ -238,19 +307,19 @@ ObjectPool MidiSequence: Created 20 Pool 20 Min 20 Extensions 0 Size 96
 ObjectPool MidiEvent: Created 20 Pool 20 Min 18 Extensions 0 Size 104
 ObjectPool Notification: Created 20 Pool 20 Min 20 Extensions 0 Size 64
 ObjectPool ActionArgument: Created 20 Pool 20 Min 20 Extensions 0 Size 368
-ObjectPool UIAction: Created 20 Pool 20 Min 18 Extensions 0 Size 728
+ObjectPool UIAction: Created 20 Pool 20 Min 10 Extensions 0 Size 728
 AudioPool: Destructing
 KernelCommunicator: statistics
   Created 20 available 0
-  min pool 17
+  min pool 11
   max shell 0
-  max kernel 3
-Total shell sends 26
+  max kernel 9
+Total shell sends 39
 Total kernel sends 0
 Supervisor: Shutdown finished
 MslEnvironment: destructing
-MslObjectPool MslProcess: Created 20 Pool 20 Min 20 Extensions 0 Size 136
-MslObjectPool MslMessage: Created 20 Pool 20 Min 20 Extensions 0 Size 144
+MslObjectPool MslProcess: Created 20 Pool 20 Min 18 Extensions 0 Size 136
+MslObjectPool MslMessage: Created 20 Pool 20 Min 19 Extensions 0 Size 144
 MslPools: destructing
 MslPools: object sizes
   MslValue: 288
@@ -260,11 +329,11 @@ MslPools: object sizes
   MslStack: 152
   MslSession: 288
 MslPools: created/requested/returned/deleted/pooled
-  values: 29 120474 120474 29
+  values: 57 85242 85242 57
   errors: 0 0 0 0
-  results: 0 0 0 0
-  bindings: 7 3087 3087 7
-  stacks: 18 211639 211639 18
-  sessions: 1 445 445 1
+  results: 1 8 8 1
+  bindings: 32 2696 2696 32
+  stacks: 37 149822 149822 36
+  sessions: 2 376 376 2
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48

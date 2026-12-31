@@ -36,7 +36,7 @@
   <ButtonSet name="Default">
     <Button action="GlobalReset"/>
     <Button action="Reset"/>
-    <Button action="Record"/>
+    <Button action="P7Record"/>
     <Button action="AutoRecord"/>
     <Button action="Overdub"/>
     <Button action="Undo"/>
