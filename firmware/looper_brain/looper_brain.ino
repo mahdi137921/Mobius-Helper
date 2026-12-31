@@ -53,6 +53,7 @@ const byte LEN_MAX = 10;  // 0 Auto, 1 = 1/8 bar ... 10 = 64 bars
 byte lenSel[8], lenBefore[8];
 bool freeStart, freeBefore, cfgOn;
 byte cfgParam;            // 0 Length, 1 Free Start
+byte dubQ = 3;            // overdub waits for: 0 nothing, 1 subcycle, 2 cycle, 3 loop
 uint32_t recDue[8];       // Record note waiting to be sent
 byte doubled[8];          // how many times each loop was doubled
 
@@ -90,6 +91,13 @@ void sendSetting(byte n) {  // channel 3: preset length and free start
   MidiUSB.sendMIDI({0x08, 0x82, n, 0});
 }
 
+void sendDubQ(byte i) {  // channel 4: overdub quantize of one track
+  midiOut++;
+  byte n = i * 4 + dubQ;
+  MidiUSB.sendMIDI({0x09, 0x93, n, 127});
+  MidiUSB.sendMIDI({0x08, 0x83, n, 0});
+}
+
 // ---------- MIDI in ----------
 void saveSettings() {
   EEPROM.update(0, 0x4D);
@@ -101,6 +109,7 @@ void saveSettings() {
 void loadSettings() {
   for (byte i = 0; i < 8; i++) if (EEPROM.read(4 + i) <= LEN_MAX) lenSel[i] = EEPROM.read(4 + i);
   freeStart = EEPROM.read(12) == 1;
+  if (EEPROM.read(13) < 4) dubQ = EEPROM.read(13);
   if (EEPROM.read(0) != 0x4D) return;  // 0x4D: ignores the old 90/10 values
   holdMs = EEPROM.read(1) * 20;
   pressPct = EEPROM.read(2);
@@ -249,7 +258,10 @@ void trackUp(byte i) {
   if (record || i != ONE_SHOT) redoLeft[i] = 0;
   if (mode[i] == M_EMPTY) {  // settings first, Record 10 ms later
     sendSetting(i * 16 + lenSel[i]);
-    sendSetting(i * 16 + 11 + freeStart);
+    bool loops = false;  // with no loop there is no leader to follow
+    for (byte t = 0; t < 6; t++) loops |= mode[t] != M_EMPTY;
+    sendSetting(i * 16 + 11 + (freeStart && loops));
+    if (i != ONE_SHOT) sendDubQ(i);
     recDue[i] = millis() + 10;
   } else tapNote(i * 8 + (record ? N_REC : N_DUB));
 }
@@ -269,8 +281,7 @@ void trackAction(byte i, byte d, bool hold) {
     if (hold) clearTrack(i);
     else if (i != ONE_SHOT || mode[i] != M_MUTE) {  // one-shot Down only stops
       if (empty) startMuted[i] = !startMuted[i];
-      // stop overdub before muting (on track 8, P7Mute does it, without waiting)
-      if (mode[i] == M_DUB && i != HUM) tapNote(i * 8 + N_DUB);
+      // P7Mute ends an overdub at once, then mutes
       tapNote(i * 8 + N_MUTE);
     }
   } else if (d == D_LEFT && !empty) {
@@ -289,6 +300,15 @@ void trackAction(byte i, byte d, bool hold) {
 }
 
 void bigAction(byte side, byte d, bool hold) {  // 0 mic, 1 track
+  if (hold && side == 1 && (d == D_LEFT || d == D_RIGHT)) {  // overdub quantize
+    dubQ = (dubQ + (d == D_RIGHT ? 1 : 3)) % 4;
+    EEPROM.update(13, dubQ);
+    for (byte i = 0; i < 8; i++) if (i != ONE_SHOT) sendDubQ(i);
+    const CRGB COL[4] = {CRGB(255, 255, 255), CRGB(130, 0, 255),
+                         CRGB(0, 200, 255), CRGB(0, 255, 70)};
+    flash(9, COL[dubQ]);
+    return;
+  }
   if (hold && d != D_PUSH) return;
   byte code = (d == D_PUSH) ? (hold ? 5 : 4) : d - 1;
   if (!hold) {

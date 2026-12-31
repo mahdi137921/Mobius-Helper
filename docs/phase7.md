@@ -47,12 +47,19 @@ Status and open work: `PROJECT.md`.
 - **Length** (per track): Auto, 1/8, 1/4, 1/2, 1, 2, 4, 8, 16, 32, 64 bars.
   Auto works as before. Otherwise recording stops by itself. Stored in the
   track's unused `slipTime` parameter.
-- **Free Start** (all tracks): a follower starts recording at once and is padded
-  back to the beat (`recordStart = immediate`, `recordAlign = pad`). It moves to
+- **Free Start** (all tracks): a follower may start off the beat, but only as far
+  as the leader's subcycles (`recordStart = leaderSubcycle`, 7w). It moves to
   the track bus later.
 - Config mode is for **all 8 tracks at once**. Choosing a parameter chooses it
   for every track; changing a value changes only the touched track.
 - Second half of phase 7: the other config parameters from the summary.
+
+## Overdub quantize (7w)
+
+- Hold the track big stick Left/Right: Off, Subcycle, Cycle, Loop. Flash: white,
+  purple, cyan, green. Default Loop. Off means overdub starts and stops at once.
+- One setting for all tracks except the one-shot. Saved on the board.
+- Mute ends an overdub at once.
 
 ## Effect colours (Q10)
 

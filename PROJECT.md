@@ -35,6 +35,7 @@ One MIDI device shared by two apps (Windows MIDI Services, Windows 11 24H2 or la
 | `mobius/SimFeedback.msl` | Reports state, position, cycle count every 0.1 s. Keep it tiny |
 | `mobius/scripts/` | Record (lengths, tempo), halve, double, undo, redo, reverse |
 | `patches/` | Latest patch for `.apply.py`; older ones are in git history |
+| `Developer.Message.md` | Crash report to send to the Mobius developer |
 | `crash_tracelog.txt` | Mobius log from a crash, kept until the crash is fixed |
 | `mobius/apply_settings.ps1` | Writes settings, bindings, buttons and scripts into Mobius |
 | `MobiusAppDataFolder/` | Mobius configuration and logs |
@@ -57,17 +58,21 @@ Live Mobius folder: `%LOCALAPPDATA%\Circular Labs\Mobius`.
 - Halved LEDs, redo after undo, one-shot on track 7, overdub quantize on track 8.
 - With `SimFeedback` off there were no crashes.
 
-### Added in 7u, not tested
+### Added in 7u and 7w, not fully tested
+- Free Start on: a follower starts on a leader subcycle.
+- Overdub quantize for tracks 1-6 and 8: hold track big stick Left/Right. Default loop.
 - `SimFeedback` back to its small form at full speed; tempo maths moved to `P7Record`.
 - Preset length per track, Free Start, config mode with those two parameters.
 
 ### Known problems
-- Crash (`ilbridge.exe`, read of 0x88), tied to the large `SimFeedback` of 7s/7t.
-  7u should fix it; not proven yet. Keep `crash_tracelog.txt` until it is.
+- Intermittent crash, **not fixed**. Not seen with `-NoFeedback`. With normal
+  settings it sometimes runs 30 minutes. Log shows `Freeing event still on a list`
+  (one-shot retrigger) and `MslSession: Missing operand`; cause not proven.
+- No features are to be removed to work around it.
 - FL gets its tempo from the first loop only.
 
 ### Next
-1. Test 7u, the crash first.
+1. Try to reproduce the crash with one-shot retriggers, send `Developer.Message.md`, test 7w.
 2. Second half of phase 7: full config mode, then SuperConfig and track bus.
 
 ### Not confirmed
@@ -103,6 +108,7 @@ Ring order: lower left, top left, top right, lower right.
 | From Mobius | 16 | CC 1-8 state (0 empty, 1 rec, 2 dub, 3 mute, 4 play, 5 waiting), 11-18 position |
 | From Mobius | 16 | CC 19/20 (bpm-60)*100 high/low, 21 first loop downbeat, 31-38 cycle count, 41-48 doubled (1) / double undone (0) |
 | To Mobius | 3 | Note (track-1)*16 + setting: 0-10 preset length, 11/12 Free Start off/on |
+| To Mobius | 4 | Note (track-1)*4 + overdub quantize: off, subcycle, cycle, loop |
 | To device | 16 | CC 102 hold (x20 ms), 103 press %, 104 release % |
 | From FL | - | MIDI clock |
 

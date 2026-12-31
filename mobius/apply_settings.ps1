@@ -2,8 +2,7 @@
 # A backup of every file it changes is made in that folder.
 # -NoFeedback turns SimFeedback off, to test whether it causes the crash
 param([string]$Mobius = (Join-Path $env:LOCALAPPDATA "Circular Labs\Mobius"),
-      [switch]$NoFeedback,
-      [switch]$PlainRecord)
+      [switch]$NoFeedback)
 $ErrorActionPreference = "Stop"
 if (Get-Process FL64 -ErrorAction SilentlyContinue) { throw "Close FL Studio first" }
 
@@ -43,6 +42,7 @@ foreach ($set in $sets) {
   Set-Value $set "masterRequest" "false" "bool"            # the board picks the master
   Set-Value $set "recordStart" "recordUnit" "enum" 0       # Free Start off
   Set-Value $set "recordAlign" "pad" "enum" 0
+  Set-Value $set "quantize" "loop" "enum" 3                # Overdub waits for the loop (default)
 }
 $free = $session.SelectSingleNode("/Session/Track[@id='8']/ValueSet")
 Set-Value $free "recordUnit" "none" "enum" 0
@@ -79,6 +79,10 @@ $options = $system.SelectSingleNode("/SystemConfig/SymbolOptions/ValueSet")
 Set-Value $options "Mute.quantize" "off"
 Set-Value $options "RestartOnce.quantize" "off"
 Set-Value $options "Overdub.quantize" "session"          # use the track's Quantize
+# these already run at the right moment, so the overdub setting must not delay them
+Set-Value $options "Divide.quantize" "off"
+Set-Value $options "InstantMultiply.quantize" "off"
+Set-Value $options "Reverse.quantize" "off"
 
 $base = $system.SelectSingleNode("/SystemConfig/BindingSets/BindingSet[@name='Base']")
 # Mobius omits value="0"; add it so note 0 is replaced, not duplicated
@@ -104,15 +108,20 @@ for ($t = 0; $t -lt 8; $t++) {
 }
 Set-Binding 49 "RestartOnce" 7    # one-shot: Up on a recorded loop plays it once
 Set-Binding 58 "P7Mute" 8
+# Mute also ends an overdub at once on tracks 1-6
+foreach ($t in 0..5) { Set-Binding ($t * 8 + 2) "P7Mute" ($t + 1) }
 # one-line setting scripts, sent by the board on MIDI channel 3
 $settings = @{}
 for ($n = 0; $n -le 10; $n++) { $settings["P7Len$n"] = "slipTime = $n" }
 $settings["P7Slip0"] = 'recordStart = "recordUnit"'
-$settings["P7Slip1"] = 'recordStart = "immediate"'
+$settings["P7Slip1"] = 'recordStart = "leaderSubcycle"'
+$q = 0   # what overdub waits for
+foreach ($v in "off", "subcycle", "cycle", "loop") { $settings["P7Q$q"] = "quantize = `"$v`""; $q++ }
 for ($t = 0; $t -lt 8; $t++) {
   for ($n = 0; $n -le 10; $n++) { Set-Binding ($t * 16 + $n) "P7Len$n" ($t + 1) 3 }
   Set-Binding ($t * 16 + 11) "P7Slip0" ($t + 1) 3
   Set-Binding ($t * 16 + 12) "P7Slip1" ($t + 1) 3
+  for ($q = 0; $q -lt 4; $q++) { Set-Binding ($t * 4 + $q) "P7Q$q" ($t + 1) 4 }
 }
 Set-Binding 64 "TransportStop"
 for ($n = 65; $n -le 80; $n++) {   # bindings the board no longer uses
@@ -121,15 +130,6 @@ for ($n = 65; $n -le 80; $n++) {   # bindings the board no longer uses
 }
 $key = $base.SelectSingleNode("Binding[@trigger='key'][@value='82']")
 if ($key) { $key.SetAttribute("symbol", "P7Record") }
-if ($PlainRecord) {   # crash test: no script that waits
-  for ($t = 0; $t -lt 8; $t++) {
-    Set-Binding ($t * 8) "Record" ($t + 1)
-    Set-Binding ($t * 8 + 4) "Undo" ($t + 1)
-    Set-Binding ($t * 8 + 5) "Redo" ($t + 1)
-    Set-Binding ($t * 8 + 6) "Divide" ($t + 1)
-    Set-Binding ($t * 8 + 7) "InstantMultiply" ($t + 1)
-  }
-}
 $system.Save($systemPath)
 
 # ---------- UI: the Record button runs the script too ----------
