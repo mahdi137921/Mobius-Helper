@@ -62,6 +62,7 @@ uint32_t pendAt[8];             // action Mobius has not done yet (0 = none)
 CRGB pendColor[8];              // the ring blinks with this meanwhile
 bool pendMode[8];               // true: a state change ends the wait
 bool stopAsked[8];              // record stop pressed, length still rounding up
+bool thenDub[8];                // after the record stop: overdub instead of play
 
 uint16_t offAt[65];  // 64 = transport stop
 byte potValue[16];
@@ -151,6 +152,10 @@ void setMode(byte i, byte v) {
   if (mode[i] == M_REC && v != M_REC) startMuted[i] = false;
   if (v != mode[i] && pendMode[i]) pendAt[i] = 0;
   if (v != M_REC) stopAsked[i] = false;
+  if (v == M_DUB && thenDub[i]) {  // P7Record turned quantize off: restore it
+    thenDub[i] = false;
+    sendDubQ(i);
+  }
   mode[i] = v;
   if (v == M_EMPTY) {
     doubled[i] = halfAt[i] = halves[i][0] = 0;
@@ -302,11 +307,13 @@ void trackUp(byte i) {
   } else if (mode[i] == M_REC && i < ONE_SHOT) {
     if (!stopAsked[i]) {  // stop: the length rounds up
       stopAsked[i] = true;
+      thenDub[i] = false;  // later: the track bus picks this default
       pend(i, CRGB(0, 255, 70), true);
       tapNote(i * 8 + N_REC);
     } else {              // pressed again meanwhile: overdub after the stop
-      sendNote(5, i * 2 + 1);
-      pend(i, CRGB(255, 190, 0), true);
+      thenDub[i] = !thenDub[i];  // every further press swaps overdub and play
+      sendNote(5, i * 2 + thenDub[i]);
+      pend(i, thenDub[i] ? CRGB(255, 190, 0) : CRGB(0, 255, 70), true);
     }
   } else {
     if (!record && i != ONE_SHOT && (mode[i] == M_PLAY || mode[i] == M_DUB)) {
@@ -341,19 +348,15 @@ void trackAction(byte i, byte d, bool hold) {
       byte h = halves[i][halfAt[i]];
       sendNote(6, i * 8 + (h ? min(h + doubled[i], 7) : 0));  // pieces in the loop now
       halveDue[i] = millis() + 10;
-      flash(i, CRGB::Black, F_HALVE);
     } else {
       tapNote(i * 8 + N_UNDO);
       if (redoLeft[i] < 16) redoLeft[i]++;
-      flash(i, CRGB(130, 0, 255), F_TWICE);
     }
     if (mode[i] != M_REC) pend(i, hold ? CRGB(255, 255, 255) : CRGB(130, 0, 255), false);
   } else if (d == D_RIGHT && !empty && (hold || redoLeft[i])) {
     if (hold) redoLeft[i] = 0;
     else redoLeft[i]--;
     tapNote(i * 8 + (hold ? N_DOUBLE : N_REDO));
-    if (hold) flash(i, CRGB::Black, F_DOUBLE);
-    else flash(i, CRGB(0, 200, 255), F_TWICE);
     if (mode[i] != M_REC) pend(i, hold ? CRGB(255, 255, 255) : CRGB(0, 200, 255), false);
   }
 }
@@ -459,12 +462,10 @@ void render() {
       continue;
     }
     uint32_t len = 4UL * beatMs;
-    // halved loops use fewer LEDs: 2 = half, 1 = quarter, 1 blinking = smaller
-    // cycleCount can't tell this: a synced loop has one cycle per beat
+    // cycleCount can't tell the halve level: a synced loop has one cycle per beat
     byte h = m == M_REC ? 0 : halves[i][halfAt[i]];
-    byte used = h == 0 ? 4 : h == 1 ? 2 : 1;
-    if (h > 2 && now % 300 < 150) continue;
-    byte at = h ? (uint16_t)pos[i] * (1 << min(h + doubled[i], 7)) % 128 : pos[i];
+    byte used = 4;  // always the whole ring; each halve makes it fill twice as fast
+    byte at = (uint16_t)pos[i] * (1 << h) % 128;
     byte step = (m == M_REC ? (now - recStart[i]) % len * 8 / len : at * 2 * used / 128) + 1;
     CRGB base = m == M_REC ? CRGB(255, 0, 0) : m == M_DUB ? CRGB(255, 190, 0)
               : m == M_MUTE ? CRGB(0, 40, 255) : CRGB(0, 255, 70);

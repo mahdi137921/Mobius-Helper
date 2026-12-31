@@ -1,14 +1,14 @@
   sessions: 1 4 4 1
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
-*** 1 Jan 2027 1:55:13am ***
+*** 1 Jan 2027 2:01:26am ***
 Supervisor: Beginning Plugin Initialization
 Supervisor: Host FruityLoops
 Supervisor: Plugin type VST3
 Supervisor: Root path C:\Users\Crysys\AppData\Local\Circular Labs\Mobius
 Supervisor: OS Computer name Crysys-PC
 Supervisor: Simplfied Computer name Crysys-PC
-Supervisor: meter Start elapsed 1
+Supervisor: meter Start elapsed 2
 Symbolizer: Reading symbol file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\symbols.xml
 Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\system.xml
 Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\uiconfig.xml
@@ -19,7 +19,7 @@ Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\de
 Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\mobius.xml
 Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\parameters.xml
 Supervisor: Loaded startup session Default
-Supervisor: meter Initialize symbols elapsed 16
+Supervisor: meter Initialize symbols elapsed 15
 Supervisor: meter MainWindow elapsed 1
 MobiusShell::initialize
 MobiusKernel::initialize
@@ -36,7 +36,7 @@ Transport: Optimizing for same tempo
 Transport: Optimizing for same tempo
 Transport: Sending Stop during session load
 MobiusShell::installScripts
-Supervisor: meter Mobius elapsed 27
+Supervisor: meter Mobius elapsed 24
 Supervisor: meter Maintenance Thread elapsed 0
 Supervisor: meter Devices elapsed 0
 Supervisor: meter Display Update elapsed 0
@@ -77,8 +77,8 @@ MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Th
-Supervisor: meter Parameters elapsed 25
-Supervisor: Total startup time 70
+Supervisor: meter Parameters elapsed 24
+Supervisor: Total startup time 66
 TaskMaster: Task ran to completion without suspending SnapshotStartup
 Supervisor::start finished
 Plugin busses at construction
@@ -112,173 +112,315 @@ MobiusPluginAudioProcessor::reset
 101 -256: Function Record down
 101 -256: EventManager: Add event Record(Record) 0
 101 -256: Loop: Set mode play
-101 -212: E: Record(Record) 0
+101 -106: E: Record(Record) 0
 101 0: Loop: Set mode record
 101 0: Layer: Starting record fade in
-101 88077: Function Record down
-ERROR: 101 88077: Sync: Scheduling RecordStop with number of frames
-101 88077: Loop: prepareLoop: loop frames 88333 remaining 256
-101 88077: Layer: pending frames 256
-101 88077: Sync: Scheduled RecordStop at 88333
-101 88077: EventManager: Add event RecordStop(Record) 88333
+101 81152: Function Record down
+101 81152: Loop: prepareLoop: loop frames 81408 remaining 256
+101 81152: Layer: pending frames 256
+101 81152: Sync: Scheduled RecordStop at 81408
+101 81152: EventManager: Add event RecordStop(Record) 81408
 LogicalTrack::mslWait last
   amount 0 number 0 repeats 0
-TrackManager: MslWait scheduled at frame 88333
-101 88301: Layer: Starting play fade in at 256
-101 88320: E: RecordStop(Record) 88333
-101 88333: Loop: shift: playing 0, new record layer 1
+TrackManager: MslWait scheduled at frame 81408
+101 81237: Layer: Starting play fade in at 256
+101 81237: E: RecordStop(Record) 81408
+101 81408: Loop: shift: playing 0, new record layer 1
 101 0: Loop: Set mode play
 Transport: Connecting to 1
 Transport: Changing clock tempo
-101 0: Layer: Applying fade out before frame 88333
-201 -256: Function Record down
-201 -256: EventManager: Add event Record(Record) 0
-201 -256: Loop: Set mode play
-ERROR: SyncRecorder: Potential startPad anomoly
-ERROR: SyncRecorder: Unusual startPad adjustment
-201 -49: E: Record(Record) 0
-201 0: Loop: Set mode record
-201 0: Layer: Starting record fade in
+101 0: Layer: Applying fade out before frame 81408
 MobiusPluginAudioProcessor::reset
 HostAnalyzer: Start
-HostAnalyzer: New host tempo 119.800003
-HostAnalyzer: Changing unit length 22086
+HostAnalyzer: New host tempo 130.000000
+HostAnalyzer: Changing unit length 20354
 ERROR: HostAnalyzer: Possible host loop of 1 beat or less
-SyncMaster: Host drift 47
-ERROR: HostAnalyzer: Transport loop detected
-201 175616: Function Record down
-201 175616: Sync: Added pulsed RecordStop
-201 175616: EventManager: Add pending event RecordStop(Record) 176664
-LogicalTrack::mslWait last
-  amount 0 number 0 repeats 0
-TrackManager: MslWait scheduled at frame 176664
-201 176664: Sync: Stopping after 8 goal units reached
-201 176664: Loop: prepareLoop: loop frames 176664 remaining 0
-201 176664: Sync: Activating RecordStop at 176664 frames
-201 176664: E: RecordStop(Record) 176664
-201 176664: Loop: shift: playing 2, new record layer 3
-201 0: Loop: Set mode play
-201 0: Layer: Applying fade out before frame 176664
-201 108: Layer: Starting play fade in at 512
-SyncMaster: Host drift 50
-ERROR: HostAnalyzer: Transport loop detected
-201 9192: Function Overdub down
-201 9192: EventManager: Add event Overdub(Overdub) 176664
-SyncMaster: Host drift 53
-ERROR: HostAnalyzer: Transport loop detected
-ERROR: HostAnalyzer: Adjusting startPpq forward
-201 140520: Function Reset down
-201 140520: Layer: Capture fade tail, 128 frames at 141032
-201 140520: Loop: Set mode reset
-SyncMaster: Host drift 44
-ERROR: HostAnalyzer: Adjusting startPpq backward
-ERROR: HostAnalyzer: Transport loop detected
-201 -256: Function Record down
-201 -256: EventManager: Add event Record(Record) 0
-201 -256: Loop: Set mode play
-ERROR: SyncRecorder: Potential startPad anomoly
-ERROR: SyncRecorder: Unusual startPad adjustment
-201 -47: E: Record(Record) 0
-201 0: Loop: Set mode record
-201 0: Layer: Starting record fade in
-SyncMaster: Host drift 20
-ERROR: HostAnalyzer: Adjusting startPpq backward
-ERROR: HostAnalyzer: Transport loop detected
-SyncMaster: Host drift 63
-ERROR: HostAnalyzer: Transport loop detected
-SyncMaster: Host drift 66
-ERROR: HostAnalyzer: Transport loop detected
-ERROR: HostAnalyzer: Adjusting startPpq forward
-201 342016: Function Record down
-201 342016: Sync: Added pulsed RecordStop
-201 342016: EventManager: Add pending event RecordStop(Record) 353328
-LogicalTrack::mslWait last
-  amount 0 number 0 repeats 0
-TrackManager: MslWait scheduled at frame 353328
-SyncMaster: Host drift 69
-ERROR: HostAnalyzer: Adjusting startPpq backward
-ERROR: HostAnalyzer: Transport loop detected
-201 353328: Sync: Stopping after 16 goal units reached
-201 353328: Loop: prepareLoop: loop frames 353328 remaining 0
-201 353328: Sync: Activating RecordStop at 353328 frames
-201 353328: E: RecordStop(Record) 353328
-201 353328: Loop: shift: playing 4, new record layer 5
-201 0: Loop: Set mode play
-201 0: Function OverdubOn down
-201 0: EventManager: Add event Overdub(OverdubOn) 353328
-201 0: Layer: Applying fade out before frame 353328
-201 14: Layer: Starting play fade in at 512
-SyncMaster: Host drift 72
-ERROR: HostAnalyzer: Adjusting startPpq backward
-ERROR: HostAnalyzer: Transport loop detected
-201 112336: Function Reset down
-201 112336: Layer: Capture fade tail, 128 frames at 112848
-201 112336: Loop: Set mode reset
-SyncMaster: Host drift 76
-ERROR: HostAnalyzer: Transport loop detected
-SyncMaster: Host drift 79
-ERROR: HostAnalyzer: Transport loop detected
-ERROR: HostAnalyzer: Adjusting startPpq forward
-201 -256: Function Record down
-201 -256: EventManager: Add event Record(Record) 0
-201 -256: Loop: Set mode play
-ERROR: SyncRecorder: Potential startPad anomoly
-ERROR: SyncRecorder: Unusual startPad adjustment
-201 -26: E: Record(Record) 0
-201 0: Loop: Set mode record
-201 0: Layer: Starting record fade in
-SyncMaster: Host drift 82
-ERROR: HostAnalyzer: Adjusting startPpq backward
-ERROR: HostAnalyzer: Transport loop detected
-SyncMaster: Host drift 84
-ERROR: HostAnalyzer: Adjusting startPpq backward
-ERROR: HostAnalyzer: Transport loop detected
-SyncMaster: Host drift 60
-ERROR: HostAnalyzer: Transport loop detected
-201 342358: Function Record down
-201 342358: Sync: Added pulsed RecordStop
-201 342358: EventManager: Add pending event RecordStop(Record) 353328
-LogicalTrack::mslWait last
-  amount 0 number 0 repeats 0
-TrackManager: MslWait scheduled at frame 353328
-SyncMaster: Host drift 92
-ERROR: HostAnalyzer: Transport loop detected
-ERROR: HostAnalyzer: Adjusting startPpq forward
-201 353328: Sync: Stopping after 16 goal units reached
-201 353328: Loop: prepareLoop: loop frames 353328 remaining 0
-201 353328: Sync: Activating RecordStop at 353328 frames
-201 353328: E: RecordStop(Record) 353328
-201 353328: Loop: shift: playing 6, new record layer 7
-201 0: Loop: Set mode play
-201 0: Function OverdubOn down
-201 0: EventManager: Add event Overdub(OverdubOn) 353328
-201 0: Layer: Applying fade out before frame 353328
-201 35: Layer: Starting play fade in at 512
-SyncMaster: Host drift 95
-ERROR: HostAnalyzer: Adjusting startPpq backward
-ERROR: HostAnalyzer: Transport loop detected
-SyncMaster: Host drift 98
-ERROR: HostAnalyzer: Adjusting startPpq backward
-ERROR: HostAnalyzer: Transport loop detected
-101 57097: Function Reset down
-101 57097: Layer: Capture fade tail, 128 frames at 57609
-101 57097: Loop: Set mode reset
+101 62720: Function Reset down
+101 62720: Layer: Capture fade tail, 128 frames at 63232
+101 62720: Loop: Set mode reset
 Transport: Disconnecting from 1
-SyncMaster: Host drift 102
 ERROR: HostAnalyzer: Transport loop detected
-101 -256: Function Reset down
-201 275750: Function Reset down
-201 275750: Layer: Capture fade tail, 128 frames at 276262
-201 275750: Loop: Set mode reset
-301 -256: Function Reset down
-401 -256: Function Reset down
-501 -256: Function Reset down
-601 -256: Function Reset down
-701 -256: Function Reset down
-801 -256: Function Reset down
-SyncMaster: Host drift 105
+SyncMaster: Host drift -213
 ERROR: HostAnalyzer: Transport loop detected
 ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -213
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -214
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -214
+101 -256: Function Record down
+101 -256: EventManager: Add event Record(Record) 0
+101 -256: Loop: Set mode play
+101 -162: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -215
+101 96768: Function Record down
+101 96768: Loop: prepareLoop: loop frames 97024 remaining 256
+101 96768: Layer: pending frames 256
+101 96768: Sync: Scheduled RecordStop at 97024
+101 96768: EventManager: Add event RecordStop(Record) 97024
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 97024
+101 96943: Layer: Starting play fade in at 256
+101 96943: E: RecordStop(Record) 97024
+101 97024: Loop: shift: playing 2, new record layer 3
+101 0: Loop: Set mode play
+Transport: Connecting to 1
+Transport: Changing clock tempo
+101 0: Layer: Applying fade out before frame 97024
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -216
+101 76288: Function Reset down
+101 76288: Layer: Capture fade tail, 128 frames at 76800
+101 76288: Loop: Set mode reset
+Transport: Disconnecting from 1
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -216
+HostAnalyzer: New host tempo 109.000000
+HostAnalyzer: Changing unit length 24276
+ERROR: HostAnalyzer: Possible host loop of 1 beat or less
+101 -256: Function Record down
+101 -256: EventManager: Add event Record(Record) 0
+101 -256: Loop: Set mode play
+101 -50: E: Record(Record) 0
+101 0: Loop: Set mode record
+101 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -255
+101 101376: Function Record down
+101 101376: Loop: prepareLoop: loop frames 101632 remaining 256
+101 101376: Layer: pending frames 256
+101 101376: Sync: Scheduled RecordStop at 101632
+101 101376: EventManager: Add event RecordStop(Record) 101632
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 101632
+101 101602: Layer: Starting play fade in at 256
+101 101602: E: RecordStop(Record) 101632
+101 101632: Loop: shift: playing 4, new record layer 5
+101 0: Loop: Set mode play
+Transport: Connecting to 1
+Transport: Changing clock tempo
+101 0: Layer: Applying fade out before frame 101632
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -258
+HostAnalyzer: New host tempo 104.099998
+HostAnalyzer: Changing unit length 25418
+ERROR: HostAnalyzer: Possible host loop of 1 beat or less
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -183
+201 -256: Function Record down
+201 -256: EventManager: Add event Record(Record) 0
+201 -256: Loop: Set mode play
+ERROR: SyncRecorder: Potential startPad anomoly
+ERROR: SyncRecorder: Unusual startPad adjustment
+201 -221: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -183
+201 38144: Function Record down
+201 38144: Sync: Added pulsed RecordStop
+201 38144: EventManager: Add pending event RecordStop(Record) 50816
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 50816
+201 50816: Sync: Stopping after 2 goal units reached
+201 50816: Loop: prepareLoop: loop frames 50816 remaining 0
+201 50816: Sync: Activating RecordStop at 50816 frames
+201 50816: E: RecordStop(Record) 50816
+SyncRecorder::RecordStop Partial bar
+201 50816: Loop: shift: playing 6, new record layer 7
+201 0: Loop: Set mode play
+201 0: Layer: Applying fade out before frame 50816
+201 64: Layer: Starting play fade in at 512
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -184
+201 24448: Function Reset down
+201 24448: Layer: Capture fade tail, 128 frames at 24960
+201 24448: Loop: Set mode reset
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -184
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -185
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -185
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -186
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -186
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -187
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -187
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -188
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -188
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -189
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -189
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -190
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -190
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -191
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -192
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -192
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -193
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -193
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -194
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -194
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -195
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -195
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -196
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -196
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -197
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -197
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -198
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -198
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -199
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -199
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -200
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -201
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -201
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -202
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -202
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -203
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -203
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -204
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -204
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -205
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -205
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -206
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -206
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -207
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -207
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -208
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -208
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -209
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -209
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -210
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -211
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -211
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -212
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -212
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -213
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -213
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -214
 MobiusPluginAudioProcessorEditor: Destructing
 Supervisor::closePluginEditor
 HostAnalyzer: Stop
@@ -294,10 +436,10 @@ AudioStream: Ending audio callback statistics:
   releaseResources 3
 Supervisor: Stopping Mobius engine
 MobiusShell: Destructing
-AudioPool: 13 buffers allocated, 13 in the pool, 0 in use
+AudioPool: 6 buffers allocated, 3 in the pool, 3 in use
 MobiusKernel: Destructing
 Mobius: Destructing
-EventPool: 2 allocated, 2 in the pool, 0 in use
+EventPool: 1 allocated, 1 in the pool, 0 in use
 EventPool: Destructing
 ObjectPool TrackEvent: Created 20 Pool 20 Min 20 Extensions 0 Size 160
 ObjectPool MidiFragment: Created 20 Pool 20 Min 20 Extensions 0 Size 152
@@ -307,18 +449,18 @@ ObjectPool MidiSequence: Created 20 Pool 20 Min 20 Extensions 0 Size 96
 ObjectPool MidiEvent: Created 20 Pool 20 Min 18 Extensions 0 Size 104
 ObjectPool Notification: Created 20 Pool 20 Min 20 Extensions 0 Size 64
 ObjectPool ActionArgument: Created 20 Pool 20 Min 20 Extensions 0 Size 368
-ObjectPool UIAction: Created 20 Pool 20 Min 10 Extensions 0 Size 728
+ObjectPool UIAction: Created 20 Pool 20 Min 12 Extensions 0 Size 728
 AudioPool: Destructing
 KernelCommunicator: statistics
   Created 20 available 0
-  min pool 11
+  min pool 13
   max shell 0
-  max kernel 9
-Total shell sends 39
+  max kernel 7
+Total shell sends 232
 Total kernel sends 0
 Supervisor: Shutdown finished
 MslEnvironment: destructing
-MslObjectPool MslProcess: Created 20 Pool 20 Min 18 Extensions 0 Size 136
+MslObjectPool MslProcess: Created 20 Pool 20 Min 19 Extensions 0 Size 136
 MslObjectPool MslMessage: Created 20 Pool 20 Min 19 Extensions 0 Size 144
 MslPools: destructing
 MslPools: object sizes
@@ -329,11 +471,11 @@ MslPools: object sizes
   MslStack: 152
   MslSession: 288
 MslPools: created/requested/returned/deleted/pooled
-  values: 57 85242 85242 57
+  values: 57 374908 374908 57
   errors: 0 0 0 0
   results: 1 8 8 1
-  bindings: 32 2696 2696 32
-  stacks: 37 149822 149822 36
-  sessions: 2 376 376 2
+  bindings: 25 12737 12737 25
+  stacks: 36 663633 663633 36
+  sessions: 2 1839 1839 2
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48

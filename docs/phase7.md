@@ -38,7 +38,7 @@ Status and open work: `PROJECT.md`.
   Up: record, stop (goes quiet), then play once from the start. Down: stop.
 - Track 8 overdub waits for its own loop start. This is Mobius's own track
   `Quantize = loop` with `Overdub.quantize = session`. 7w made it selectable.
-- Halved LEDs: 2 LEDs = half, 1 = quarter, 1 blinking = 1/8 or smaller.
+- Halved loops on the ring: see "Ring and Up behaviour".
 - Redo works only straight after undo. Overdub, record, halve, double and clear
   end it. The board tracks this, so actions from the Mobius window are not seen.
 
@@ -93,12 +93,21 @@ record, big stick hold actions, visualizer (phase 8).
 
 ## Ring and Up behaviour (7ag)
 
-- A ring fills once per loop. Only halving makes it use fewer LEDs.
+- A ring always uses all four LEDs. Halving makes it fill twice as fast,
+  doubling twice as slow (7ah).
 - While an action waits, the lit part blinks between the state colour and the
   action colour: overdub yellow, stop/play green, undo purple, redo cyan,
-  halve and double white.
-- Up again while a record stop is rounding up: overdub after the stop.
+  halve and double white. There is no extra flash on the press.
+- Up again while a record stop is rounding up swaps the target: overdub, play,
+  overdub ...
 - Ring ease is not built yet (SuperConfig).
+
+## Notes for the track bus
+
+- **After record** setting: Record > Play > Overdub (today) or
+  Record > Overdub > Play. It picks where the stop goes; pressing Up again
+  before it happens swaps to the other one.
+- **FX on/off quantize** setting: FX on/off can wait for a grid point.
 
 ## Crash work (7v to 7af, 31 Dec 2026)
 

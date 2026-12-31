@@ -207,7 +207,11 @@ else if ending == 1 {
         Record
         wait last
         // Up was pressed again while the length was rounding up
-        if windowSlideAmount == 2 { OverdubOn }
+        if windowSlideAmount == 2 {
+          // without this, overdub waits one whole loop. The board restores it
+          quantize = "off"
+          OverdubOn
+        }
       }
     }
   }
