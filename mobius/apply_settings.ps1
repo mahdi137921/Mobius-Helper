@@ -121,6 +121,7 @@ for ($t = 0; $t -lt 8; $t++) {
   for ($n = 0; $n -le 10; $n++) { Set-Binding ($t * 16 + $n) "P7Len$n" ($t + 1) 3 }
   Set-Binding ($t * 16 + 11) "P7Slip0" ($t + 1) 3
   Set-Binding ($t * 16 + 12) "P7Slip1" ($t + 1) 3
+  Set-Binding ($t * 16 + 13) "P7Report" ($t + 1) 3
   for ($q = 0; $q -lt 4; $q++) { Set-Binding ($t * 4 + $q) "P7Q$q" ($t + 1) 4 }
 }
 Set-Binding 64 "TransportStop"
@@ -142,7 +143,20 @@ $ui.Save($uiPath)
 # ---------- scripts ----------
 $registry = Read-Xml $registryPath
 $files = $registry.SelectSingleNode("/ScriptRegistry/Machine/Files")
-$sources = "SimFeedback.msl", "scripts\P7Record.msl", "scripts\P7Halve.msl",
+# SimFeedback is gone: take it out of the live Mobius folder
+$gone = $files.SelectSingleNode("File[@name='SimFeedback']")
+if ($gone) {
+  if (Test-Path $gone.GetAttribute("path")) { Remove-Item $gone.GetAttribute("path") }
+  [void]$files.RemoveChild($gone)
+}
+foreach ($path in $sessionPath, $systemPath) {   # and any periodic slot it was put in
+  $x = Read-Xml $path
+  foreach ($v in @($x.SelectNodes("//Value[starts-with(@name,'periodicScript')]"))) {
+    [void]$v.ParentNode.RemoveChild($v)
+  }
+  $x.Save($path)
+}
+$sources = "scripts\P7Report.msl", "scripts\P7Record.msl", "scripts\P7Halve.msl",
            "scripts\P7Double.msl", "scripts\P7Undo.msl", "scripts\P7Redo.msl",
            "scripts\P7Reverse.msl", "scripts\P7Mute.msl"
 foreach ($rel in $sources) {
