@@ -12,19 +12,51 @@ CRGB leds[NUM_LEDS];
 int raw[36];
 uint16_t pushBits;
 
-uint16_t holdMs = DEFAULT_HOLD_MS;
-byte pressPct = DEFAULT_PRESS_PCT, releasePct = DEFAULT_RELEASE_PCT;
+// ---------- SuperConfig settings (EEPROM 64+) ----------
+// hold, super hold, config hold (x0.1 s), idle (x15 s), press %, release %,
+// knob deadzone, brightness %, idle brightness %, intro
+enum { S_HOLD, S_SUPER, S_CHOLD, S_IDLE, S_PRESS, S_RELEASE, S_DEAD, S_BRIGHT, S_DIM, S_INTRO, S_COUNT };
+const byte S_MIN[S_COUNT]  = {3, 5, 10, 0, 30, 1, 0, 10, 0, 0};
+const byte S_MAX[S_COUNT]  = {100, 100, 100, 240, 100, 29, 100, 100, 100, 1};
+const byte S_STEP[S_COUNT] = {1, 1, 1, 1, 5, 1, 5, 5, 5, 1};
+const byte S_DEF[S_COUNT]  = {10, 20, 30, 4, 75, 25, 10, 100, 10, 1};
+byte sv[S_COUNT], superBefore[S_COUNT];
+bool superOn;
+byte superSel;
 
 // Track states, as sent by mobius/SimFeedback.msl
 const byte M_EMPTY = 0, M_REC = 1, M_DUB = 2, M_MUTE = 3, M_PLAY = 4, M_WAIT = 5;
 byte mode[8], pos[8];
-byte cycles[8];    // Mobius cycleCount: equal pieces in the loop
 byte redoLeft[8];  // undos that can still be redone; a new action clears it
-const byte ONE_SHOT = 6, HUM = 7;  // tracks 7 and 8, counted from 0
 uint32_t recStart[8];
-bool fxSend[8], startMuted[8];
-byte fxChan[2];
+bool fxSend[8], startMuted[8], fxWait[8];
+byte fxChan[2];    // 0-2 effect slots; track side 3 = track bus
 bool fxConfig[2];
+
+// ---------- per track settings ----------
+const byte K_GRID = 0, K_FREE = 1, K_SHOT = 2;
+const byte LEN_MAX = 10;  // 0 Auto, 1 = 1/8 bar ... 10 = 64 bars
+byte ttype[8], autoRec[8], startBar[8], grid[8], lenSel[8];
+bool rev[8];
+
+enum { P_SHOT, P_REV, P_AUTO, P_START, P_LEN, P_GRID, P_SYNC, P_COUNT };
+const byte P_MAX[P_COUNT] = {1, 1, 4, 1, LEN_MAX, 3, 1};
+byte cfgBefore[8][P_COUNT];
+bool cfgOn;
+byte cfgParam;
+uint32_t paramAt;
+
+// settings Mobius has not been told yet
+const byte SY_TYPE = 1, SY_AUTO = 2, SY_LEN = 4, SY_START = 8, SY_GRID = 16, SY_THEN = 32, SY_ALL = 63;
+byte dirty[8], sentStart[8];
+bool thenSent[8];
+
+// ---------- track bus ----------
+enum { B_AFTER, B_FREE, B_GHOST, B_METRO, B_LEVEL, B_FXQ, B_COUNT };
+byte bus[B_COUNT] = {0, 0, 0, 0, 102, 0};  // level 102 = 0 dB
+byte busParam;
+bool metroTouched, levelTouched;
+byte dubQ = 3;  // last grid set for all tracks: 0 off, 1 subcycle, 2 cycle, 3 loop
 
 // Notes on channel 1: (track * 8) + action
 const byte N_REC = 0, N_DUB = 1, N_MUTE = 2, N_RESET = 3, N_UNDO = 4, N_REDO = 5,
@@ -35,12 +67,13 @@ byte dir[10], stage[10];  // stage: 0 nothing fired, 1 hold fired, 2 finished
 uint32_t since[10];
 
 // Flash groups: 0-7 track rings, 8 mic, 9 track effects
-const byte F_NONE = 0, F_ONCE = 1, F_TWICE = 2, F_HALVE = 3, F_DOUBLE = 4;
+const byte F_NONE = 0, F_ONCE = 1, F_TWICE = 2;
 CRGB flashColor[10];
 uint32_t flashAt[10];
 byte flashKind[10];
 
-uint32_t beatAt, lastTick;
+uint32_t beatAt, lastTick, lastAct, lastReport;
+bool heard;
 uint16_t beatMs = 600;
 byte ticks;
 uint16_t midiIn, midiOut;  // counted for the health log
@@ -48,14 +81,7 @@ byte tempoHi;
 uint16_t sentTempo;        // last tempo passed to FL, and when
 uint32_t tempoAt;
 
-// track config mode and what it sets (saved in EEPROM 4-12)
-const byte LEN_MAX = 10;  // 0 Auto, 1 = 1/8 bar ... 10 = 64 bars
-byte lenSel[8], lenBefore[8];
-bool freeStart, freeBefore, cfgOn;
-byte cfgParam;            // 0 Length, 1 Free Start
-byte dubQ = 3;            // overdub waits for: 0 nothing, 1 subcycle, 2 cycle, 3 loop
-uint32_t recDue[8];       // Record note waiting to be sent
-byte doubled[8];          // how many times each loop was doubled
+uint32_t recDue[8];             // Record note waiting to be sent
 byte halves[8][17], halfAt[8];  // halve history: halves[i][halfAt[i]] = halved now
 uint32_t actDue[8];             // halve, undo or redo waiting to be sent
 byte actNote[8];
@@ -93,19 +119,6 @@ void sendTempo() {
   sendCC(81, sentTempo & 127);
 }
 
-void sendSetting(byte n) {  // channel 3: preset length and free start
-  midiOut++;
-  MidiUSB.sendMIDI({0x09, 0x92, n, 127});
-  MidiUSB.sendMIDI({0x08, 0x82, n, 0});
-}
-
-void sendDubQ(byte i) {  // channel 4: overdub quantize of one track
-  midiOut++;
-  byte n = i * 4 + dubQ;
-  MidiUSB.sendMIDI({0x09, 0x93, n, 127});
-  MidiUSB.sendMIDI({0x08, 0x83, n, 0});
-}
-
 void sendNote(byte channel, byte n) {  // channel counted from 0
   midiOut++;
   MidiUSB.sendMIDI({0x09, (byte)(0x90 | channel), n, 127});
@@ -118,6 +131,62 @@ void pend(byte i, CRGB color, bool byMode) {
   pendAt[i] = millis() | 1;
 }
 
+void flash(byte group, CRGB color, byte kind = F_ONCE) {
+  flashColor[group] = color;
+  flashAt[group] = millis();
+  flashKind[group] = kind;
+}
+
+// ---------- settings sync to Mobius ----------
+bool gridLoops() {  // a loop on a Grid track means there is a tempo
+  for (byte t = 0; t < 8; t++)
+    if (ttype[t] == K_GRID && (mode[t] == M_DUB || mode[t] == M_MUTE || mode[t] == M_PLAY)) return true;
+  return false;
+}
+
+byte startWanted(byte i) {  // 11 record unit, 12 free start, 13 bar
+  if (ttype[i] != K_GRID || !gridLoops()) return 11;
+  if (bus[B_FREE]) return 12;
+  return startBar[i] ? 13 : 11;
+}
+
+void sendSync(byte i, byte f) {
+  if (f == SY_TYPE) sendNote(8, i * 8 + ttype[i]);
+  else if (f == SY_AUTO) sendNote(8, i * 8 + 3 + autoRec[i]);
+  else if (f == SY_LEN) sendNote(2, i * 16 + lenSel[i]);
+  else if (f == SY_START) { sentStart[i] = startWanted(i); sendNote(2, i * 16 + sentStart[i]); }
+  else if (f == SY_GRID) { if (ttype[i] != K_SHOT) sendNote(3, i * 4 + grid[i]); }
+  else if (f == SY_THEN) { thenSent[i] = thenDub[i]; sendNote(5, i * 2 + thenDub[i]); }
+}
+
+void flushTrack(byte i) {
+  for (byte f = 1; f <= SY_THEN; f <<= 1) if (dirty[i] & f) sendSync(i, f);
+  dirty[i] = 0;
+}
+
+void syncStep() {  // one setting every 25 ms, so Mobius is not flooded
+  static uint32_t at;
+  if (millis() - at < 25) return;
+  for (byte i = 0; i < 8; i++) {
+    if (!dirty[i]) continue;
+    for (byte f = 1; f <= SY_THEN; f <<= 1) {
+      if (!(dirty[i] & f)) continue;
+      dirty[i] &= ~f;
+      sendSync(i, f);
+      at = millis();
+      return;
+    }
+  }
+}
+
+void resync() {  // Mobius has just started to report
+  for (byte i = 0; i < 8; i++) { thenDub[i] = false; dirty[i] = SY_ALL; }
+  sendCC(83, bus[B_GHOST] ? 127 : 0);
+  if (metroTouched) sendCC(85, bus[B_METRO] ? 127 : 0);
+  if (levelTouched) sendCC(84, bus[B_LEVEL]);
+}
+
+// ---------- MIDI in ----------
 // sent by the scripts when they finish. v: 0 done, 1-6 halved that many times,
 // 100 a halve was undone, 101 a halve was redone
 void actionDone(byte i, byte v) {
@@ -131,27 +200,15 @@ void actionDone(byte i, byte v) {
 
 // tell Mobius how many pieces the loop has, then send the action 10 ms later
 void queueAct(byte i, byte action, byte h) {
-  sendNote(6, i * 8 + min((int)h, 7));  // halve level only: doubles don't count
+  sendNote(6, i * 8 + min((int)h, 7));
   actNote[i] = action;
   actDue[i] = millis() + 10;
 }
 
-// ---------- MIDI in ----------
-void saveSettings() {
-  EEPROM.update(0, 0x4D);
-  EEPROM.update(1, holdMs / 20);
-  EEPROM.update(2, pressPct);
-  EEPROM.update(3, releasePct);
-}
-
-void loadSettings() {
-  for (byte i = 0; i < 8; i++) if (EEPROM.read(4 + i) <= LEN_MAX) lenSel[i] = EEPROM.read(4 + i);
-  freeStart = EEPROM.read(12) == 1;
-  if (EEPROM.read(13) < 4) dubQ = EEPROM.read(13);
-  if (EEPROM.read(0) != 0x4D) return;  // 0x4D: ignores the old 90/10 values
-  holdMs = EEPROM.read(1) * 20;
-  pressPct = EEPROM.read(2);
-  releasePct = EEPROM.read(3);
+void toggleFx(byte i) {
+  fxSend[i] = !fxSend[i];
+  sendCC(50 + i, fxSend[i] ? 127 : 0);
+  flash(i, fxSend[i] ? CRGB(255, 80, 0) : CRGB(255, 255, 255));
 }
 
 void setMode(byte i, byte v) {
@@ -162,13 +219,15 @@ void setMode(byte i, byte v) {
   if (v != M_REC) stopAsked[i] = false;
   if (v == M_DUB && thenDub[i]) {  // P7Record turned quantize off: restore it
     thenDub[i] = false;
-    sendDubQ(i);
+    dirty[i] |= SY_GRID;
   }
   mode[i] = v;
   if (v == M_EMPTY) {
-    doubled[i] = halfAt[i] = 0;
+    halfAt[i] = 0;
     memset(halves[i], 0, sizeof(halves[i]));
     pendAt[i] = 0;
+    rev[i] = false;
+    fxWait[i] = false;
   }
 }
 
@@ -191,21 +250,25 @@ void readMidi() {
       ticks = (ticks + 1) % 24;
     } else if (p.byte1 == 0xBF) {  // channel 16
       byte n = p.byte2, v = p.byte3;
-      if (n >= 1 && n <= 8 && v <= M_WAIT) setMode(n - 1, v);
-      else if (n >= 11 && n <= 18) pos[n - 11] = v;
-      else if (n >= 31 && n <= 38) cycles[n - 31] = v;
-      else if (n >= 41 && n <= 48) {
-        if (v) doubled[n - 41]++;
-        else if (doubled[n - 41]) doubled[n - 41]--;
+      if (n >= 1 && n <= 8 && v <= M_WAIT) {
+        if (!heard || now - lastReport > 3000) resync();
+        heard = true;
+        lastReport = now;
+        setMode(n - 1, v);
+      }
+      else if (n >= 11 && n <= 18) {
+        byte t = n - 11;
+        if (fxWait[t] && v < pos[t]) {  // loop start: the queued FX switch
+          fxWait[t] = false;
+          pendAt[t] = 0;
+          toggleFx(t);
+        }
+        pos[t] = v;
       }
       else if (n == 19) tempoHi = v;
       else if (n >= 71 && n <= 78) actionDone(n - 71, v);
       else if (n == 20) { sentTempo = tempoHi * 128 + v; sendTempo(); }
       else if (n == 21) sendCC(82, 127);  // loop downbeat: restart FL
-      // settings: 102 hold (x20 ms), 103 press %, 104 release %
-      else if (n == 102 && v >= 5) { holdMs = v * 20; saveSettings(); }
-      else if (n == 103 && v >= 30 && v <= 100) { pressPct = v; saveSettings(); }
-      else if (n == 104 && v >= 1 && v <= 29) { releasePct = v; saveSettings(); }
     }
   }
 }
@@ -253,12 +316,111 @@ int axis(const Axis &a) {
   return constrain(v, -100, 100);
 }
 
-void flash(byte group, CRGB color, byte kind = F_ONCE) {
-  flashColor[group] = color;
-  flashAt[group] = millis();
-  flashKind[group] = kind;
+// ---------- storage ----------
+void saveTrack(byte i) {
+  EEPROM.update(4 + i, lenSel[i]);
+  EEPROM.update(16 + i, ttype[i]);
+  EEPROM.update(24 + i, autoRec[i]);
+  EEPROM.update(32 + i, startBar[i]);
+  EEPROM.update(40 + i, grid[i]);
 }
 
+byte stored(int at, byte lo, byte hi, byte def) {
+  byte v = EEPROM.read(at);
+  return (v >= lo && v <= hi) ? v : def;
+}
+
+void loadSettings() {
+  dubQ = stored(13, 0, 3, 3);
+  for (byte i = 0; i < 8; i++) {
+    lenSel[i] = stored(4 + i, 0, LEN_MAX, 0);
+    ttype[i] = stored(16 + i, 0, 2, i == 6 ? K_SHOT : i == 7 ? K_FREE : K_GRID);
+    autoRec[i] = stored(24 + i, 0, 4, 0);
+    startBar[i] = stored(32 + i, 0, 1, 0);
+    grid[i] = stored(40 + i, 0, 3, dubQ);
+    sentStart[i] = 11;
+  }
+  bus[B_FREE] = stored(12, 0, 1, 0);
+  bus[B_AFTER] = stored(14, 0, 1, 0);
+  bus[B_FXQ] = stored(15, 0, 1, 0);
+  for (byte k = 0; k < S_COUNT; k++) sv[k] = stored(64 + k, S_MIN[k], S_MAX[k], S_DEF[k]);
+}
+
+// ---------- track config mode ----------
+byte getP(byte i, byte p) {
+  switch (p) {
+    case P_SHOT: return ttype[i] == K_SHOT;
+    case P_REV: return rev[i];
+    case P_AUTO: return autoRec[i];
+    case P_START: return startBar[i];
+    case P_LEN: return lenSel[i];
+    case P_GRID: return grid[i];
+    default: return ttype[i] == K_FREE;
+  }
+}
+
+byte defP(byte i, byte p) {
+  if (p == P_SHOT) return i == 6;
+  if (p == P_SYNC) return i == 7;
+  return p == P_GRID ? 3 : 0;
+}
+
+bool setP(byte i, byte p, byte v) {  // false: not possible now
+  if (getP(i, p) == v) return true;
+  byte m = mode[i];
+  if (p == P_SHOT || p == P_SYNC) {
+    if (m != M_EMPTY || (p == P_SYNC && ttype[i] == K_SHOT)) return false;
+    ttype[i] = v ? (p == P_SHOT ? K_SHOT : K_FREE) : K_GRID;
+    dirty[i] |= SY_TYPE | SY_GRID;
+  } else if (p == P_REV) {
+    if (m != M_PLAY && m != M_DUB && m != M_MUTE) return false;
+    rev[i] = v;
+    sendNote(7, 8 + i);  // P7Reverse
+  } else if (p == P_AUTO) {
+    autoRec[i] = v;
+    dirty[i] |= SY_AUTO;
+  } else if (p == P_START) {
+    startBar[i] = v;
+  } else if (p == P_LEN) {
+    lenSel[i] = v;
+    dirty[i] |= SY_LEN;
+  } else {
+    grid[i] = v;
+    dirty[i] |= SY_GRID;
+  }
+  saveTrack(i);
+  return true;
+}
+
+void toggleConfig() {
+  cfgOn = !cfgOn;
+  if (!cfgOn) return;
+  for (byte i = 0; i < 8; i++)
+    for (byte p = 0; p < P_COUNT; p++) cfgBefore[i][p] = getP(i, p);
+  cfgParam = 0;
+  paramAt = millis();
+}
+
+// Up/Down: parameter (all tracks), hold: group. Left/Right: value of one track.
+// Hold Left: default, hold Right: value from before config.
+void configAction(byte i, byte d, bool hold) {
+  if (d == D_UP || d == D_DOWN) {
+    if (hold) {  // groups start at 0 (play), 2 (record), 5 (time)
+      byte g = cfgParam < 2 ? 0 : cfgParam < 5 ? 1 : 2;
+      g = (g + (d == D_DOWN ? 1 : 2)) % 3;
+      cfgParam = g == 0 ? 0 : g == 1 ? 2 : 5;
+    } else cfgParam = (cfgParam + (d == D_DOWN ? 1 : P_COUNT - 1)) % P_COUNT;
+    paramAt = millis();
+    return;
+  }
+  bool right = d == D_RIGHT;
+  byte v = getP(i, cfgParam);
+  if (hold) v = right ? cfgBefore[i][cfgParam] : defP(i, cfgParam);
+  else v = (v + (right ? 1 : P_MAX[cfgParam])) % (P_MAX[cfgParam] + 1);
+  if (!setP(i, cfgParam, v)) flash(i, CRGB(255, 0, 0), F_TWICE);
+}
+
+// ---------- track actions ----------
 void clearTrack(byte i) {
   tapNote(i * 8 + N_RESET);
   startMuted[i] = false;
@@ -266,68 +428,39 @@ void clearTrack(byte i) {
   flash(i, CRGB(255, 0, 0), F_TWICE);
 }
 
-void saveConfig() {
-  for (byte i = 0; i < 8; i++) EEPROM.update(4 + i, lenSel[i]);
-  EEPROM.update(12, freeStart);
-}
-
-void toggleConfig() {
-  cfgOn = !cfgOn;
-  if (cfgOn) {
-    memcpy(lenBefore, lenSel, 8);
-    freeBefore = freeStart;
-    cfgParam = 0;
-  }
-}
-
-// Up/Down: parameter (all tracks). Left/Right: value. Hold Left: default,
-// hold Right: value from before config.
-void configAction(byte i, byte d, bool hold) {
-  if (d == D_UP || d == D_DOWN) {
-    if (hold) return;
-    cfgParam ^= 1;
-    for (byte g = 0; g < 8; g++) flash(g, cfgParam ? CRGB(255, 80, 0) : CRGB(255, 255, 255));
-    return;
-  }
-  bool right = d == D_RIGHT;
-  if (cfgParam == 0) {
-    if (hold) lenSel[i] = right ? lenBefore[i] : 0;
-    else lenSel[i] = (lenSel[i] + (right ? 1 : LEN_MAX)) % (LEN_MAX + 1);
-    sendSetting(i * 16 + lenSel[i]);
-  } else {  // Free Start is one setting for all tracks
-    freeStart = hold ? (right && freeBefore) : right;
-  }
-  saveConfig();
-}
-
 // Lengths and tempo are handled by mobius/scripts/P7Record.msl.
 void trackUp(byte i) {
-  bool record = mode[i] == M_EMPTY || mode[i] == M_REC || mode[i] == M_WAIT;
-  // on the one-shot track, N_DUB plays the loop once and changes nothing
-  if (record || i != ONE_SHOT) redoLeft[i] = 0;
-  if (mode[i] == M_EMPTY) {  // settings first, Record 10 ms later
-    sendSetting(i * 16 + lenSel[i]);
-    bool loops = false;  // with no loop there is no leader to follow
-    for (byte t = 0; t < 6; t++) loops |= mode[t] != M_EMPTY;
-    sendSetting(i * 16 + 11 + (freeStart && loops));
-    if (i != ONE_SHOT) sendDubQ(i);
-    sendNote(5, i * 2);  // forget "overdub after the stop"
+  byte m = mode[i];
+  bool shot = ttype[i] == K_SHOT;
+  bool record = m == M_EMPTY || m == M_REC || m == M_WAIT;
+  if (record || !shot) redoLeft[i] = 0;
+  if (m == M_EMPTY) {  // settings first, Record 10 ms later
+    if (startWanted(i) != sentStart[i]) dirty[i] |= SY_START;
+    if (thenSent[i]) { thenDub[i] = false; dirty[i] |= SY_THEN; }
+    flushTrack(i);
+    if (bus[B_GHOST] && !startMuted[i]) {  // ghost: record muted
+      tapNote(i * 8 + N_MUTE);
+      startMuted[i] = true;
+    }
     recDue[i] = millis() + 10;
-  } else if (mode[i] == M_REC && i < ONE_SHOT) {
+  } else if (m == M_REC && ttype[i] == K_GRID) {
     if (!stopAsked[i]) {  // stop: the length rounds up
       stopAsked[i] = true;
-      thenDub[i] = false;  // later: the track bus picks this default
-      pend(i, CRGB(0, 255, 70), true);
+      thenDub[i] = bus[B_AFTER] && gridLoops();  // first loop: always play
+      if (thenDub[i]) sendSync(i, SY_THEN);
+      pend(i, thenDub[i] ? CRGB(255, 190, 0) : CRGB(0, 255, 70), true);
       tapNote(i * 8 + N_REC);
-    } else {              // pressed again meanwhile: overdub after the stop
-      thenDub[i] = !thenDub[i];  // every further press swaps overdub and play
-      sendNote(5, i * 2 + thenDub[i]);
+    } else {  // every further press swaps overdub and play
+      thenDub[i] = !thenDub[i];
+      sendSync(i, SY_THEN);
       pend(i, thenDub[i] ? CRGB(255, 190, 0) : CRGB(0, 255, 70), true);
     }
+  } else if (shot && !record) {
+    sendNote(7, i);  // RestartOnce: play once from the start
   } else {
-    if (!record && i != ONE_SHOT && (mode[i] == M_PLAY || mode[i] == M_DUB)) {
+    if (!record && (m == M_PLAY || m == M_DUB)) {
       if (pendAt[i] && pendMode[i]) pendAt[i] = 0;  // second press cancels
-      else pend(i, mode[i] == M_PLAY ? CRGB(255, 190, 0) : CRGB(0, 255, 70), true);
+      else pend(i, m == M_PLAY ? CRGB(255, 190, 0) : CRGB(0, 255, 70), true);
     }
     tapNote(i * 8 + (record ? N_REC : N_DUB));
   }
@@ -340,16 +473,18 @@ void trackAction(byte i, byte d, bool hold) {
     return;
   }
   bool empty = mode[i] == M_EMPTY;
-  if (d == D_PUSH && !hold) {
-    fxSend[i] = !fxSend[i];
-    sendCC(50 + i, fxSend[i] ? 127 : 0);
-    flash(i, fxSend[i] ? CRGB(255, 80, 0) : CRGB(255, 255, 255));
+  if (d == D_PUSH) {
+    bool loop = mode[i] == M_PLAY || mode[i] == M_DUB || mode[i] == M_MUTE;
+    if (bus[B_FXQ] && loop) {  // wait for the loop start; push again cancels
+      fxWait[i] = !fxWait[i];
+      if (fxWait[i]) pend(i, CRGB(255, 80, 0), false);
+      else pendAt[i] = 0;
+    } else toggleFx(i);
   } else if (d == D_DOWN) {
     if (hold) clearTrack(i);
-    else if (i != ONE_SHOT || mode[i] != M_MUTE) {  // one-shot Down only stops
+    else if (ttype[i] != K_SHOT || mode[i] != M_MUTE) {  // one-shot Down only stops
       if (empty) startMuted[i] = !startMuted[i];
-      // P7Mute ends an overdub at once, then mutes
-      tapNote(i * 8 + N_MUTE);
+      tapNote(i * 8 + N_MUTE);  // P7Mute ends an overdub at once, then mutes
     }
   } else if (d == D_LEFT && !empty) {
     if (hold) {
@@ -373,31 +508,109 @@ void trackAction(byte i, byte d, bool hold) {
   }
 }
 
+// ---------- big sticks ----------
+void allTracks(bool start) {
+  for (byte i = 0; i < 8; i++) {
+    bool go = start ? mode[i] == M_MUTE && ttype[i] != K_SHOT : mode[i] == M_PLAY || mode[i] == M_DUB;
+    if (go) tapNote(i * 8 + N_MUTE);
+  }
+}
+
+void busChange(bool up) {
+  int v = bus[busParam];
+  if (busParam == B_LEVEL) v = constrain(v + (up ? 3 : -3), 0, 127);
+  else v = up;
+  bus[busParam] = v;
+  if (busParam == B_FREE) EEPROM.update(12, v);
+  else if (busParam == B_AFTER) EEPROM.update(14, v);
+  else if (busParam == B_FXQ) EEPROM.update(15, v);
+  else if (busParam == B_GHOST) sendCC(83, v ? 127 : 0);
+  else if (busParam == B_METRO) { metroTouched = true; sendCC(85, v ? 127 : 0); }
+  else { levelTouched = true; sendCC(84, v); }
+}
+
 void bigAction(byte side, byte d, bool hold) {  // 0 mic, 1 track
-  if (hold && side == 1 && (d == D_LEFT || d == D_RIGHT)) {  // overdub quantize
+  if (hold && side == 1 && (d == D_UP || d == D_DOWN)) {  // start / stop all
+    allTracks(d == D_UP);
+    return;
+  }
+  if (hold && side == 1 && (d == D_LEFT || d == D_RIGHT)) {  // grid of all tracks
     dubQ = (dubQ + (d == D_RIGHT ? 1 : 3)) % 4;
     EEPROM.update(13, dubQ);
-    for (byte i = 0; i < 8; i++) if (i != ONE_SHOT) sendDubQ(i);
-    const CRGB COL[4] = {CRGB(255, 255, 255), CRGB(130, 0, 255),
-                         CRGB(0, 200, 255), CRGB(0, 255, 70)};
+    for (byte i = 0; i < 8; i++) { grid[i] = dubQ; dirty[i] |= SY_GRID; saveTrack(i); }
+    const CRGB COL[4] = {CRGB(255, 255, 255), CRGB(130, 0, 255), CRGB(0, 200, 255), CRGB(0, 255, 70)};
     flash(9, COL[dubQ]);
     return;
   }
   if (hold && d != D_PUSH) return;
+  if (side == 1 && fxChan[1] == 3 && !hold) {  // track bus: all on this board
+    if (d == D_PUSH) fxConfig[1] = !fxConfig[1];
+    else if (d == D_UP || d == D_DOWN) busParam = (busParam + (d == D_DOWN ? 1 : B_COUNT - 1)) % B_COUNT;
+    else if (fxConfig[1]) busChange(d == D_RIGHT);
+    else {
+      fxChan[1] = d == D_LEFT ? 2 : 0;
+      sendCC(70 + d - 1, 8 + fxChan[1]);
+    }
+    return;
+  }
   byte code = (d == D_PUSH) ? (hold ? 5 : 4) : d - 1;
+  byte slots = side ? 4 : 3;
   if (!hold) {
     if (d == D_PUSH) fxConfig[side] = !fxConfig[side];
     else if (d == D_LEFT || d == D_RIGHT) {
       if (fxConfig[side]) flash(8 + side, d == D_LEFT ? CRGB(255, 255, 255) : CRGB(255, 80, 0));
-      else fxChan[side] = (fxChan[side] + (d == D_LEFT ? 2 : 1)) % 3;
+      else fxChan[side] = (fxChan[side] + (d == D_LEFT ? slots - 1 : 1)) % slots;
     }
   }
+  if (side == 1 && fxChan[1] == 3) return;
   // value carries the state, so FL can never get out of step with the LEDs
   sendCC((side ? 70 : 60) + code, 8 + (fxConfig[side] ? 4 : 0) + fxChan[side]);
 }
 
+// ---------- SuperConfig ----------
+void setS(byte k, int v) { sv[k] = constrain(v, (int)S_MIN[k], (int)S_MAX[k]); }
+
+void toggleSuper() {
+  superOn = !superOn;
+  if (superOn) {
+    memcpy(superBefore, sv, S_COUNT);
+    superSel = 0;
+    cfgOn = false;
+  } else {
+    for (byte k = 0; k < S_COUNT; k++) EEPROM.update(64 + k, sv[k]);
+  }
+}
+
+// Mic stick: Up/Down setting (hold: group), Left/Right value,
+// hold Left default, hold Right value from before. Push either big stick: exit.
+void superAction(byte s, byte d, bool hold) {
+  if (s < 8) return;
+  if (d == D_PUSH) { toggleSuper(); return; }
+  if (s != 8) return;
+  if (d == D_UP || d == D_DOWN) {
+    if (hold) {  // groups start at 0 (timing), 4 (sticks and knobs), 7 (LEDs)
+      byte g = superSel < 4 ? 0 : superSel < 7 ? 1 : 2;
+      g = (g + (d == D_DOWN ? 1 : 2)) % 3;
+      superSel = g == 0 ? 0 : g == 1 ? 4 : 7;
+    } else superSel = (superSel + (d == D_DOWN ? 1 : S_COUNT - 1)) % S_COUNT;
+  } else if (hold) setS(superSel, d == D_LEFT ? S_DEF[superSel] : superBefore[superSel]);
+  else setS(superSel, sv[superSel] + (d == D_RIGHT ? S_STEP[superSel] : -S_STEP[superSel]));
+}
+
+// hold mic stick Left and track stick Right together
+void superCombo() {
+  static uint32_t at;
+  static bool done;
+  if (dir[8] != D_LEFT || dir[9] != D_RIGHT) { at = 0; done = false; return; }
+  stage[8] = stage[9] = 2;  // neither stick does its own action
+  if (!at) at = millis() | 1;
+  else if (!done && millis() - at >= sv[S_CHOLD] * 100UL) { done = true; toggleSuper(); }
+}
+
+// ---------- gestures ----------
 void act(byte s, byte d, bool hold) {
-  if (s < 8) trackAction(s, d, hold);
+  if (superOn) superAction(s, d, hold);
+  else if (s < 8) trackAction(s, d, hold);
   else bigAction(s - 8, d, hold);
   Serial.print(F("stick ")); Serial.print(s + 1);
   Serial.print(F(" dir ")); Serial.print(d);
@@ -413,30 +626,32 @@ void gesture(byte s) {
   if (!d) {
     if (push) d = D_PUSH;
     else if (s < 8 && y >= UP_PCT && y > abs(x)) d = D_UP;
-    else if (y >= pressPct) d = D_UP;
-    else if (y <= -pressPct) d = D_DOWN;
-    else if (x <= -pressPct) d = D_LEFT;
-    else if (x >= pressPct) d = D_RIGHT;
+    else if (y >= sv[S_PRESS]) d = D_UP;
+    else if (y <= -sv[S_PRESS]) d = D_DOWN;
+    else if (x <= -sv[S_PRESS]) d = D_LEFT;
+    else if (x >= sv[S_PRESS]) d = D_RIGHT;
     if (!d) return;
     dir[s] = d;
     since[s] = now;
+    lastAct = now;
     stage[s] = 0;
-    if (s < 8 && d == D_UP) {  // track Up fires at once
+    if (s < 8 && d == D_UP && !cfgOn && !superOn) {  // track Up fires at once
       stage[s] = 2;
-      if (cfgOn) configAction(s, D_UP, false);
-      else trackUp(s);
+      trackUp(s);
     }
     return;
   }
+  lastAct = now;
   bool released = d == D_PUSH ? !push
-    : (long)x * x + (long)y * y <= (long)releasePct * releasePct;
+    : (long)x * x + (long)y * y <= (long)sv[S_RELEASE] * sv[S_RELEASE];
   if (released) {
     dir[s] = D_NONE;
     if (!stage[s]) act(s, d, false);
-  } else if (!stage[s] && now - since[s] >= holdMs) {
+  } else if (!stage[s] && now - since[s] >= sv[S_HOLD] * 100UL) {
     stage[s] = 1;
     act(s, d, true);
-  } else if (stage[s] == 1 && !cfgOn && s < 8 && d == D_DOWN && now - since[s] >= SUPER_MS) {
+  } else if (stage[s] == 1 && !cfgOn && !superOn && s < 8 && d == D_DOWN
+             && now - since[s] >= max((int)sv[S_SUPER], sv[S_HOLD] + 5) * 100UL) {
     stage[s] = 2;
     for (byte i = 0; i < 8; i++) clearTrack(i);  // super hold: clear all
     tapNote(64);  // stop the transport, so the next first loop is free again
@@ -444,24 +659,80 @@ void gesture(byte s) {
 }
 
 void updatePots() {
+  int dead = 2 + sv[S_DEAD] * 2 / 5;
   for (byte i = 0; i < 16; i++) {
     const Pot &p = POTS[i];
     int r = raw[p.ch];
-    if (potValue[i] != 255 && abs(r - potLast[i]) < 6 && r > 4 && r < 1019) continue;
+    if (potValue[i] != 255 && abs(r - potLast[i]) < dead && r > 4 && r < 1019) continue;
     potLast[i] = r;
     long v = map(r, p.minRaw, p.maxRaw, -1, 128);
     v = constrain(v, 0, 127);
-    if (v != potValue[i]) { potValue[i] = v; sendCC(20 + i, v); }
+    if (v == potValue[i]) continue;
+    potValue[i] = v;
+    lastAct = millis();
+    if (i == 0 && superOn) setS(superSel, map(v, 0, 127, S_MIN[superSel], S_MAX[superSel]));
+    else if (i == 1 && fxChan[1] == 3) {  // right big knob on the bus: level only
+      if (busParam == B_LEVEL) { bus[B_LEVEL] = v; levelTouched = true; sendCC(84, v); }
+    } else sendCC(20 + i, v);
   }
 }
 
 // ---------- LEDs (numbers below are LED number - 1) ----------
+const CRGB VAL[LEN_MAX + 1] = {
+  CRGB(255, 255, 255), CRGB(130, 0, 255), CRGB(0, 40, 255), CRGB(0, 200, 255),
+  CRGB(0, 255, 70), CRGB(130, 255, 0), CRGB(255, 190, 0), CRGB(255, 80, 0),
+  CRGB(255, 0, 0), CRGB(255, 0, 110), CRGB(255, 255, 255)};
+
+void renderConfig(uint32_t now) {
+  const CRGB PCOL[P_COUNT] = {
+    CRGB(255, 255, 255), CRGB(130, 0, 255), CRGB(255, 0, 0), CRGB(255, 80, 0),
+    CRGB(0, 40, 255), CRGB(255, 190, 0), CRGB(0, 255, 70)};
+  const byte GRIDCOL[4] = {0, 1, 3, 4};  // white, purple, cyan, green
+  uint32_t t = now - paramAt;
+  for (byte i = 0; i < 8; i++) {
+    CRGB *ring = leds + i * 4;
+    fill_solid(ring, 4, CRGB::Black);
+    if (t < 350) {  // new parameter: its colour, then black
+      if (t < 200) fill_solid(ring, 4, PCOL[cfgParam]);
+      continue;
+    }
+    byte v = getP(i, cfgParam), n = 0;
+    CRGB c = PCOL[cfgParam];
+    if (cfgParam == P_REV) {
+      if (v) ring[3 - (now / 120) % 4] = c;
+      continue;
+    }
+    if (cfgParam == P_SHOT) n = v ? 4 : 0;
+    else if (cfgParam == P_AUTO) n = v;
+    else if (cfgParam == P_START) n = v ? 4 : 1;
+    else if (cfgParam == P_SYNC) n = v ? 1 : 4;
+    else if (cfgParam == P_GRID) { n = 4; c = VAL[GRIDCOL[v]]; }
+    else { n = (v < LEN_MAX || now % 400 < 200) ? 4 : 0; c = VAL[v]; }
+    fill_solid(ring, n, c);
+  }
+}
+
+void renderSuper() {  // top LEDs, left to right: which setting. Rings: its value
+  fill_solid(leds, NUM_LEDS, CRGB::Black);
+  CRGB c = superSel < 4 ? CRGB(0, 200, 255) : superSel < 7 ? CRGB(255, 80, 0) : CRGB(130, 0, 255);
+  byte n = (long)(sv[superSel] - S_MIN[superSel]) * 32 / (S_MAX[superSel] - S_MIN[superSel]);
+  fill_solid(leds, n, c);
+  if (!n) { leds[0] = c; leds[0].nscale8(30); }
+  leds[41 - superSel] = CRGB(255, 255, 255);
+}
+
 void render() {
   uint32_t now = millis();
+  bool idle = sv[S_IDLE] && now - lastAct > sv[S_IDLE] * 15000UL;
+  FastLED.setBrightness((idle ? sv[S_DIM] : sv[S_BRIGHT]) * 255 / 100);
+  if (superOn) {
+    renderSuper();
+    FastLED.show();
+    return;
+  }
   fill_solid(leds, NUM_LEDS, CRGB::Black);
   byte pulse = (now - beatAt) % beatMs < beatMs / 4 ? 255 : 150;
-  bool leader = false;  // a finished loop on tracks 1-6 means there is a tempo
-  for (byte t = 0; t < 6; t++) leader |= mode[t] == M_DUB || mode[t] == M_MUTE || mode[t] == M_PLAY;
+  bool leader = gridLoops();
 
   for (byte i = 0; i < 8; i++) {
     CRGB *ring = leds + i * 4;
@@ -475,41 +746,29 @@ void render() {
       ring[p < 4 ? p : 6 - p] = CRGB(255, 0, 0);
       continue;
     }
-    if (m == M_REC && !leader) {  // no tempo yet: the whole ring flashes
-      if (now % 400 < 200) fill_solid(ring, 4, CRGB(255, 0, 0));
+    if (m == M_REC && !leader) {  // no tempo yet: slow breathing, no pulse to follow
+      fill_solid(ring, 4, CRGB(255, 0, 0));
+      byte level = beatsin8(15, 8, 255, recStart[i], 192);
+      for (byte j = 0; j < 4; j++) ring[j].nscale8(level);
       continue;
     }
     uint32_t len = 4UL * beatMs;
     // cycleCount can't tell the halve level: a synced loop has one cycle per beat
     byte h = m == M_REC ? 0 : halves[i][halfAt[i]];
-    byte used = 4;  // always the whole ring; each halve makes it fill twice as fast
     byte at = (uint16_t)pos[i] * (1 << h) % 128;
-    byte step = (m == M_REC ? (now - recStart[i]) % len * 8 / len : at * 2 * used / 128) + 1;
+    byte step = (m == M_REC ? (now - recStart[i]) % len * 8 / len : at * 8 / 128) + 1;
     CRGB base = m == M_REC ? CRGB(255, 0, 0) : m == M_DUB ? CRGB(255, 190, 0)
               : m == M_MUTE ? CRGB(0, 40, 255) : CRGB(0, 255, 70);
     if (pendAt[i] && now - pendAt[i] > 180000UL) pendAt[i] = 0;
     if (pendAt[i] && now % 160 < 80) base = pendColor[i];
-    for (byte j = 0; j < used; j++) {
+    for (byte j = 0; j < 4; j++) {
       byte level = step >= 2 * j + 2 ? 255 : step == 2 * j + 1 ? 100 : 0;
       ring[j] = base;
       ring[j].nscale8(level).nscale8(m == M_MUTE ? 255 : pulse);
     }
   }
 
-  if (cfgOn) {  // rings show the value. Length: colour = value, 64 bars blinks white
-    const CRGB COL[LEN_MAX + 1] = {
-      CRGB(255, 255, 255), CRGB(130, 0, 255), CRGB(0, 40, 255), CRGB(0, 200, 255),
-      CRGB(0, 255, 70), CRGB(130, 255, 0), CRGB(255, 190, 0), CRGB(255, 80, 0),
-      CRGB(255, 0, 0), CRGB(255, 0, 110), CRGB(255, 255, 255)};
-    for (byte i = 0; i < 8; i++) {
-      CRGB *ring = leds + i * 4;
-      fill_solid(ring, 4, CRGB::Black);
-      if (cfgParam) {
-        if (freeStart) fill_solid(ring, 4, CRGB(255, 80, 0));
-        else ring[0] = CRGB(255, 80, 0);
-      } else if (lenSel[i] < LEN_MAX || now % 400 < 200) fill_solid(ring, 4, COL[lenSel[i]]);
-    }
-  }
+  if (cfgOn) renderConfig(now);
 
   const byte SMALL[2][3] = {{39, 38, 37}, {36, 35, 34}};
   const byte KNOB[2] = {41, 32}, JOY[2] = {40, 33};
@@ -518,17 +777,21 @@ void render() {
     leds[KNOB[s]] = fxConfig[s] ? CRGB(255, 0, 200) : CRGB(0, 180, 255);
     leds[JOY[s]] = fxConfig[s] && now % 600 < 300 ? CRGB(255, 0, 200) : CRGB(60, 60, 60);
   }
+  if (fxChan[1] == 3) {  // bus: stick LED = parameter, 3 small LEDs = value
+    const CRGB BCOL[B_COUNT] = {CRGB(255, 190, 0), CRGB(255, 80, 0), CRGB(0, 40, 255),
+                                CRGB(255, 0, 0), CRGB(0, 255, 70), CRGB(130, 0, 255)};
+    byte n = busParam == B_LEVEL ? (bus[B_LEVEL] * 3 + 63) / 127 : bus[busParam] * 3;
+    leds[KNOB[1]] = CRGB(255, 255, 255);
+    leds[JOY[1]] = BCOL[busParam];
+    if (fxConfig[1] && now % 600 < 300) leds[JOY[1]] = CRGB::Black;
+    for (byte j = 0; j < 3; j++) leds[SMALL[1][j]] = j < n ? BCOL[busParam] : CRGB(25, 35, 45);
+  }
 
   for (byte g = 0; g < 10; g++) {
     byte kind = flashKind[g];
     if (!kind) continue;
     uint32_t t = now - flashAt[g];
     if (t >= 600) { flashKind[g] = F_NONE; continue; }
-    if (kind == F_HALVE || kind == F_DOUBLE) {  // 4 to 2, or 2 to 4 LEDs
-      byte n = (t < 250) == (kind == F_HALVE) ? 4 : 2;
-      for (byte j = n; j < 4; j++) leds[g * 4 + j] = CRGB::Black;
-      continue;
-    }
     bool on = kind == F_TWICE ? (t < 150 || (t >= 300 && t < 450)) : t < 300;
     if (!on) continue;
     if (g < 8) fill_solid(leds + g * 4, 4, flashColor[g]);
@@ -580,9 +843,10 @@ void setup() {
   Serial.begin(115200);   // USB: frames from the bridge, text back
   FastLED.addLeds<WS2812B, DATA_PIN, GRB>(leds, NUM_LEDS);
   FastLED.setMaxPowerInVoltsAndMilliamps(5, MAX_MA);
-  intro();
-  memset(potValue, 255, sizeof(potValue));
   loadSettings();
+  FastLED.setBrightness(sv[S_BRIGHT] * 255 / 100);
+  if (sv[S_INTRO]) intro();
+  memset(potValue, 255, sizeof(potValue));
 }
 
 void loop() {
@@ -592,10 +856,12 @@ void loop() {
   if (readFrame()) {
     if (!linked) {
       linked = true;
+      lastAct = millis();
       for (byte g = 0; g < 8; g++) flash(g, CRGB(0, 255, 80));  // connected
     }
     lastFrame = millis();
     for (byte s = 0; s < 10; s++) gesture(s);
+    superCombo();
     updatePots();
     render();
   } else if (millis() - lastFrame > 1500) {
@@ -605,10 +871,9 @@ void loop() {
       idleAnim();
     }
   }
-  bool loops = false;
-  for (byte i = 0; i < 6; i++) loops |= mode[i] != M_EMPTY;
-  if (!loops) sentTempo = 0;
+  if (!gridLoops()) sentTempo = 0;
   else if (sentTempo && millis() - tempoAt > 2000) sendTempo();  // for a restarted FL
+  syncStep();
   for (byte i = 0; i < 8; i++) {
     if (recDue[i] && (int32_t)(millis() - recDue[i]) >= 0) {
       recDue[i] = 0;

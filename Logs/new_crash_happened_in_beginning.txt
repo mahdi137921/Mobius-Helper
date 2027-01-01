@@ -1,0 +1,130 @@
+  sessions: 1 4 4 1
+MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
+MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
+*** 1 Jan 2027 4:41:40am ***
+Supervisor: Beginning Plugin Initialization
+Supervisor: Host FruityLoops
+Supervisor: Plugin type VST3
+Supervisor: Root path C:\Users\Crysys\AppData\Local\Circular Labs\Mobius
+Supervisor: OS Computer name Crysys-PC
+Supervisor: Simplfied Computer name Crysys-PC
+Supervisor: meter Start elapsed 2
+Symbolizer: Reading symbol file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\symbols.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\system.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\uiconfig.xml
+SymbolTable: 167 functions 222 parameters 0 scripts 0 objects
+Symboliszer: There are 164 parameters
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\static.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\devices.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\mobius.xml
+Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\parameters.xml
+Supervisor: Loaded startup session Default
+Supervisor: meter Initialize symbols elapsed 16
+Supervisor: meter MainWindow elapsed 1
+MobiusShell::initialize
+MobiusKernel::initialize
+Mobius: object sizes
+  Layer: 256
+  Loop: 184
+  Track: 1448
+  Action: 632
+Mobius::initialize
+Mobius: MOS scriptOnly function overlap MidiOut
+Mobius::configureTracks Reconfiguring tracks
+Transport: Changing clock tempo
+Transport: Optimizing for same tempo
+Transport: Optimizing for same tempo
+Transport: Sending Stop during session load
+MobiusShell::installScripts
+Supervisor: meter Mobius elapsed 28
+Supervisor: meter Maintenance Thread elapsed 0
+Supervisor: meter Devices elapsed 1
+Supervisor: meter Display Update elapsed 0
+Parametizer::initialize
+Parametizer::install
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Do
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Ha
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Re
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Un
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Re
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Re
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Mu
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Sl
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Sl
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Le
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q3
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q1
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q2
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Q0
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\SimF
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Th
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Th
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Te
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Au
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Au
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Sl
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Ty
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Ty
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Au
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Au
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Ty
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Au
+Supervisor: meter Parameters elapsed 33
+Supervisor: Total startup time 81
+TaskMaster: Task ran to completion without suspending SnapshotStartup
+Supervisor::start finished
+Plugin busses at construction
+AudioStream: prepareToPlayPlugin first call
+AudioStream: prepareToPlayPlugin samplesPerBlock 256 sampleRate 44100
+MobiusPluginAudioProcessor::reset
+MobiusPluginAudioProcessor::reset
+AudioStream: releaseResources
+AudioStream: prepareToPlayPlugin
+AudioStream: prepareToPlayPlugin samplesPerBlock 256 sampleRate 44100
+MobiusPluginAudioProcessorEditor: Constructing
+Supervisor::getPluginEditorComponent
+Plugin busses at first block
+MobiusKernel: Changing block size from 0 to 256
+HostAnalyzer: Time signature 4 / 4
+HostAnalyzer: New host tempo 127.599998
+HostAnalyzer: Changing unit length 20736
+Transport: Optimizing for same tempo
+Transport: Sending Stop during session load
+MidiAnalyzer: Unlocking on globalReset
+101 0: Track::reset
+201 0: Track::reset
+301 0: Track::reset
+401 0: Track::reset
+501 0: Track::reset
+601 0: Track::reset
+701 0: Track::reset
+801 0: Track::reset
+MobiusPluginAudioProcessor::reset
+MobiusPluginAudioProcessor::reset
+ERROR: ScriptAdapter: MSL assigning enumerated parameter with a number: recordThreshold
+ERROR: ScriptAdapter: MSL assigning enumerated parameter with a number: recordThreshold
+ERROR: ScriptAdapter: MSL assigning enumerated parameter with a number: recordThreshold
+ERROR: ScriptAdapter: MSL assigning enumerated parameter with a number: recordThreshold
+ERROR: ScriptAdapter: MSL assigning enumerated parameter with a number: recordThreshold
+ERROR: ScriptAdapter: MSL assigning enumerated parameter with a number: recordThreshold
+ERROR: ScriptAdapter: MSL assigning enumerated parameter with a number: recordThreshold
+ERROR: ScriptAdapter: MSL assigning enumerated parameter with a number: recordThreshold
+ERROR: ScriptAdapter: MSL assigning enumerated parameter with a number: leaderAcceptance

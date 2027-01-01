@@ -53,6 +53,7 @@ foreach ($set in $sets) {
   Set-Value $set "masterRequest" "false" "bool"            # the board picks the master
   Set-Value $set "recordStart" "recordUnit" "enum" 0       # Free Start off
   Set-Value $set "recordAlign" "pad" "enum" 0
+  Set-Value $set "speedStepRange" "1" "int"                # track type: Grid
   Set-Value $set "quantize" "loop" "enum" 3                # Overdub waits for the loop (default)
 }
 $free = $session.SelectSingleNode("/Session/Track[@id='8']/ValueSet")
@@ -68,6 +69,8 @@ Set-Value $shot "masterRequest" "false" "bool"
 Set-Value $shot "masterAcceptance" "never" "enum" 4
 Set-Value $shot "leaderAcceptance" "never" "enum" 4
 Set-Value $shot "quantize" "off" "enum" 0
+Set-Value $shot "speedStepRange" "3" "int"
+Set-Value $free "speedStepRange" "2" "int"
 
 Set-Value $default "periodicScriptHigh" ""   # the FL script triggers SimFeedback
 
@@ -116,15 +119,21 @@ for ($t = 0; $t -lt 8; $t++) {
   Set-Binding ($t * 8 + 6) "P7Halve" ($t + 1)
   Set-Binding ($t * 8 + 7) "P7Double" ($t + 1)
 }
-Set-Binding 49 "RestartOnce" 7    # one-shot: Up on a recorded loop plays it once
+Set-Binding 49 "Overdub" 7        # one-shot play now uses channel 8
 Set-Binding 58 "P7Mute" 8
 # Mute also ends an overdub at once on tracks 1-6
-foreach ($t in 0..5) { Set-Binding ($t * 8 + 2) "P7Mute" ($t + 1) }
+foreach ($t in 0..6) { Set-Binding ($t * 8 + 2) "P7Mute" ($t + 1) }
 # one-line setting scripts, sent by the board on MIDI channel 3
 $settings = @{}
 for ($n = 0; $n -le 10; $n++) { $settings["P7Len$n"] = "slipTime = $n" }
 $settings["P7Slip0"] = 'recordStart = "recordUnit"'
 $settings["P7Slip1"] = 'recordStart = "leaderSubcycle"'
+$settings["P7Slip2"] = 'recordStart = "bar"'
+$settings["P7Type0"] = "speedStepRange = 1`nmasterAcceptance = `"default`"`nleaderAcceptance = `"default`""
+$settings["P7Type1"] = "speedStepRange = 2`nrecordUnit = `"none`"`nmasterAcceptance = `"never`"`nleaderAcceptance = `"never`""
+$settings["P7Type2"] = "speedStepRange = 3`nrecordUnit = `"none`"`nmasterAcceptance = `"never`"`nleaderAcceptance = `"never`"`nquantize = `"off`""
+for ($n = 0; $n -le 4; $n++) { $settings["P7Auto$n"] = "recordThreshold = $n" }
+$settings["P7Tempo100"] = "transportTempo = 100"   # probe for the next phase (Y key)
 $settings["P7Then0"] = "windowSlideAmount = 1"   # after a stop: play
 $settings["P7Then1"] = "windowSlideAmount = 2"   # after a stop: overdub
 for ($n = 0; $n -le 7; $n++) { $settings["P7Cut$n"] = "windowEdgeAmount = $([int][Math]::Pow(2, $n))" }
@@ -134,6 +143,11 @@ for ($t = 0; $t -lt 8; $t++) {
   for ($n = 0; $n -le 10; $n++) { Set-Binding ($t * 16 + $n) "P7Len$n" ($t + 1) 3 }
   Set-Binding ($t * 16 + 11) "P7Slip0" ($t + 1) 3
   Set-Binding ($t * 16 + 12) "P7Slip1" ($t + 1) 3
+  Set-Binding ($t * 16 + 13) "P7Slip2" ($t + 1) 3
+  Set-Binding $t "RestartOnce" ($t + 1) 8
+  Set-Binding ($t + 8) "P7Reverse" ($t + 1) 8
+  for ($n = 0; $n -le 2; $n++) { Set-Binding ($t * 8 + $n) "P7Type$n" ($t + 1) 9 }
+  for ($n = 0; $n -le 4; $n++) { Set-Binding ($t * 8 + 3 + $n) "P7Auto$n" ($t + 1) 9 }
   for ($q = 0; $q -lt 4; $q++) { Set-Binding ($t * 4 + $q) "P7Q$q" ($t + 1) 4 }
   Set-Binding ($t * 2) "P7Then0" ($t + 1) 6
   Set-Binding ($t * 2 + 1) "P7Then1" ($t + 1) 6
@@ -168,11 +182,18 @@ if ($NoWaitForLoopFeature) {
 # test switches: fewer scripts around a recording
 if ($NoSettingScripts -or $PlainRecord) {
   foreach ($b in @($base.SelectNodes("Binding"))) {
-    if ($b.GetAttribute("symbol") -match '^P7(Len|Slip|Q)\d+$') { [void]$base.RemoveChild($b) }
+    if ($b.GetAttribute("symbol") -match '^P7(Len|Slip|Q|Type|Auto)\d+$') { [void]$base.RemoveChild($b) }
   }
 }
 if ($PlainRecord) {   # Mobius's own Record; lengths come from the track's Record Unit
   foreach ($b in $base.SelectNodes("Binding[@symbol='P7Record']")) { $b.SetAttribute("symbol", "Record") }
+}
+if (-not $base.SelectSingleNode("Binding[@trigger='key'][@value='89']")) {
+  $b = $system.CreateElement("Binding")   # Y key = tempo probe
+  $b.SetAttribute("symbol", "P7Tempo100")
+  $b.SetAttribute("trigger", "key")
+  $b.SetAttribute("value", "89")
+  [void]$base.AppendChild($b)
 }
 $system.Save($systemPath)
 

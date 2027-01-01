@@ -19,6 +19,7 @@
       <Value name="recordAlign" value="pad" type="enum" ordinal="0" />
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0" />
       <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
+      <Value name="speedStepRange" value="1" type="int" />
     </ValueSet>
   </Track>
   <Track id="2" type="audio" name="2">
@@ -40,6 +41,7 @@
       <Value name="recordAlign" value="pad" type="enum" ordinal="0" />
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0" />
       <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
+      <Value name="speedStepRange" value="1" type="int" />
     </ValueSet>
   </Track>
   <Track id="3" type="audio" name="3">
@@ -61,6 +63,7 @@
       <Value name="recordAlign" value="pad" type="enum" ordinal="0" />
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0" />
       <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
+      <Value name="speedStepRange" value="1" type="int" />
     </ValueSet>
   </Track>
   <Track id="4" type="audio" name="4">
@@ -82,6 +85,7 @@
       <Value name="recordAlign" value="pad" type="enum" ordinal="0" />
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0" />
       <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
+      <Value name="speedStepRange" value="1" type="int" />
     </ValueSet>
   </Track>
   <Track id="5" type="audio" name="5">
@@ -103,6 +107,7 @@
       <Value name="recordAlign" value="pad" type="enum" ordinal="0" />
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0" />
       <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
+      <Value name="speedStepRange" value="1" type="int" />
     </ValueSet>
   </Track>
   <Track id="7" type="audio" name="6">
@@ -124,6 +129,7 @@
       <Value name="recordAlign" value="pad" type="enum" ordinal="0" />
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0" />
       <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
+      <Value name="speedStepRange" value="1" type="int" />
     </ValueSet>
   </Track>
   <Track id="6" type="audio" name="7">
@@ -147,6 +153,7 @@
       <Value name="recordAlign" value="pad" type="enum" ordinal="0" />
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0" />
       <Value name="recordUnit" value="none" type="enum" ordinal="0" />
+      <Value name="speedStepRange" value="3" type="int" />
     </ValueSet>
   </Track>
   <Track id="8" type="audio" name="8">
@@ -170,6 +177,7 @@
       <Value name="recordAlign" value="pad" type="enum" ordinal="0" />
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0" />
       <Value name="recordUnit" value="none" type="enum" ordinal="0" />
+      <Value name="speedStepRange" value="2" type="int" />
     </ValueSet>
   </Track>
   <ValueSet>
@@ -272,7 +280,7 @@
     <Value name="speedBendRange" value="12" type="int" />
     <Value name="speedRecord" value="false" type="bool" />
     <Value name="speedShiftRestart" value="false" type="bool" />
-    <Value name="speedStepRange" value="24" type="int" />
+    <Value name="speedStepRange" value="1" type="int" />
     <Value name="speedTransfer" value="off" type="enum" ordinal="0" />
     <Value name="spreadRange" value="48" type="int" />
     <Value name="subcycles" value="4" type="int" />

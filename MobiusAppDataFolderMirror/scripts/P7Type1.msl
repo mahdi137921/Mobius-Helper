@@ -1,0 +1,5 @@
+#name P7Type1
+speedStepRange = 2
+recordUnit = "none"
+masterAcceptance = "never"
+leaderAcceptance = "never"

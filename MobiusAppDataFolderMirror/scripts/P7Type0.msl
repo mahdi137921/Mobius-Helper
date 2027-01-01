@@ -1,0 +1,4 @@
+#name P7Type0
+speedStepRange = 1
+masterAcceptance = "default"
+leaderAcceptance = "default"

@@ -28,9 +28,7 @@ const Pot POTS[16] = {
   {32, 1023, 0}, {33, 1023, 0}, {34, 1023, 0}, {35, 1023, 0},
 };
 
-const uint16_t DEFAULT_HOLD_MS = 1000;
-const byte DEFAULT_PRESS_PCT = 75;
-const byte DEFAULT_RELEASE_PCT = 25;
+// hold times, press/release and brightness are SuperConfig settings
 const byte UP_PCT = 50;           // track Up (record) fires here
-const uint16_t SUPER_MS = 2000;   // super hold Down: clear all
+   // super hold Down: clear all
 #define MAX_MA 1800               // LEDs have their own 2 A supply

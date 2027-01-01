@@ -140,6 +140,26 @@ TRIGGER_NOTE = 60
 last_report = 0.0
 
 
+MIC_OUT, MASTER = 21, 0
+
+
+def ghost(on):
+    # ghost record: the mic no longer reaches Master, Mobius still hears it
+    mixer.setRouteToLevel(MIC_OUT, MASTER, 0.0 if on else UNITY)
+    mixer.afterRoutingChanged()
+    ui.setHintMsg("Ghost record %s" % ("on" if on else "off"))
+
+
+def bus_level(value):
+    mixer.setTrackVolume(TRACK_FX_IN, value / 127)
+    ui.setHintMsg("Track bus level %d" % value)
+
+
+def metronome(on):
+    if bool(ui.isMetronomeEnabled()) != on:
+        transport.globalTransport(midi.FPT_Metronome, 1)
+
+
 def OnIdle():
     # ask Mobius for the LED data every 0.1 s
     global last_report
@@ -155,7 +175,7 @@ def OnIdle():
 
 
 def OnMidiMsg(event):
-    if event.midiId in (0x80, 0x90) and event.midiChan in (0, 2, 3, 5, 6):
+    if event.midiId in (0x80, 0x90) and event.midiChan in (0, 2, 3, 5, 6, 7, 8):
         event.handled = True
         return
     if event.midiId != 0xB0 or event.midiChan != 1:
@@ -171,6 +191,15 @@ def OnMidiMsg(event):
     elif n == 82:
         event.handled = True
         restart()
+    elif n == 83:
+        event.handled = True
+        ghost(event.data2 > 0)
+    elif n == 84:
+        event.handled = True
+        bus_level(event.data2)
+    elif n == 85:
+        event.handled = True
+        metronome(event.data2 > 0)
     elif n in (20, 21):
         event.handled = True
         knob(n - 20, event.data2)

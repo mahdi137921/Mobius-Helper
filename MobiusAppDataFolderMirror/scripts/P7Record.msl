@@ -10,17 +10,21 @@ if loopFrames > 0 { mine = 1 }
 var total = 0
 var f = 0
 in all {
-  if trackNumber < 7 and loopFrames > 0 {
+  if speedStepRange != 2 and speedStepRange != 3 and loopFrames > 0 {
     total = total + 1
     if mode != "Record" {
       if f == 0 or loopFrames < f { f = loopFrames }
     }
   }
 }
+// speedStepRange holds the track type: 2 Free, 3 One-shot, else Grid
+var kind = 1
+if speedStepRange == 2 { kind = 2 }
+if speedStepRange == 3 { kind = 3 }
 var lead = 0
-if trackNumber < 7 and total == mine { lead = 1 }
+if kind == 1 and total == mine { lead = 1 }
 var loose = lead
-if trackNumber >= 7 { loose = 1 }
+if kind > 1 { loose = 1 }
 
 // beat length in samples; taken from a finished loop when there is one
 var minute = 2646000
@@ -49,7 +53,7 @@ if loose == 0 and f > 0 {
 }
 
 var ending = 0
-if mode != "Record" and mode != "Synchronize" {
+if mode != "Record" and mode != "Synchronize" and mode != "Threshold" {
   take = take + 1
   var mytake = take
   if loose == 1 { recordUnit = "none" }
@@ -82,11 +86,13 @@ if mode != "Record" and mode != "Synchronize" {
     var ms = wake / 441
     ms = ms * 10
     if ms > 0 { wait msec ms }
-    if mode == "Synchronize" {
-      ms = beat / 441
-      ms = ms * 10
-      wait msec ms
-    }
+    // a Bar start can wait up to four beats
+    ms = beat / 441
+    ms = ms * 10
+    if mode == "Synchronize" { wait msec ms }
+    if mode == "Synchronize" { wait msec ms }
+    if mode == "Synchronize" { wait msec ms }
+    if mode == "Synchronize" { wait msec ms }
     if take == mytake and mode == "Record" {
       var left = goal - loopFrame
       ms = left / 441
@@ -101,7 +107,9 @@ if mode != "Record" and mode != "Synchronize" {
   }
 }
 else {
-  ending = 1
+  // pressed again while still waiting for sound
+  if mode == "Threshold" { Record }
+  else { ending = 1 }
 }
 
 if ending == 2 {
@@ -110,11 +118,11 @@ if ending == 2 {
   Divide
 }
 else if ending == 1 {
-  if trackNumber >= 7 {
+  if kind > 1 {
     recordUnit = "none"
     Record
     // one-shot: stay quiet until it is played
-    if trackNumber == 7 {
+    if kind == 3 {
       wait last
       if mode != "Mute" { Mute }
     }

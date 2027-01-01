@@ -39,8 +39,8 @@
       <Binding symbol="P7Mute" trigger="note" value="42" channel="1" scope="6" />
       <Binding symbol="Reset" trigger="note" value="43" channel="1" scope="6" />
       <Binding symbol="P7Record" trigger="note" value="48" channel="1" scope="7" />
-      <Binding symbol="RestartOnce" trigger="note" value="49" channel="1" scope="7" />
-      <Binding symbol="Mute" trigger="note" value="50" channel="1" scope="7" />
+      <Binding symbol="Overdub" trigger="note" value="49" channel="1" scope="7" />
+      <Binding symbol="P7Mute" trigger="note" value="50" channel="1" scope="7" />
       <Binding symbol="Reset" trigger="note" value="51" channel="1" scope="7" />
       <Binding symbol="P7Record" trigger="note" value="56" channel="1" scope="8" />
       <Binding symbol="Overdub" trigger="note" value="57" channel="1" scope="8" />
@@ -311,6 +311,95 @@
       <Binding trigger="note" value="61" channel="7" symbol="P7Cut5" scope="8" />
       <Binding trigger="note" value="62" channel="7" symbol="P7Cut6" scope="8" />
       <Binding trigger="note" value="63" channel="7" symbol="P7Cut7" scope="8" />
+      <Binding trigger="note" value="13" channel="3" symbol="P7Slip2" scope="1" />
+      <Binding trigger="note" value="0" channel="8" symbol="RestartOnce" scope="1" />
+      <Binding trigger="note" value="8" channel="8" symbol="P7Reverse" scope="1" />
+      <Binding trigger="note" value="0" channel="9" symbol="P7Type0" scope="1" />
+      <Binding trigger="note" value="1" channel="9" symbol="P7Type1" scope="1" />
+      <Binding trigger="note" value="2" channel="9" symbol="P7Type2" scope="1" />
+      <Binding trigger="note" value="3" channel="9" symbol="P7Auto0" scope="1" />
+      <Binding trigger="note" value="4" channel="9" symbol="P7Auto1" scope="1" />
+      <Binding trigger="note" value="5" channel="9" symbol="P7Auto2" scope="1" />
+      <Binding trigger="note" value="6" channel="9" symbol="P7Auto3" scope="1" />
+      <Binding trigger="note" value="7" channel="9" symbol="P7Auto4" scope="1" />
+      <Binding trigger="note" value="29" channel="3" symbol="P7Slip2" scope="2" />
+      <Binding trigger="note" value="1" channel="8" symbol="RestartOnce" scope="2" />
+      <Binding trigger="note" value="9" channel="8" symbol="P7Reverse" scope="2" />
+      <Binding trigger="note" value="8" channel="9" symbol="P7Type0" scope="2" />
+      <Binding trigger="note" value="9" channel="9" symbol="P7Type1" scope="2" />
+      <Binding trigger="note" value="10" channel="9" symbol="P7Type2" scope="2" />
+      <Binding trigger="note" value="11" channel="9" symbol="P7Auto0" scope="2" />
+      <Binding trigger="note" value="12" channel="9" symbol="P7Auto1" scope="2" />
+      <Binding trigger="note" value="13" channel="9" symbol="P7Auto2" scope="2" />
+      <Binding trigger="note" value="14" channel="9" symbol="P7Auto3" scope="2" />
+      <Binding trigger="note" value="15" channel="9" symbol="P7Auto4" scope="2" />
+      <Binding trigger="note" value="45" channel="3" symbol="P7Slip2" scope="3" />
+      <Binding trigger="note" value="2" channel="8" symbol="RestartOnce" scope="3" />
+      <Binding trigger="note" value="10" channel="8" symbol="P7Reverse" scope="3" />
+      <Binding trigger="note" value="16" channel="9" symbol="P7Type0" scope="3" />
+      <Binding trigger="note" value="17" channel="9" symbol="P7Type1" scope="3" />
+      <Binding trigger="note" value="18" channel="9" symbol="P7Type2" scope="3" />
+      <Binding trigger="note" value="19" channel="9" symbol="P7Auto0" scope="3" />
+      <Binding trigger="note" value="20" channel="9" symbol="P7Auto1" scope="3" />
+      <Binding trigger="note" value="21" channel="9" symbol="P7Auto2" scope="3" />
+      <Binding trigger="note" value="22" channel="9" symbol="P7Auto3" scope="3" />
+      <Binding trigger="note" value="23" channel="9" symbol="P7Auto4" scope="3" />
+      <Binding trigger="note" value="61" channel="3" symbol="P7Slip2" scope="4" />
+      <Binding trigger="note" value="3" channel="8" symbol="RestartOnce" scope="4" />
+      <Binding trigger="note" value="11" channel="8" symbol="P7Reverse" scope="4" />
+      <Binding trigger="note" value="24" channel="9" symbol="P7Type0" scope="4" />
+      <Binding trigger="note" value="25" channel="9" symbol="P7Type1" scope="4" />
+      <Binding trigger="note" value="26" channel="9" symbol="P7Type2" scope="4" />
+      <Binding trigger="note" value="27" channel="9" symbol="P7Auto0" scope="4" />
+      <Binding trigger="note" value="28" channel="9" symbol="P7Auto1" scope="4" />
+      <Binding trigger="note" value="29" channel="9" symbol="P7Auto2" scope="4" />
+      <Binding trigger="note" value="30" channel="9" symbol="P7Auto3" scope="4" />
+      <Binding trigger="note" value="31" channel="9" symbol="P7Auto4" scope="4" />
+      <Binding trigger="note" value="77" channel="3" symbol="P7Slip2" scope="5" />
+      <Binding trigger="note" value="4" channel="8" symbol="RestartOnce" scope="5" />
+      <Binding trigger="note" value="12" channel="8" symbol="P7Reverse" scope="5" />
+      <Binding trigger="note" value="32" channel="9" symbol="P7Type0" scope="5" />
+      <Binding trigger="note" value="33" channel="9" symbol="P7Type1" scope="5" />
+      <Binding trigger="note" value="34" channel="9" symbol="P7Type2" scope="5" />
+      <Binding trigger="note" value="35" channel="9" symbol="P7Auto0" scope="5" />
+      <Binding trigger="note" value="36" channel="9" symbol="P7Auto1" scope="5" />
+      <Binding trigger="note" value="37" channel="9" symbol="P7Auto2" scope="5" />
+      <Binding trigger="note" value="38" channel="9" symbol="P7Auto3" scope="5" />
+      <Binding trigger="note" value="39" channel="9" symbol="P7Auto4" scope="5" />
+      <Binding trigger="note" value="93" channel="3" symbol="P7Slip2" scope="6" />
+      <Binding trigger="note" value="5" channel="8" symbol="RestartOnce" scope="6" />
+      <Binding trigger="note" value="13" channel="8" symbol="P7Reverse" scope="6" />
+      <Binding trigger="note" value="40" channel="9" symbol="P7Type0" scope="6" />
+      <Binding trigger="note" value="41" channel="9" symbol="P7Type1" scope="6" />
+      <Binding trigger="note" value="42" channel="9" symbol="P7Type2" scope="6" />
+      <Binding trigger="note" value="43" channel="9" symbol="P7Auto0" scope="6" />
+      <Binding trigger="note" value="44" channel="9" symbol="P7Auto1" scope="6" />
+      <Binding trigger="note" value="45" channel="9" symbol="P7Auto2" scope="6" />
+      <Binding trigger="note" value="46" channel="9" symbol="P7Auto3" scope="6" />
+      <Binding trigger="note" value="47" channel="9" symbol="P7Auto4" scope="6" />
+      <Binding trigger="note" value="109" channel="3" symbol="P7Slip2" scope="7" />
+      <Binding trigger="note" value="6" channel="8" symbol="RestartOnce" scope="7" />
+      <Binding trigger="note" value="14" channel="8" symbol="P7Reverse" scope="7" />
+      <Binding trigger="note" value="48" channel="9" symbol="P7Type0" scope="7" />
+      <Binding trigger="note" value="49" channel="9" symbol="P7Type1" scope="7" />
+      <Binding trigger="note" value="50" channel="9" symbol="P7Type2" scope="7" />
+      <Binding trigger="note" value="51" channel="9" symbol="P7Auto0" scope="7" />
+      <Binding trigger="note" value="52" channel="9" symbol="P7Auto1" scope="7" />
+      <Binding trigger="note" value="53" channel="9" symbol="P7Auto2" scope="7" />
+      <Binding trigger="note" value="54" channel="9" symbol="P7Auto3" scope="7" />
+      <Binding trigger="note" value="55" channel="9" symbol="P7Auto4" scope="7" />
+      <Binding trigger="note" value="125" channel="3" symbol="P7Slip2" scope="8" />
+      <Binding trigger="note" value="7" channel="8" symbol="RestartOnce" scope="8" />
+      <Binding trigger="note" value="15" channel="8" symbol="P7Reverse" scope="8" />
+      <Binding trigger="note" value="56" channel="9" symbol="P7Type0" scope="8" />
+      <Binding trigger="note" value="57" channel="9" symbol="P7Type1" scope="8" />
+      <Binding trigger="note" value="58" channel="9" symbol="P7Type2" scope="8" />
+      <Binding trigger="note" value="59" channel="9" symbol="P7Auto0" scope="8" />
+      <Binding trigger="note" value="60" channel="9" symbol="P7Auto1" scope="8" />
+      <Binding trigger="note" value="61" channel="9" symbol="P7Auto2" scope="8" />
+      <Binding trigger="note" value="62" channel="9" symbol="P7Auto3" scope="8" />
+      <Binding trigger="note" value="63" channel="9" symbol="P7Auto4" scope="8" />
+      <Binding symbol="P7Tempo100" trigger="key" value="89" />
     </BindingSet>
   </BindingSets>
   <GroupDefinitions>
