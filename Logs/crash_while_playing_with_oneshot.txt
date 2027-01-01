@@ -1,0 +1,177 @@
+first line in here is line 1560 (not sending all of it)
+
+301 22203: E: Mute(MuteOn) 22272
+301 22272: Loop: Set mode mute
+101 19712: Function RestartOnce down
+101 19712: EventManager: Add pending event Switch(RestartOnce) 0
+101 19712: Confirm: Switch at 19712 quantized from 19968
+101 19712: EventManager: Add event JumpPlay( ) 19712
+101 19712: EventManager: Jump frame 19712 latency loss 512
+101 19712: Loop: Switch latency loss 512
+101 19712: E: JumpPlay 19712
+101 19712: Loop: Jump forcing mute off
+101 19712: Loop: Playback jumping from 20224 to frame 512 of layer 17 latency loss 512
+101 19712: E: Switch(RestartOnce) 19712
+101 19712: Loop: Set mode play
+101 0: EventManager: Add event Validate( ) 0
+101 0: EventManager: Add event Mute(MuteOn) 32000
+101 0: EventManager: Add event JumpPlay( ) 31488
+101 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 19712
+101 0: E: Validate 0
+101 42: Layer: Starting play fade in at 512
+201 22272: Function RestartOnce down
+201 22272: EventManager: Add pending event Switch(RestartOnce) 0
+201 22272: Confirm: Switch at 22272 quantized from 22528
+201 22272: EventManager: Add event JumpPlay( ) 22272
+201 22272: EventManager: Jump frame 22272 latency loss 512
+201 22272: Loop: Switch latency loss 512
+201 22272: E: JumpPlay 22272
+201 22272: Loop: Jump forcing mute off
+201 22272: Loop: Playback jumping from 22784 to frame 512 of layer 15 latency loss 512
+201 22272: E: Switch(RestartOnce) 22272
+201 22272: Loop: Set mode play
+201 0: EventManager: Add event Validate( ) 0
+201 0: EventManager: Add event Mute(MuteOn) 25856
+201 0: EventManager: Add event JumpPlay( ) 25344
+201 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 22272
+201 0: E: Validate 0
+201 162: Layer: Starting play fade in at 512
+101 31400: E: JumpPlay 31488
+101 31488: Loop: Jump forcing mute on
+101 31488: Loop: Playback jumping from 32000 to frame 0 of layer 17 latency loss 0
+101 31950: E: Mute(MuteOn) 32000
+101 32000: Loop: Set mode mute
+201 25286: E: JumpPlay 25344
+201 25344: Loop: Jump forcing mute on
+201 25344: Loop: Playback jumping from 25856 to frame 0 of layer 15 latency loss 0
+201 25836: E: Mute(MuteOn) 25856
+201 25856: Loop: Set mode mute
+101 13056: Function RestartOnce down
+101 13056: EventManager: Add pending event Switch(RestartOnce) 0
+101 13056: Confirm: Switch at 13056 quantized from 13312
+101 13056: EventManager: Add event JumpPlay( ) 13056
+101 13056: EventManager: Jump frame 13056 latency loss 512
+101 13056: Loop: Switch latency loss 512
+101 13056: E: JumpPlay 13056
+101 13056: Loop: Jump forcing mute off
+101 13056: Loop: Playback jumping from 13568 to frame 512 of layer 17 latency loss 512
+101 13056: E: Switch(RestartOnce) 13056
+101 13056: Loop: Set mode play
+101 0: EventManager: Add event Validate( ) 0
+101 0: EventManager: Add event Mute(MuteOn) 32000
+101 0: EventManager: Add event JumpPlay( ) 31488
+101 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 13056
+101 0: E: Validate 0
+101 98: Layer: Starting play fade in at 512
+301 13824: Function RestartOnce down
+301 13824: EventManager: Add pending event Switch(RestartOnce) 0
+301 13824: Confirm: Switch at 13824 quantized from 14080
+301 13824: EventManager: Add event JumpPlay( ) 13824
+301 13824: EventManager: Jump frame 13824 latency loss 512
+301 13824: Loop: Switch latency loss 512
+301 13824: E: JumpPlay 13824
+301 13824: Loop: Jump forcing mute off
+301 13824: Loop: Playback jumping from 14336 to frame 512 of layer 13 latency loss 512
+301 13824: E: Switch(RestartOnce) 13824
+301 13824: Loop: Set mode play
+301 0: EventManager: Add event Validate( ) 0
+301 0: EventManager: Add event Mute(MuteOn) 22272
+301 0: EventManager: Add event JumpPlay( ) 21760
+301 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 13824
+301 0: E: Validate 0
+301 62: Layer: Starting play fade in at 512
+201 256: Function RestartOnce down
+201 256: EventManager: Add pending event Switch(RestartOnce) 0
+201 256: Confirm: Switch at 256 quantized from 512
+201 256: EventManager: Add event JumpPlay( ) 256
+201 256: EventManager: Jump frame 256 latency loss 512
+201 256: Loop: Switch latency loss 512
+201 256: E: JumpPlay 256
+201 256: Loop: Jump forcing mute off
+201 256: Loop: Playback jumping from 768 to frame 512 of layer 15 latency loss 512
+201 256: E: Switch(RestartOnce) 256
+201 256: Loop: Set mode play
+201 0: EventManager: Add event Validate( ) 0
+201 0: EventManager: Add event Mute(MuteOn) 25856
+201 0: EventManager: Add event JumpPlay( ) 25344
+201 0: Loop: Switching to loop 1
+Remove event JumpPlay( ) 256
+201 0: E: Validate 0
+201 91: Layer: Starting play fade in at 512
+101 31456: E: JumpPlay 31488
+101 31488: Loop: Jump forcing mute on
+101 31488: Loop: Playback jumping from 32000 to frame 0 of layer 17 latency loss 0
+101 31823: E: Mute(MuteOn) 32000
+101 32000: Loop: Set mode mute
+301 21701: E: JumpPlay 21760
+301 21760: Loop: Jump forcing mute on
+301 21760: Loop: Playback jumping from 22272 to frame 0 of layer 13 latency loss 0
+301 22251: E: Mute(MuteOn) 22272
+301 22272: Loop: Set mode mute
+301 2304: Function Move down
+301 2304: EventManager: Add event Move(Move) 2560
+301 2304: EventManager: Add event JumpPlay( ) 2304
+301 2304: EventManager: Jump frame 2560 latency loss 256
+301 2304: E: JumpPlay 2304
+301 2304: Loop: Playback jumping from 2816 to frame 256 of layer 13 latency loss 256
+301 2547: E: Move(Move) 2560
+201 25215: E: JumpPlay 25344
+201 25344: Loop: Jump forcing mute on
+201 25344: Loop: Playback jumping from 25856 to frame 0 of layer 15 latency loss 0
+201 25765: E: Mute(MuteOn) 25856
+201 25856: Loop: Set mode mute
+301 2048: Function Reset down
+301 2048: Loop: Set mode reset
+201 6400: Function Reset down
+201 6400: Loop: Set mode reset
+201 -256: Function Record down
+201 -256: EventManager: Add event Record(Record) 0
+201 -256: Loop: Set mode play
+201 -9: E: Record(Record) 0
+201 0: Loop: Set mode record
+201 0: Layer: Starting record fade in
+201 22016: Function Record down
+201 22016: Loop: prepareLoop: loop frames 22272 remaining 256
+201 22016: Layer: pending frames 256
+201 22016: Sync: Scheduled RecordStop at 22272
+201 22016: EventManager: Add event RecordStop(Record) 22272
+LogicalTrack::mslWait last
+  amount 0 number 0 repeats 0
+TrackManager: MslWait scheduled at frame 22272
+201 22180: Layer: Starting play fade in at 256
+ERROR: MslPools: Lingering child result in pooled stack
+ERROR: MslPools: Lingering child result in pooled stack
+ERROR: MslPools: Lingering child result in pooled stack
+201 22180: E: RecordStop(Record) 22272
+201 22272: Loop: shift: playing 19, new record layer 20
+201 0: Loop: Set mode play
+ERROR: MslSymbol::assembleExternalArguments: Not enough arguments in external function call
+ERROR: MslSymbol::assembleExternalArguments: Not enough arguments in external function call
+ERROR: MslSymbol::assembleExternalArguments: Not enough arguments in external function call
+ERROR: MslSymbol::assembleExternalArguments: Not enough arguments in external function call
+ERROR: MidiOut: No function arguments
+ERROR: MslSession: Error calling external function
+201 0: Layer: Applying fade out before frame 22272
+201 20992: Function Move down
+201 20992: EventManager: Add event Move(Move) 21248
+201 20992: EventManager: Add event JumpPlay( ) 20992
+201 20992: EventManager: Jump frame 21248 latency loss 256
+201 20992: E: JumpPlay 20992
+201 20992: Loop: Playback jumping from 21504 to frame 256 of layer 19 latency loss 256
+201 20998: Layer: Capture fade tail, 128 frames at 21504
+201 20998: Layer: Starting play fade in at 256
+201 21181: E: Move(Move) 21248
+201 12800: Function Reset down
+201 12800: Layer: Capture fade tail, 128 frames at 13312
+201 12800: Loop: Set mode reset
+ERROR: MslSession: Reference to unresolved symbol loose
+ERROR: MslSession: Reference to unresolved symbol f
+ERROR: MslPools: Lingering bindings in pooled stack
+ERROR: MslSession: Reference to unresolved symbol loose
+ERROR: MslSession: Missing arguments
+ERROR: MslSession: Missing operand
+ERROR: MslSession: Missing operand

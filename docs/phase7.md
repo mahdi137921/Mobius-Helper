@@ -47,13 +47,44 @@ Status: `PROJECT.md`.
 | Play | Reverse | Off, On | Purple | Needs a loop |
 | Record | Auto record | Off, 1-4 | Red | |
 | Record | Start | Beat, Bar | Orange | First loop ignores it |
-| Record | Length | Auto, 1/8 ... 64 | Value colour | Not with auto record |
+| Record | Length | Auto, 1/8 ... 32 | Value colour | Not with auto record |
 | Time | Grid | Loop, Off, Subcycle, Cycle | Value colour | Overdub only |
 | Time | Sync | Grid, Free (track 8: Free) | Green | Empty track only |
 
 ## SuperConfig (7ak)
-Settings 1-10, shown on the top LEDs from the left: Hold, Super hold, Config
-hold, Idle, Press, Release, Knob deadzone, Brightness, Idle brightness, Intro.
+| Top LED | Setting | Range | Default |
+|---|---|---|---|
+| 1 | Hold time | 0.3 to 10 s | 1 s |
+| 2 | Super hold time | 0.5 to 10 s | 2 s |
+| 3 | SuperConfig hold time | 1 to 10 s | 3 s |
+| 4 | Idle after | 0 (never) to 60 min, 15 s steps | 60 s |
+| 5 | Stick press | 30 to 100 | 75 |
+| 6 | Stick release | 1 to 29 | 25 |
+| 7 | Knob deadzone | 0 to 100 | 10 |
+| 8 | Brightness | 10 to 100 | 100 |
+| 9 | Idle brightness | 0 to 100 | 10 |
+| 10 | Intro animation | Off, On | On |
+| 11 | Knob pickup | Off, On | off |
+| 12 | Ring ease | Off, low, mid, high | off |
+| 13 | Ring Tempo flash | Off, On | off |
+| 14 | Stick Tempo flash | Off, On | On |
+
+
+**A single push:** 
+  on any of the Big sticks (Input/TrackBus) leaves SuperConfig mode.
+  on 1-8 track sticks leaves the Config mode of that track.
+  on the Mic stick leaves the Mic Config mode.
+  on the TrackBus stick leaves the TrackBus Config mode.
+
+We have a `Last_Edited_Config`, and a `Default` for each parameter.
+Additionally, we have a `Last_Edited_Live` for each parameter (Only in Mic and TrackBus)
+**Entering config mode:** writes all current values to the last_edited_Live_Value.
+**Leaving config mode (Only in TrackBus and Mic Config):** writes all Current values to the last_edited_Config_Value 
+**Holding Right (config mode):** writes the last_edited_Live_Value to the current selected parameter.
+**Holding Right (normal mode) (Only in TrackBus and Mic Config):** writes the last_edited_Config_Value to the current selected parameter.
+
+and saves the last_edited_in_config value of all parameters (going back to config writes the same value onto last edited) of that segment (Tracks,Mic,TrackBoss (Not for others)). No idle dim while playing/.
+Bus Level is FL insert 15 (Track Out).
 
 ## Track bus (7ak)
 After record (play / overdub first, followers only), Free Start, Ghost record,

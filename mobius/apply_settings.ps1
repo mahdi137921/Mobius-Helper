@@ -129,10 +129,11 @@ for ($n = 0; $n -le 10; $n++) { $settings["P7Len$n"] = "slipTime = $n" }
 $settings["P7Slip0"] = 'recordStart = "recordUnit"'
 $settings["P7Slip1"] = 'recordStart = "leaderSubcycle"'
 $settings["P7Slip2"] = 'recordStart = "bar"'
-$settings["P7Type0"] = "speedStepRange = 1`nmasterAcceptance = `"default`"`nleaderAcceptance = `"default`""
+$settings["P7Type0"] = "speedStepRange = 1`nmasterAcceptance = `"accept`"`nleaderAcceptance = `"accept`""
 $settings["P7Type1"] = "speedStepRange = 2`nrecordUnit = `"none`"`nmasterAcceptance = `"never`"`nleaderAcceptance = `"never`""
 $settings["P7Type2"] = "speedStepRange = 3`nrecordUnit = `"none`"`nmasterAcceptance = `"never`"`nleaderAcceptance = `"never`"`nquantize = `"off`""
-for ($n = 0; $n -le 4; $n++) { $settings["P7Auto$n"] = "recordThreshold = $n" }
+for ($n = 0; $n -le 4; $n++) { $settings["P7Auto$n"] = "recordThreshold = `"$n`"" }
+$settings["P7Again"] = "Move(0)"   # a playing one-shot starts over
 $settings["P7Tempo100"] = "transportTempo = 100"   # probe for the next phase (Y key)
 $settings["P7Then0"] = "windowSlideAmount = 1"   # after a stop: play
 $settings["P7Then1"] = "windowSlideAmount = 2"   # after a stop: overdub
@@ -146,6 +147,7 @@ for ($t = 0; $t -lt 8; $t++) {
   Set-Binding ($t * 16 + 13) "P7Slip2" ($t + 1) 3
   Set-Binding $t "RestartOnce" ($t + 1) 8
   Set-Binding ($t + 8) "P7Reverse" ($t + 1) 8
+  Set-Binding ($t + 16) "P7Again" ($t + 1) 8
   for ($n = 0; $n -le 2; $n++) { Set-Binding ($t * 8 + $n) "P7Type$n" ($t + 1) 9 }
   for ($n = 0; $n -le 4; $n++) { Set-Binding ($t * 8 + 3 + $n) "P7Auto$n" ($t + 1) 9 }
   for ($q = 0; $q -lt 4; $q++) { Set-Binding ($t * 4 + $q) "P7Q$q" ($t + 1) 4 }

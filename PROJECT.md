@@ -1,6 +1,6 @@
 # DIY RC-505-style looper controller
 
-State as of 1 January 2027. Mobius **build 47**, phase **7ak** (not tested yet).
+State as of 1 January 2027. Mobius **build 47**, phase **7al** (not tested yet).
 Read this whole file and `docs/phase7.md` before changing anything.
 
 ## 1. Goal
@@ -63,7 +63,7 @@ Live Mobius folder: `%LOCALAPPDATA%\Circular Labs\Mobius`.
 ### Not built
 - Set tempo, tap, tempo source (waiting for the `Y` key probe).
 - Action grid in bars (grid is Off / Subcycle / Cycle / Loop).
-- Length rounding modes, knob pickup, ring ease, stick flash.
+- Length rounding modes.
 - Effect presets, parameter colours, force snap, move mode, bus compressor.
 
 ### Known problems
@@ -97,9 +97,9 @@ Ring order: lower left, top left, top right, lower right.
 | To Mobius | 4 | Note (track-1)*4 + grid: off, subcycle, cycle, loop |
 | To Mobius | 6 | Note (track-1)*2 + after record stop: play, overdub |
 | To Mobius | 7 | Note (track-1)*8 + halve level |
-| To Mobius | 8 | Notes 0-7 RestartOnce, 8-15 Reverse |
+| To Mobius | 8 | Notes 0-7 RestartOnce, 8-15 Reverse, 16-23 restart a playing one-shot |
 | To Mobius | 9 | Note (track-1)*8 + n: 0-2 type (Grid, Free, One-shot), 3-7 auto record 0-4 |
-| To FL | 2 | CC 20-21 big knobs, 22-27 sends, 28-35 faders, 50-57 FX, 60-65 / 70-75 big sticks, 80/81 tempo, 82 restart, 83 ghost, 84 bus level, 85 metronome |
+| To FL | 2 | CC 20-21 big knobs, 22-27 sends, 28-35 faders, 50-57 FX, 60-65 / 70-75 big sticks, 80/81 tempo, 82 restart, 83 ghost, 84 bus level, 85 metronome, 86 knob pickup |
 | From Mobius | 16 | CC 1-8 state, 11-18 position, 19/20 tempo, 21 downbeat, 71-78 script done |
 | From FL | - | MIDI clock |
 | FL to Mobius | 5 | Note 60 every 0.1 s runs SimFeedback (channel "Mobius Trigger", port 10) |

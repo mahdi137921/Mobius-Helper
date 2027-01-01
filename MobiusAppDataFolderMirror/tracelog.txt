@@ -1,14 +1,14 @@
   sessions: 1 4 4 1
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
-*** 1 Jan 2027 3:10:11am ***
+*** 1 Jan 2027 5:01:13am ***
 Supervisor: Beginning Plugin Initialization
 Supervisor: Host FruityLoops
 Supervisor: Plugin type VST3
 Supervisor: Root path C:\Users\Crysys\AppData\Local\Circular Labs\Mobius
 Supervisor: OS Computer name Crysys-PC
 Supervisor: Simplfied Computer name Crysys-PC
-Supervisor: meter Start elapsed 2
+Supervisor: meter Start elapsed 3
 Symbolizer: Reading symbol file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\symbols.xml
 Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\system.xml
 Reading configuration file C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\uiconfig.xml
@@ -36,7 +36,7 @@ Transport: Optimizing for same tempo
 Transport: Optimizing for same tempo
 Transport: Sending Stop during session load
 MobiusShell::installScripts
-Supervisor: meter Mobius elapsed 24
+Supervisor: meter Mobius elapsed 26
 Supervisor: meter Maintenance Thread elapsed 0
 Supervisor: meter Devices elapsed 0
 Supervisor: meter Display Update elapsed 0
@@ -77,8 +77,18 @@ MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Cu
 MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Th
-Supervisor: meter Parameters elapsed 27
-Supervisor: Total startup time 70
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Te
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Au
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Au
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Sl
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Ty
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Ty
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Au
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Au
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Ty
+MslEnvironment: Unit install C:\Users\Crysys\AppData\Local\Circular Labs\Mobius\scripts\P7Au
+Supervisor: meter Parameters elapsed 34
+Supervisor: Total startup time 80
 TaskMaster: Task ran to completion without suspending SnapshotStartup
 Supervisor::start finished
 Plugin busses at construction
@@ -94,8 +104,8 @@ Supervisor::getPluginEditorComponent
 Plugin busses at first block
 MobiusKernel: Changing block size from 0 to 256
 HostAnalyzer: Time signature 4 / 4
-HostAnalyzer: New host tempo 127.599998
-HostAnalyzer: Changing unit length 20736
+HostAnalyzer: New host tempo 150.300003
+HostAnalyzer: Changing unit length 17604
 Transport: Optimizing for same tempo
 Transport: Sending Stop during session load
 MidiAnalyzer: Unlocking on globalReset
@@ -109,35 +119,95 @@ MidiAnalyzer: Unlocking on globalReset
 801 0: Track::reset
 MobiusPluginAudioProcessor::reset
 MobiusPluginAudioProcessor::reset
+ERROR: ScriptAdapter: MSL assigning enumerated parameter with a number: recordThreshold
+ERROR: ScriptAdapter: MSL assigning enumerated parameter with a number: recordThreshold
+ERROR: ScriptAdapter: MSL assigning enumerated parameter with a number: recordThreshold
+ERROR: ScriptAdapter: MSL assigning enumerated parameter with a number: recordThreshold
+ERROR: ScriptAdapter: MSL assigning enumerated parameter with a number: recordThreshold
+ERROR: ScriptAdapter: MSL assigning enumerated parameter with a number: recordThreshold
+ERROR: ScriptAdapter: MSL assigning enumerated parameter with a number: recordThreshold
+ERROR: ScriptAdapter: MSL assigning enumerated parameter with a number: recordThreshold
 101 -256: Function Record down
 101 -256: EventManager: Add event Record(Record) 0
 101 -256: Loop: Set mode play
-101 -31: E: Record(Record) 0
+101 -3: E: Record(Record) 0
 101 0: Loop: Set mode record
 101 0: Layer: Starting record fade in
-101 76288: Function Record down
-101 76288: Loop: prepareLoop: loop frames 76544 remaining 256
-101 76288: Layer: pending frames 256
-101 76288: Sync: Scheduled RecordStop at 76544
-101 76288: EventManager: Add event RecordStop(Record) 76544
+101 28928: Function Record down
+101 28928: Loop: prepareLoop: loop frames 29184 remaining 256
+101 28928: Layer: pending frames 256
+101 28928: Sync: Scheduled RecordStop at 29184
+101 28928: EventManager: Add event RecordStop(Record) 29184
 LogicalTrack::mslWait last
   amount 0 number 0 repeats 0
-TrackManager: MslWait scheduled at frame 76544
-101 76436: Layer: Starting play fade in at 256
-101 76436: E: RecordStop(Record) 76544
-101 76544: Loop: shift: playing 0, new record layer 1
+TrackManager: MslWait scheduled at frame 29184
+101 28972: Layer: Starting play fade in at 256
+101 29155: E: RecordStop(Record) 29184
+101 29184: Loop: shift: playing 0, new record layer 1
 101 0: Loop: Set mode play
 Transport: Connecting to 1
 Transport: Changing clock tempo
-101 0: Layer: Applying fade out before frame 76544
-MobiusPluginAudioProcessor::reset
+101 0: Layer: Applying fade out before frame 29184
 MobiusPluginAudioProcessor::reset
 HostAnalyzer: Start
-HostAnalyzer: New host tempo 138.199997
-HostAnalyzer: Changing unit length 19146
+HostAnalyzer: New host tempo 90.599998
+HostAnalyzer: Changing unit length 29206
 ERROR: HostAnalyzer: Possible host loop of 1 beat or less
+101 18688: Function Reset down
+101 18688: Layer: Capture fade tail, 128 frames at 19200
+101 18688: Loop: Set mode reset
+Transport: Disconnecting from 1
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -237
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -240
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -242
+Transport: Changing clock tempo
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -245
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -248
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -251
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -254
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -256
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -259
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -262
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -265
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -268
+ERROR: HostAnalyzer: Transport loop detected
+ERROR: HostAnalyzer: Adjusting startPpq forward
+SyncMaster: Host drift -270
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -273
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -276
+ERROR: HostAnalyzer: Adjusting startPpq backward
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -279
 MobiusPluginAudioProcessorEditor: Destructing
 Supervisor::closePluginEditor
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -282
+ERROR: HostAnalyzer: Transport loop detected
+SyncMaster: Host drift -285
 HostAnalyzer: Stop
 MobiusPluginAudioProcessor::reset
 MobiusPluginAudioProcessor::reset
@@ -151,7 +221,7 @@ AudioStream: Ending audio callback statistics:
   releaseResources 3
 Supervisor: Stopping Mobius engine
 MobiusShell: Destructing
-AudioPool: 4 buffers allocated, 0 in the pool, 4 in use
+AudioPool: 2 buffers allocated, 2 in the pool, 0 in use
 MobiusKernel: Destructing
 Mobius: Destructing
 EventPool: 1 allocated, 1 in the pool, 0 in use
@@ -164,14 +234,14 @@ ObjectPool MidiSequence: Created 20 Pool 20 Min 20 Extensions 0 Size 96
 ObjectPool MidiEvent: Created 20 Pool 20 Min 18 Extensions 0 Size 104
 ObjectPool Notification: Created 20 Pool 20 Min 20 Extensions 0 Size 64
 ObjectPool ActionArgument: Created 20 Pool 20 Min 20 Extensions 0 Size 368
-ObjectPool UIAction: Created 20 Pool 20 Min 16 Extensions 0 Size 728
+ObjectPool UIAction: Created 20 Pool 20 Min 17 Extensions 0 Size 728
 AudioPool: Destructing
 KernelCommunicator: statistics
   Created 20 available 0
-  min pool 16
+  min pool 17
   max shell 0
-  max kernel 4
-Total shell sends 9
+  max kernel 3
+Total shell sends 84
 Total kernel sends 0
 Supervisor: Shutdown finished
 MslEnvironment: destructing
@@ -186,11 +256,11 @@ MslPools: object sizes
   MslStack: 152
   MslSession: 288
 MslPools: created/requested/returned/deleted/pooled
-  values: 50 11686 11686 50
+  values: 51 111837 111837 51
   errors: 0 0 0 0
   results: 1 2 2 1
-  bindings: 24 410 410 24
-  stacks: 28 20508 20508 28
-  sessions: 2 59 59 2
+  bindings: 25 3980 3980 25
+  stacks: 29 198990 198989 28
+  sessions: 2 577 577 2
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48
 MslObjectPool MslObject: Created 20 Pool 20 Min 20 Extensions 0 Size 48

@@ -400,6 +400,14 @@
       <Binding trigger="note" value="62" channel="9" symbol="P7Auto3" scope="8" />
       <Binding trigger="note" value="63" channel="9" symbol="P7Auto4" scope="8" />
       <Binding symbol="P7Tempo100" trigger="key" value="89" />
+      <Binding trigger="note" value="16" channel="8" symbol="P7Again" scope="1" />
+      <Binding trigger="note" value="17" channel="8" symbol="P7Again" scope="2" />
+      <Binding trigger="note" value="18" channel="8" symbol="P7Again" scope="3" />
+      <Binding trigger="note" value="19" channel="8" symbol="P7Again" scope="4" />
+      <Binding trigger="note" value="20" channel="8" symbol="P7Again" scope="5" />
+      <Binding trigger="note" value="21" channel="8" symbol="P7Again" scope="6" />
+      <Binding trigger="note" value="22" channel="8" symbol="P7Again" scope="7" />
+      <Binding trigger="note" value="23" channel="8" symbol="P7Again" scope="8" />
     </BindingSet>
   </BindingSets>
   <GroupDefinitions>

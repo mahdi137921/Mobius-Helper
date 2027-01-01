@@ -6,7 +6,7 @@ struct Stick { Axis up; Axis right; byte push; };  // push = bit number
 struct Pot { byte ch; int minRaw; int maxRaw; };
 
 // Tracks 1-8, mic stick, track stick
-const Stick STICKS[10] = {
+const Stick STICKS[10] PROGMEM = {
   {{14, 502, 0}, {15, 518, 0}, 9},
   {{12, 526, 0}, {13, 526, 0}, 8},
   {{10, 483, 0}, {11, 508, 0}, 7},
@@ -20,7 +20,7 @@ const Stick STICKS[10] = {
 };
 
 // CC 20-35: big knobs, mic sends, track sends, sliders 1-8
-const Pot POTS[16] = {
+const Pot POTS[16] PROGMEM = {
   {20, 1022, 0}, {27, 1023, 0},
   {21, 1023, 0}, {22, 1023, 0}, {23, 1023, 0},
   {24, 1023, 0}, {25, 1023, 0}, {26, 1023, 0},

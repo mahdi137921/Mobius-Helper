@@ -14,12 +14,13 @@ uint16_t pushBits;
 
 // ---------- SuperConfig settings (EEPROM 64+) ----------
 // hold, super hold, config hold (x0.1 s), idle (x15 s), press %, release %,
-// knob deadzone, brightness %, idle brightness %, intro
-enum { S_HOLD, S_SUPER, S_CHOLD, S_IDLE, S_PRESS, S_RELEASE, S_DEAD, S_BRIGHT, S_DIM, S_INTRO, S_COUNT };
-const byte S_MIN[S_COUNT]  = {3, 5, 10, 0, 30, 1, 0, 10, 0, 0};
-const byte S_MAX[S_COUNT]  = {100, 100, 100, 240, 100, 29, 100, 100, 100, 1};
-const byte S_STEP[S_COUNT] = {1, 1, 1, 1, 5, 1, 5, 5, 5, 1};
-const byte S_DEF[S_COUNT]  = {10, 20, 30, 4, 75, 25, 10, 100, 10, 1};
+// knob deadzone, brightness %, idle brightness %, intro, knob pickup, ring ease, stick flash
+enum { S_HOLD, S_SUPER, S_CHOLD, S_IDLE, S_PRESS, S_RELEASE, S_DEAD, S_BRIGHT, S_DIM, S_INTRO,
+       S_PICK, S_EASE, S_SFLASH, S_COUNT };
+const byte S_MIN[S_COUNT]  = {3, 5, 10, 0, 30, 1, 0, 10, 0, 0, 0, 0, 0};
+const byte S_MAX[S_COUNT]  = {100, 100, 100, 240, 100, 29, 100, 100, 100, 1, 1, 3, 1};
+const byte S_STEP[S_COUNT] = {1, 1, 1, 1, 5, 1, 5, 5, 5, 1, 1, 1, 1};
+const byte S_DEF[S_COUNT]  = {10, 20, 30, 4, 75, 25, 10, 100, 10, 1, 0, 1, 0};
 byte sv[S_COUNT], superBefore[S_COUNT];
 bool superOn;
 byte superSel;
@@ -35,7 +36,7 @@ bool fxConfig[2];
 
 // ---------- per track settings ----------
 const byte K_GRID = 0, K_FREE = 1, K_SHOT = 2;
-const byte LEN_MAX = 10;  // 0 Auto, 1 = 1/8 bar ... 10 = 64 bars
+const byte LEN_MAX = 9;  // 0 Auto, 1 = 1/8 bar ... 9 = 32 bars
 byte ttype[8], autoRec[8], startBar[8], grid[8], lenSel[8];
 bool rev[8];
 
@@ -54,7 +55,8 @@ bool thenSent[8];
 // ---------- track bus ----------
 enum { B_AFTER, B_FREE, B_GHOST, B_METRO, B_LEVEL, B_FXQ, B_COUNT };
 byte bus[B_COUNT] = {0, 0, 0, 0, 102, 0};  // level 102 = 0 dB
-byte busParam;
+byte busParam, busBefore[B_COUNT];
+byte beatNo;  // 0 = first beat of the bar
 bool metroTouched, levelTouched;
 byte dubQ = 3;  // last grid set for all tracks: 0 off, 1 subcycle, 2 cycle, 3 loop
 
@@ -144,6 +146,12 @@ bool gridLoops() {  // a loop on a Grid track means there is a tempo
   return false;
 }
 
+bool playing() {  // anything sounding or recording (muted loops do not count)
+  for (byte t = 0; t < 8; t++)
+    if (mode[t] != M_EMPTY && mode[t] != M_MUTE) return true;
+  return false;
+}
+
 byte startWanted(byte i) {  // 11 record unit, 12 free start, 13 bar
   if (ttype[i] != K_GRID || !gridLoops()) return 11;
   if (bus[B_FREE]) return 12;
@@ -184,6 +192,7 @@ void resync() {  // Mobius has just started to report
   sendCC(83, bus[B_GHOST] ? 127 : 0);
   if (metroTouched) sendCC(85, bus[B_METRO] ? 127 : 0);
   if (levelTouched) sendCC(84, bus[B_LEVEL]);
+  sendCC(86, sv[S_PICK] ? 127 : 0);
 }
 
 // ---------- MIDI in ----------
@@ -237,7 +246,7 @@ void readMidi() {
     if (!p.header) return;
     midiIn++;
     uint32_t now = millis();
-    if (p.byte1 == 0xFA) ticks = 0;
+    if (p.byte1 == 0xFA) { ticks = 0; beatNo = 3; }
     else if (p.byte1 == 0xF8) {
       if (now - lastTick < 5) continue;  // duplicate tick
       if (now - lastTick > 500) ticks = 0;
@@ -246,6 +255,7 @@ void readMidi() {
         uint32_t d = now - beatAt;
         if (d > 200 && d < 2000) beatMs = d;
         beatAt = now;
+        beatNo = (beatNo + 1) % 4;
       }
       ticks = (ticks + 1) % 24;
     } else if (p.byte1 == 0xBF) {  // channel 16
@@ -333,7 +343,7 @@ byte stored(int at, byte lo, byte hi, byte def) {
 void loadSettings() {
   dubQ = stored(13, 0, 3, 3);
   for (byte i = 0; i < 8; i++) {
-    lenSel[i] = stored(4 + i, 0, LEN_MAX, 0);
+    lenSel[i] = min(stored(4 + i, 0, 10, 0), LEN_MAX);  // an old 64 becomes 32
     ttype[i] = stored(16 + i, 0, 2, i == 6 ? K_SHOT : i == 7 ? K_FREE : K_GRID);
     autoRec[i] = stored(24 + i, 0, 4, 0);
     startBar[i] = stored(32 + i, 0, 1, 0);
@@ -397,7 +407,6 @@ void toggleConfig() {
   if (!cfgOn) return;
   for (byte i = 0; i < 8; i++)
     for (byte p = 0; p < P_COUNT; p++) cfgBefore[i][p] = getP(i, p);
-  cfgParam = 0;
   paramAt = millis();
 }
 
@@ -416,7 +425,8 @@ void configAction(byte i, byte d, bool hold) {
   bool right = d == D_RIGHT;
   byte v = getP(i, cfgParam);
   if (hold) v = right ? cfgBefore[i][cfgParam] : defP(i, cfgParam);
-  else v = (v + (right ? 1 : P_MAX[cfgParam])) % (P_MAX[cfgParam] + 1);
+  else if (right) { if (v < P_MAX[cfgParam]) v++; }  // values stop at both ends
+  else if (v) v--;
   if (!setP(i, cfgParam, v)) flash(i, CRGB(255, 0, 0), F_TWICE);
 }
 
@@ -456,7 +466,9 @@ void trackUp(byte i) {
       pend(i, thenDub[i] ? CRGB(255, 190, 0) : CRGB(0, 255, 70), true);
     }
   } else if (shot && !record) {
-    sendNote(7, i);  // RestartOnce: play once from the start
+    // muted: RestartOnce. Already playing: only jump to the start (P7Again),
+    // because a second RestartOnce logs event errors in Mobius
+    sendNote(7, m == M_PLAY ? 16 + i : i);
   } else {
     if (!record && (m == M_PLAY || m == M_DUB)) {
       if (pendAt[i] && pendMode[i]) pendAt[i] = 0;  // second press cancels
@@ -516,10 +528,15 @@ void allTracks(bool start) {
   }
 }
 
-void busChange(bool up) {
-  int v = bus[busParam];
-  if (busParam == B_LEVEL) v = constrain(v + (up ? 3 : -3), 0, 127);
-  else v = up;
+// with pickup on, a knob must reach or pass the current value first
+bool pickup(int from, int to, int cur, byte slack) {
+  return !sv[S_PICK] || abs(to - cur) <= slack || (long)(from - cur) * (to - cur) <= 0;
+}
+
+void busSet(int v) {
+  if (busParam == B_LEVEL) v = constrain(v, 0, 127);
+  else v = v > 0;
+  if (v == bus[busParam]) return;
   bus[busParam] = v;
   if (busParam == B_FREE) EEPROM.update(12, v);
   else if (busParam == B_AFTER) EEPROM.update(14, v);
@@ -529,9 +546,24 @@ void busChange(bool up) {
   else { levelTouched = true; sendCC(84, v); }
 }
 
+void busChange(bool up) {
+  busSet(busParam == B_LEVEL ? bus[B_LEVEL] + (up ? 6 : -6) : up);
+}
+
+void busKnob(byte from, byte to) {  // on/off: lower half off, upper half on
+  bool level = busParam == B_LEVEL;
+  int v = level ? to : to >= 64;
+  if (pickup(level ? from : from >= 64, v, bus[busParam], level ? 3 : 0)) busSet(v);
+}
+
 void bigAction(byte side, byte d, bool hold) {  // 0 mic, 1 track
   if (hold && side == 1 && (d == D_UP || d == D_DOWN)) {  // start / stop all
     allTracks(d == D_UP);
+    return;
+  }
+  // bus config: hold Left = default, hold Right = value from before config
+  if (hold && side == 1 && fxChan[1] == 3 && fxConfig[1] && (d == D_LEFT || d == D_RIGHT)) {
+    busSet(d == D_RIGHT ? busBefore[busParam] : busParam == B_LEVEL ? 102 : 0);
     return;
   }
   if (hold && side == 1 && (d == D_LEFT || d == D_RIGHT)) {  // grid of all tracks
@@ -544,7 +576,10 @@ void bigAction(byte side, byte d, bool hold) {  // 0 mic, 1 track
   }
   if (hold && d != D_PUSH) return;
   if (side == 1 && fxChan[1] == 3 && !hold) {  // track bus: all on this board
-    if (d == D_PUSH) fxConfig[1] = !fxConfig[1];
+    if (d == D_PUSH) {
+      fxConfig[1] = !fxConfig[1];
+      if (fxConfig[1]) memcpy(busBefore, bus, B_COUNT);
+    }
     else if (d == D_UP || d == D_DOWN) busParam = (busParam + (d == D_DOWN ? 1 : B_COUNT - 1)) % B_COUNT;
     else if (fxConfig[1]) busChange(d == D_RIGHT);
     else {
@@ -570,13 +605,19 @@ void bigAction(byte side, byte d, bool hold) {  // 0 mic, 1 track
 // ---------- SuperConfig ----------
 void setS(byte k, int v) { sv[k] = constrain(v, (int)S_MIN[k], (int)S_MAX[k]); }
 
+// the knob travel is split evenly between all values of a setting
+int knobS(byte k, byte v) {
+  byte n = (S_MAX[k] - S_MIN[k]) / S_STEP[k] + 1;
+  return S_MIN[k] + (int)((uint16_t)v * n / 128) * S_STEP[k];
+}
+
 void toggleSuper() {
   superOn = !superOn;
   if (superOn) {
     memcpy(superBefore, sv, S_COUNT);
-    superSel = 0;
     cfgOn = false;
   } else {
+    sendCC(86, sv[S_PICK] ? 127 : 0);
     for (byte k = 0; k < S_COUNT; k++) EEPROM.update(64 + k, sv[k]);
   }
 }
@@ -584,14 +625,14 @@ void toggleSuper() {
 // Mic stick: Up/Down setting (hold: group), Left/Right value,
 // hold Left default, hold Right value from before. Push either big stick: exit.
 void superAction(byte s, byte d, bool hold) {
+  if (d == D_PUSH) { toggleSuper(); return; }  // any stick
   if (s < 8) return;
-  if (d == D_PUSH) { toggleSuper(); return; }
   if (s != 8) return;
   if (d == D_UP || d == D_DOWN) {
-    if (hold) {  // groups start at 0 (timing), 4 (sticks and knobs), 7 (LEDs)
-      byte g = superSel < 4 ? 0 : superSel < 7 ? 1 : 2;
-      g = (g + (d == D_DOWN ? 1 : 2)) % 3;
-      superSel = g == 0 ? 0 : g == 1 ? 4 : 7;
+    if (hold) {  // groups: 0 timing, 4 sticks and knobs, 7 LEDs, 10 feel
+      byte g = superSel < 4 ? 0 : superSel < 7 ? 1 : superSel < 10 ? 2 : 3;
+      g = (g + (d == D_DOWN ? 1 : 3)) % 4;
+      superSel = g == 0 ? 0 : g == 1 ? 4 : g == 2 ? 7 : 10;
     } else superSel = (superSel + (d == D_DOWN ? 1 : S_COUNT - 1)) % S_COUNT;
   } else if (hold) setS(superSel, d == D_LEFT ? S_DEF[superSel] : superBefore[superSel]);
   else setS(superSel, sv[superSel] + (d == D_RIGHT ? S_STEP[superSel] : -S_STEP[superSel]));
@@ -610,6 +651,7 @@ void superCombo() {
 // ---------- gestures ----------
 void act(byte s, byte d, bool hold) {
   if (superOn) superAction(s, d, hold);
+  else if (cfgOn && d == D_PUSH) toggleConfig();  // any stick leaves config
   else if (s < 8) trackAction(s, d, hold);
   else bigAction(s - 8, d, hold);
   Serial.print(F("stick ")); Serial.print(s + 1);
@@ -618,7 +660,8 @@ void act(byte s, byte d, bool hold) {
 }
 
 void gesture(byte s) {
-  const Stick &k = STICKS[s];
+  Stick k;
+  memcpy_P(&k, &STICKS[s], sizeof(k));
   int y = axis(k.up), x = axis(k.right);
   bool push = pushBits & (1 << k.push);
   uint32_t now = millis();
@@ -661,19 +704,22 @@ void gesture(byte s) {
 void updatePots() {
   int dead = 2 + sv[S_DEAD] * 2 / 5;
   for (byte i = 0; i < 16; i++) {
-    const Pot &p = POTS[i];
+    Pot p;
+    memcpy_P(&p, &POTS[i], sizeof(p));
     int r = raw[p.ch];
     if (potValue[i] != 255 && abs(r - potLast[i]) < dead && r > 4 && r < 1019) continue;
     potLast[i] = r;
     long v = map(r, p.minRaw, p.maxRaw, -1, 128);
     v = constrain(v, 0, 127);
     if (v == potValue[i]) continue;
+    byte old = potValue[i] == 255 ? v : potValue[i];
     potValue[i] = v;
     lastAct = millis();
-    if (i == 0 && superOn) setS(superSel, map(v, 0, 127, S_MIN[superSel], S_MAX[superSel]));
-    else if (i == 1 && fxChan[1] == 3) {  // right big knob on the bus: level only
-      if (busParam == B_LEVEL) { bus[B_LEVEL] = v; levelTouched = true; sendCC(84, v); }
-    } else sendCC(20 + i, v);
+    if (i == 0 && superOn) {
+      int to = knobS(superSel, v);
+      if (pickup(knobS(superSel, old), to, sv[superSel], 0)) setS(superSel, to);
+    } else if (i == 1 && fxChan[1] == 3) busKnob(old, v);  // right big knob on the bus
+    else sendCC(20 + i, v);
   }
 }
 
@@ -681,7 +727,7 @@ void updatePots() {
 const CRGB VAL[LEN_MAX + 1] = {
   CRGB(255, 255, 255), CRGB(130, 0, 255), CRGB(0, 40, 255), CRGB(0, 200, 255),
   CRGB(0, 255, 70), CRGB(130, 255, 0), CRGB(255, 190, 0), CRGB(255, 80, 0),
-  CRGB(255, 0, 0), CRGB(255, 0, 110), CRGB(255, 255, 255)};
+  CRGB(255, 0, 0), CRGB(255, 0, 110)};
 
 void renderConfig(uint32_t now) {
   const CRGB PCOL[P_COUNT] = {
@@ -707,22 +753,26 @@ void renderConfig(uint32_t now) {
     else if (cfgParam == P_START) n = v ? 4 : 1;
     else if (cfgParam == P_SYNC) n = v ? 1 : 4;
     else if (cfgParam == P_GRID) { n = 4; c = VAL[GRIDCOL[v]]; }
-    else { n = (v < LEN_MAX || now % 400 < 200) ? 4 : 0; c = VAL[v]; }
+    else { n = 4; c = VAL[v]; }
     fill_solid(ring, n, c);
   }
 }
 
 void renderSuper() {  // top LEDs, left to right: which setting. Rings: its value
   fill_solid(leds, NUM_LEDS, CRGB::Black);
-  CRGB c = superSel < 4 ? CRGB(0, 200, 255) : superSel < 7 ? CRGB(255, 80, 0) : CRGB(130, 0, 255);
+  CRGB c = superSel < 4 ? CRGB(0, 200, 255) : superSel < 7 ? CRGB(255, 80, 0)
+         : superSel < 10 ? CRGB(130, 0, 255) : CRGB(0, 255, 70);
   byte n = (long)(sv[superSel] - S_MIN[superSel]) * 32 / (S_MAX[superSel] - S_MIN[superSel]);
   fill_solid(leds, n, c);
   if (!n) { leds[0] = c; leds[0].nscale8(30); }
-  leds[41 - superSel] = CRGB(255, 255, 255);
+  // 10 top LEDs: settings 11-13 reuse the first three, in pink
+  if (superSel < 10) leds[41 - superSel] = CRGB(255, 255, 255);
+  else leds[51 - superSel] = CRGB(255, 0, 110);
 }
 
 void render() {
   uint32_t now = millis();
+  if (superOn || cfgOn || playing()) lastAct = now;  // not idle
   bool idle = sv[S_IDLE] && now - lastAct > sv[S_IDLE] * 15000UL;
   FastLED.setBrightness((idle ? sv[S_DIM] : sv[S_BRIGHT]) * 255 / 100);
   if (superOn) {
@@ -756,13 +806,16 @@ void render() {
     // cycleCount can't tell the halve level: a synced loop has one cycle per beat
     byte h = m == M_REC ? 0 : halves[i][halfAt[i]];
     byte at = (uint16_t)pos[i] * (1 << h) % 128;
-    byte step = (m == M_REC ? (now - recStart[i]) % len * 8 / len : at * 8 / 128) + 1;
+    uint16_t fill = m == M_REC ? (now - recStart[i]) % len * 1024 / len : at * 8;  // 256 per LED
+    const uint16_t EASE[4] = {0, 64, 128, 256};
+    int w = EASE[sv[S_EASE]];  // how early the next LED starts to fade in
     CRGB base = m == M_REC ? CRGB(255, 0, 0) : m == M_DUB ? CRGB(255, 190, 0)
               : m == M_MUTE ? CRGB(0, 40, 255) : CRGB(0, 255, 70);
     if (pendAt[i] && now - pendAt[i] > 180000UL) pendAt[i] = 0;
     if (pendAt[i] && now % 160 < 80) base = pendColor[i];
     for (byte j = 0; j < 4; j++) {
-      byte level = step >= 2 * j + 2 ? 255 : step == 2 * j + 1 ? 100 : 0;
+      int d = (int)fill - j * 256 + w;
+      byte level = d < 0 ? 0 : d >= w ? 255 : (long)d * 255 / w;
       ring[j] = base;
       ring[j].nscale8(level).nscale8(m == M_MUTE ? 255 : pulse);
     }
@@ -785,6 +838,12 @@ void render() {
     leds[JOY[1]] = BCOL[busParam];
     if (fxConfig[1] && now % 600 < 300) leds[JOY[1]] = CRGB::Black;
     for (byte j = 0; j < 3; j++) leds[SMALL[1][j]] = j < n ? BCOL[busParam] : CRGB(25, 35, 45);
+  }
+
+  if (sv[S_SFLASH] && leader && now - beatAt < 120) {  // red beat, blue bar
+    for (byte s = 0; s < 2; s++)
+      if (!fxConfig[s] && !(s == 1 && fxChan[1] == 3))
+        leds[JOY[s]] = beatNo ? CRGB(255, 0, 0) : CRGB(0, 40, 255);
   }
 
   for (byte g = 0; g < 10; g++) {

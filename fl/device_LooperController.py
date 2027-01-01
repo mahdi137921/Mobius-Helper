@@ -21,6 +21,7 @@ config = [False, False]
 slot_of = {}    # insert -> selected slot
 param_of = {}   # (insert, slot) -> selected parameter
 last_knob = [None, None]
+pickup = False  # set by SuperConfig on the board
 
 
 def track_fx(track, on):
@@ -103,14 +104,18 @@ def stick(side, code, state):
 
 
 def knob(side, value):
-    first = last_knob[side] is None
+    old = last_knob[side]
     last_knob[side] = value
-    if first:  # the position sent at power-up must not move a parameter
+    if old is None:  # the position sent at power-up must not move a parameter
         return
     track, slot = current(side)
     if slot is not None:
         p = current_param(track, slot)
         if p is not None:
+            cur = plugins.getParamValue(p, track, slot) * 127
+            if pickup and abs(value - cur) > 3 and (old - cur) * (value - cur) > 0:
+                show(side, " (pickup)")
+                return
             plugins.setParamValue(value / 127, p, track, slot)
     show(side)
 
@@ -150,8 +155,11 @@ def ghost(on):
     ui.setHintMsg("Ghost record %s" % ("on" if on else "off"))
 
 
+TRACK_OUT = 15
+
+
 def bus_level(value):
-    mixer.setTrackVolume(TRACK_FX_IN, value / 127)
+    mixer.setTrackVolume(TRACK_OUT, value / 127)
     ui.setHintMsg("Track bus level %d" % value)
 
 
@@ -180,7 +188,7 @@ def OnMidiMsg(event):
         return
     if event.midiId != 0xB0 or event.midiChan != 1:
         return
-    global tempo_hi
+    global tempo_hi, pickup
     n = event.data1
     if n == 80:  # (tempo - 60) * 100, high 7 bits
         event.handled = True
@@ -200,6 +208,9 @@ def OnMidiMsg(event):
     elif n == 85:
         event.handled = True
         metronome(event.data2 > 0)
+    elif n == 86:
+        event.handled = True
+        pickup = event.data2 > 0
     elif n in (20, 21):
         event.handled = True
         knob(n - 20, event.data2)
