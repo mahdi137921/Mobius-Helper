@@ -1,4 +1,4 @@
 #name P7Type0
 speedStepRange = 1
-masterAcceptance = "accept"
+masterAcceptance = "manual"
 leaderAcceptance = "accept"

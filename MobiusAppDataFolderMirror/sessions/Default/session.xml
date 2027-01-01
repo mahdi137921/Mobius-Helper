@@ -20,6 +20,7 @@
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0" />
       <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
       <Value name="speedStepRange" value="1" type="int" />
+      <Value name="masterAcceptance" value="manual" type="enum" ordinal="1" />
     </ValueSet>
   </Track>
   <Track id="2" type="audio" name="2">
@@ -42,6 +43,7 @@
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0" />
       <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
       <Value name="speedStepRange" value="1" type="int" />
+      <Value name="masterAcceptance" value="manual" type="enum" ordinal="1" />
     </ValueSet>
   </Track>
   <Track id="3" type="audio" name="3">
@@ -64,6 +66,7 @@
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0" />
       <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
       <Value name="speedStepRange" value="1" type="int" />
+      <Value name="masterAcceptance" value="manual" type="enum" ordinal="1" />
     </ValueSet>
   </Track>
   <Track id="4" type="audio" name="4">
@@ -86,6 +89,7 @@
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0" />
       <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
       <Value name="speedStepRange" value="1" type="int" />
+      <Value name="masterAcceptance" value="manual" type="enum" ordinal="1" />
     </ValueSet>
   </Track>
   <Track id="5" type="audio" name="5">
@@ -108,6 +112,7 @@
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0" />
       <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
       <Value name="speedStepRange" value="1" type="int" />
+      <Value name="masterAcceptance" value="manual" type="enum" ordinal="1" />
     </ValueSet>
   </Track>
   <Track id="7" type="audio" name="6">
@@ -130,6 +135,7 @@
       <Value name="recordStart" value="recordUnit" type="enum" ordinal="0" />
       <Value name="recordUnit" value="beat" type="enum" ordinal="1" />
       <Value name="speedStepRange" value="1" type="int" />
+      <Value name="masterAcceptance" value="manual" type="enum" ordinal="1" />
     </ValueSet>
   </Track>
   <Track id="6" type="audio" name="7">
@@ -218,7 +224,7 @@
     <Value name="longDisable" value="false" type="bool" />
     <Value name="longPress" value="500" type="int" />
     <Value name="loopCount" value="1" type="int" />
-    <Value name="masterAcceptance" value="default" type="enum" ordinal="0" />
+    <Value name="masterAcceptance" value="manual" type="enum" ordinal="1" />
     <Value name="masterRequest" value="false" type="bool" />
     <Value name="masterResetElection" value="false" type="bool" />
     <Value name="maxLoops" value="4" type="int" />

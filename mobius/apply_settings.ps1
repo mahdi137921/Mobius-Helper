@@ -55,6 +55,7 @@ foreach ($set in $sets) {
   Set-Value $set "recordAlign" "pad" "enum" 0
   Set-Value $set "speedStepRange" "1" "int"                # track type: Grid
   Set-Value $set "quantize" "loop" "enum" 3                # Overdub waits for the loop (default)
+  Set-Value $set "masterAcceptance" "manual" "enum" 1      # only P7Record picks the master
 }
 $free = $session.SelectSingleNode("/Session/Track[@id='8']/ValueSet")
 Set-Value $free "recordUnit" "none" "enum" 0
@@ -129,7 +130,7 @@ for ($n = 0; $n -le 10; $n++) { $settings["P7Len$n"] = "slipTime = $n" }
 $settings["P7Slip0"] = 'recordStart = "recordUnit"'
 $settings["P7Slip1"] = 'recordStart = "leaderSubcycle"'
 $settings["P7Slip2"] = 'recordStart = "bar"'
-$settings["P7Type0"] = "speedStepRange = 1`nmasterAcceptance = `"accept`"`nleaderAcceptance = `"accept`""
+$settings["P7Type0"] = "speedStepRange = 1`nmasterAcceptance = `"manual`"`nleaderAcceptance = `"accept`""
 $settings["P7Type1"] = "speedStepRange = 2`nrecordUnit = `"none`"`nmasterAcceptance = `"never`"`nleaderAcceptance = `"never`""
 $settings["P7Type2"] = "speedStepRange = 3`nrecordUnit = `"none`"`nmasterAcceptance = `"never`"`nleaderAcceptance = `"never`"`nquantize = `"off`""
 for ($n = 0; $n -le 4; $n++) { $settings["P7Auto$n"] = "recordThreshold = `"$n`"" }

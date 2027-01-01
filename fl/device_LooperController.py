@@ -83,8 +83,52 @@ def set_enabled(track, slot, on):
                             midi.REC_UpdateValue | midi.REC_UpdateControl)
 
 
+default = {}  # (insert, slot, param) -> value when the script first saw it
+live = {}     # value when config mode was entered
+saved = {}    # value when config mode was last left
+
+
+def touch(track, slot, p):  # call before changing a parameter
+    key = (track, slot, p)
+    value = plugins.getParamValue(p, track, slot)
+    default.setdefault(key, value)
+    live.setdefault(key, value)
+    saved.setdefault(key, value)
+    return key
+
+
+def enter_config(side):
+    for key in [k for k in live if k[0] in TRACKS[side]]:
+        del live[key]
+
+
+def leave_config(side):
+    for key in default:
+        track, slot, p = key
+        if track in TRACKS[side] and plugins.isValid(track, slot):
+            saved[key] = plugins.getParamValue(p, track, slot)
+
+
+def reset_param(side, track, slot, previous):
+    p = current_param(track, slot)
+    if p is None:
+        return ""
+    key = touch(track, slot, p)
+    if previous:
+        value = live[key] if config[side] else saved[key]
+    else:
+        value = default[key]
+    plugins.setParamValue(value, p, track, slot)
+    return " (previous)" if previous else " (default)"
+
+
 def stick(side, code, state):
+    was = config[side]
     config[side] = bool(state & 4)
+    if was and not config[side]:
+        leave_config(side)
+    elif config[side] and not was:
+        enter_config(side)
     chan[side] = min(state & 3, 2)
     track, slot = current(side)
     note = ""
@@ -100,6 +144,8 @@ def stick(side, code, state):
     elif slot is not None and code in (2, 3) and config[side]:
         set_enabled(track, slot, code == 2)
         note = " : ON" if code == 2 else " : OFF"
+    elif slot is not None and code in (6, 7):
+        note = reset_param(side, track, slot, code == 7)
     show(side, note)
 
 
@@ -116,6 +162,7 @@ def knob(side, value):
             if pickup and abs(value - cur) > 3 and (old - cur) * (value - cur) > 0:
                 show(side, " (pickup)")
                 return
+            touch(track, slot, p)
             plugins.setParamValue(value / 127, p, track, slot)
     show(side)
 
@@ -159,7 +206,7 @@ TRACK_OUT = 15
 
 
 def bus_level(value):
-    mixer.setTrackVolume(TRACK_OUT, value / 127)
+    mixer.setTrackVolume(TRACK_OUT, value / 127 * UNITY)  # full = 0 dB
     ui.setHintMsg("Track bus level %d" % value)
 
 
@@ -217,7 +264,7 @@ def OnMidiMsg(event):
     elif 50 <= n <= 57:
         event.handled = True
         track_fx(n - 49, event.data2 > 0)
-    elif 60 <= n <= 65 or 70 <= n <= 75:
+    elif 60 <= n <= 67 or 70 <= n <= 77:
         event.handled = True
         side = 0 if n < 70 else 1
         stick(side, n - (60 if side == 0 else 70), event.data2)

@@ -1,6 +1,6 @@
 # DIY RC-505-style looper controller
 
-State as of 1 January 2027. Mobius **build 47**, phase **7al** (not tested yet).
+State as of 1 January 2027. Mobius **build 47**, phase **7am** (not tested yet).
 Read this whole file and `docs/phase7.md` before changing anything.
 
 ## 1. Goal
@@ -23,6 +23,7 @@ Studio) with 8 tracks, mic and track effects in FL, 42 RGB LEDs.
 - `MobiusAppDataFolderMirror/` is a copy of the live Mobius folder. Don't patch it.
 - Don't remove features to work around the freeze without asking.
 - Never edit `symbols.xml`, `static.xml` or `help.xml`.
+- `README.md` is the user guide. Update it with every change in behaviour.
 
 ## 3. Architecture
 ```
@@ -105,7 +106,7 @@ Ring order: lower left, top left, top right, lower right.
 | FL to Mobius | 5 | Note 60 every 0.1 s runs SimFeedback (channel "Mobius Trigger", port 10) |
 
 Track state: 0 empty, 1 record, 2 overdub, 3 mute, 4 play, 5 waiting.
-Big stick CC order: Up, Down, Left, Right, Push, Push hold.
+Big stick CC order: Up, Down, Left, Right, Push, Push hold, Hold Left, Hold Right.
 FL (F10): Arduino Leonardo input = controller type Looper Controller, output has
 Send master sync on, External clock sync = none.
 

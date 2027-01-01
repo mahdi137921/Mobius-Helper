@@ -1,5 +1,8 @@
 # Phase 7: decisions
 
+**7am:** "Grid of all tracks" moved from right-stick hold Left/Right to a Track
+Bus setting, because those holds now reset. Current behaviour: `README.md`.
+
 Base design: `phase7_summary_v2.md`. Where this file differs, this file wins.
 Status: `PROJECT.md`.
 
