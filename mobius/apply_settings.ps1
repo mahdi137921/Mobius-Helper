@@ -135,9 +135,15 @@ $settings["P7Type1"] = "speedStepRange = 2`nrecordUnit = `"none`"`nmasterAccepta
 $settings["P7Type2"] = "speedStepRange = 3`nrecordUnit = `"none`"`nmasterAcceptance = `"never`"`nleaderAcceptance = `"never`"`nquantize = `"off`""
 for ($n = 0; $n -le 4; $n++) { $settings["P7Auto$n"] = "recordThreshold = `"$n`"" }
 $settings["P7Again"] = "Move(0)"   # a playing one-shot starts over
-$settings["P7Tempo100"] = "transportTempo = 100"   # probe for the next phase (Y key)
+# tempo source and tempo scripts are above
 $settings["P7Then0"] = "windowSlideAmount = 1"   # after a stop: play
 $settings["P7Then1"] = "windowSlideAmount = 2"   # after a stop: overdub
+$settings["P7Src0"] = "speedBendRange = 1"   # tempo source: first loop
+$settings["P7Src1"] = "speedBendRange = 2"   # tempo source: set by hand
+for ($n = 0; $n -le 15; $n++) {   # tempo = 30 + high * 16 + low, sent as two notes
+  $settings["P7TH$n"] = "pitchStepRange = $($n + 1)"
+  $settings["P7TL$n"] = "var t = pitchStepRange * 16`nt = t + $(14 + $n)`ntransportTempo = t"
+}
 for ($n = 0; $n -le 7; $n++) { $settings["P7Cut$n"] = "windowEdgeAmount = $([int][Math]::Pow(2, $n))" }
 $q = 0   # what overdub waits for
 foreach ($v in "off", "subcycle", "cycle", "loop") { $settings["P7Q$q"] = "quantize = `"$v`""; $q++ }
@@ -155,6 +161,14 @@ for ($t = 0; $t -lt 8; $t++) {
   Set-Binding ($t * 2) "P7Then0" ($t + 1) 6
   Set-Binding ($t * 2 + 1) "P7Then1" ($t + 1) 6
   for ($n = 0; $n -le 7; $n++) { Set-Binding ($t * 8 + $n) "P7Cut$n" ($t + 1) 7 }
+}
+for ($n = 0; $n -le 15; $n++) {
+  Set-Binding $n "P7TH$n" 1 10
+  Set-Binding (16 + $n) "P7TL$n" 1 10
+}
+for ($t = 0; $t -lt 8; $t++) {
+  Set-Binding (16 + $t * 2) "P7Src0" ($t + 1) 6
+  Set-Binding (17 + $t * 2) "P7Src1" ($t + 1) 6
 }
 Set-Binding 64 "TransportStop"
 for ($n = 65; $n -le 80; $n++) {   # bindings the board no longer uses
@@ -191,13 +205,8 @@ if ($NoSettingScripts -or $PlainRecord) {
 if ($PlainRecord) {   # Mobius's own Record; lengths come from the track's Record Unit
   foreach ($b in $base.SelectNodes("Binding[@symbol='P7Record']")) { $b.SetAttribute("symbol", "Record") }
 }
-if (-not $base.SelectSingleNode("Binding[@trigger='key'][@value='89']")) {
-  $b = $system.CreateElement("Binding")   # Y key = tempo probe
-  $b.SetAttribute("symbol", "P7Tempo100")
-  $b.SetAttribute("trigger", "key")
-  $b.SetAttribute("value", "89")
-  [void]$base.AppendChild($b)
-}
+# the old Y key tempo probe is gone
+foreach ($b in @($base.SelectNodes("Binding[@symbol='P7Tempo100']"))) { [void]$base.RemoveChild($b) }
 $system.Save($systemPath)
 
 # ---------- UI: the Record button runs the script too ----------
@@ -248,6 +257,8 @@ foreach ($name in $settings.Keys) {
   }
 }
 foreach ($e in @($files.SelectNodes("File[@name='P7Report']"))) { [void]$files.RemoveChild($e) }
+foreach ($e in @($files.SelectNodes("File[@name='P7Tempo100']"))) { [void]$files.RemoveChild($e) }
+Remove-Item (Join-Path $Mobius "scripts\P7Tempo100.msl") -ErrorAction SilentlyContinue
 Remove-Item (Join-Path $Mobius "scripts\P7Report.msl") -ErrorAction SilentlyContinue
 $registry.Save($registryPath)
 

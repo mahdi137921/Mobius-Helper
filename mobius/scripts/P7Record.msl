@@ -23,6 +23,12 @@ if speedStepRange == 2 { kind = 2 }
 if speedStepRange == 3 { kind = 3 }
 var lead = 0
 if kind == 1 and total == mine { lead = 1 }
+// speedBendRange 2 = tempo was set by hand: the first loop follows it
+var handset = 0
+if lead == 1 and speedBendRange == 2 {
+  lead = 0
+  handset = 1
+}
 var loose = lead
 if kind > 1 { loose = 1 }
 
@@ -58,6 +64,11 @@ if mode != "Record" and mode != "Synchronize" and mode != "Threshold" {
   var mytake = take
   if loose == 1 { recordUnit = "none" }
   else { recordUnit = "beat" }
+  if handset == 1 {
+    // start the Mobius transport and FL together
+    TransportStart
+    MidiOut("control" 15 21 127)
+  }
   Record
 
   // preset length: stop by itself
